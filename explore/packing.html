@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AI Risk Repository</title>
+		<link rel="stylesheet" href="shared.css" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+		<script src="shared.js"></script>
+		<style>
+			.chart {
+				display: flex;
+				justify-content: center;
+			}
+			.chart svg text.pl {
+				fill: var(--ink);
+				font-weight: 600;
+				pointer-events: none;
+			}
+		</style>
+	</head>
+	<body>
+		<script>
+			const ui = shell("packing");
+			let active;
+
+			loadData().then(({ risks, papers }) => {
+				active = domainLegend(ui.legend, d3.rollup(risks, (v) => v.length, (r) => r.domain), draw);
+				draw();
+				onResize(draw);
+
+				function draw() {
+					const tree = {
+						name: "All sources",
+						children: papers
+							.map((p) => {
+								const cats = new Map();
+								for (const r of p.risks) {
+									if (!cats.has(r.catId)) cats.set(r.catId, { name: r.category || "Uncategorised", risk: null, children: [] });
+									const c = cats.get(r.catId);
+									if (r.level === "Category") c.risk = r;
+									else c.children.push({ name: r.name, risk: r, value: 1 });
+								}
+								const children = [...cats.values()]
+									.map((c) => {
+										c.children = c.children.filter((x) => active.has(x.risk.domain));
+										if (c.children.length) return c;
+										return c.risk && active.has(c.risk.domain) ? { name: c.name, risk: c.risk, value: 1 } : null;
+									})
+									.filter(Boolean);
+								return { name: p.ref, paper: p, children };
+							})
+							.filter((p) => p.children.length),
+					};
+					const size = Math.min(940, Math.max(520, Math.min(ui.chart.clientWidth - 48, window.innerHeight - 150)));
+					const root = d3
+						.pack()
+						.size([size, size])
+						.padding((d) => (d.depth === 0 ? 6 : 2))(d3.hierarchy(tree).sum((d) => d.value || 0).sort((a, b) => b.value - a.value));
+
+					ui.chart.innerHTML = "";
+					const svg = d3
+						.select(ui.chart)
+						.append("svg")
+						.attr("viewBox", `-${size / 2} -${size / 2} ${size} ${size}`)
+						.attr("width", size)
+						.attr("height", size)
+						.attr("class", "clickable")
+						.on("click", () => zoom(root));
+
+					const fill = (d) => {
+						if (!d.children) return dColor(d.data.risk.domain);
+						if (d.depth === 1) return "var(--surface)";
+						return "var(--grid)";
+					};
+					const node = svg
+						.append("g")
+						.selectAll("circle")
+						.data(root.descendants().slice(1))
+						.join("circle")
+						.attr("fill", fill)
+						.attr("stroke", (d) => (d.depth === 1 ? "var(--axis)" : null))
+						.on("click", (ev, d) => {
+							ev.stopPropagation();
+							if (!d.children) return drawer.open(d.data.name, [d.data.risk]);
+							if (focus !== d) zoom(d);
+						});
+					hover(node, (d) => {
+						if (d.depth === 1) return `<b>${esc(d.data.paper.title)}</b>${tipRow(null, d.data.paper.ref)}${tipRow(null, "Risks", fmt(d.value))}`;
+						if (!d.children) return `<b>${esc(d.data.name)}</b>${tipRow(dColor(d.data.risk.domain), DOMAINS[d.data.risk.domain])}`;
+						return `<b>${esc(d.data.name)}</b>${tipRow(null, "Sub-categories", fmt(d.value))}`;
+					});
+
+					const label = svg
+						.append("g")
+						.attr("text-anchor", "middle")
+						.selectAll("text")
+						.data(root.descendants().slice(1).filter((d) => d.depth <= 2))
+						.join("text")
+						.attr("class", "pl halo")
+						.style("font-size", (d) => (d.depth === 1 ? "11px" : "10px"))
+						.style("display", (d) => (d.parent === root ? "inline" : "none"))
+						.text((d) => trunc(d.data.name, d.depth === 1 ? 18 : 24));
+
+					let focus = root;
+					let view;
+					zoomTo([root.x, root.y, root.r * 2]);
+
+					function zoomTo(v) {
+						const k = size / v[2];
+						view = v;
+						label.attr("transform", (d) => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`);
+						node.attr("transform", (d) => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`).attr("r", (d) => d.r * k);
+					}
+
+					function zoom(d) {
+						focus = d;
+						if (d.depth === 1) drawer.open(d.data.paper.title, d.data.paper.risks.filter((r) => active.has(r.domain)));
+						const t = svg
+							.transition()
+							.duration(matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600)
+							.tween("zoom", () => {
+								const i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+								return (tt) => zoomTo(i(tt));
+							});
+						label
+							.filter(function (x) {
+								return x.parent === focus || this.style.display === "inline";
+							})
+							.transition(t)
+							.style("fill-opacity", (x) => (x.parent === focus ? 1 : 0))
+							.on("start", function (x) {
+								if (x.parent === focus) this.style.display = "inline";
+							})
+							.on("end", function (x) {
+								if (x.parent !== focus) this.style.display = "none";
+							});
+					}
+				}
+			});
+		</script>
+	</body>
+</html>

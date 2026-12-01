@@ -1,0 +1,474 @@
+:root {
+	color-scheme: light;
+	--bg: #f9f9f7;
+	--surface: #fcfcfb;
+	--ink: #0b0b0b;
+	--ink2: #52514e;
+	--muted: #898781;
+	--grid: #e1e0d9;
+	--axis: #c3c2b7;
+	--border: rgba(11, 11, 11, 0.1);
+	--hover: rgba(11, 11, 11, 0.05);
+	--d1: #2a78d6;
+	--d2: #eb6834;
+	--d3: #1baf7a;
+	--d4: #eda100;
+	--d5: #e87ba4;
+	--d6: #008300;
+	--d7: #6250d6;
+	--dx: #b4b3ab;
+	--q1: #cde2fb;
+	--q2: #9ec5f4;
+	--q3: #6da7ec;
+	--q4: #3987e5;
+	--q5: #256abf;
+	--q6: #184f95;
+	--q7: #0d366b;
+	--qink-dark: #0b0b0b;
+	--qink-light: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--bg: #0d0d0d;
+		--surface: #1a1a19;
+		--ink: #f0efec;
+		--ink2: #c3c2b7;
+		--muted: #898781;
+		--grid: #2c2c2a;
+		--axis: #383835;
+		--border: rgba(255, 255, 255, 0.1);
+		--hover: rgba(255, 255, 255, 0.06);
+		--d1: #3987e5;
+		--d2: #d95926;
+		--d3: #199e70;
+		--d4: #c98500;
+		--d5: #d55181;
+		--d6: #0ca30c;
+		--d7: #9085e9;
+		--dx: #5c5b57;
+		--q1: #172a45;
+		--q2: #104281;
+		--q3: #1c5cab;
+		--q4: #2a78d6;
+		--q5: #5598e7;
+		--q6: #86b6ef;
+		--q7: #cde2fb;
+		--qink-dark: #ffffff;
+		--qink-light: #0b0b0b;
+	}
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--bg: #0d0d0d;
+	--surface: #1a1a19;
+	--ink: #f0efec;
+	--ink2: #c3c2b7;
+	--muted: #898781;
+	--grid: #2c2c2a;
+	--axis: #383835;
+	--border: rgba(255, 255, 255, 0.1);
+	--hover: rgba(255, 255, 255, 0.06);
+	--d1: #3987e5;
+	--d2: #d95926;
+	--d3: #199e70;
+	--d4: #c98500;
+	--d5: #d55181;
+	--d6: #0ca30c;
+	--d7: #9085e9;
+	--dx: #5c5b57;
+	--q1: #172a45;
+	--q2: #104281;
+	--q3: #1c5cab;
+	--q4: #2a78d6;
+	--q5: #5598e7;
+	--q6: #86b6ef;
+	--q7: #cde2fb;
+	--qink-dark: #ffffff;
+	--qink-light: #0b0b0b;
+}
+
+* {
+	box-sizing: border-box;
+}
+html,
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a {
+	color: inherit;
+}
+button,
+select,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+/* header */
+.top {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 24px;
+	border-bottom: 1px solid var(--border);
+	background: var(--surface);
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+.top h1 {
+	font-size: 17px;
+	font-weight: 600;
+	margin: 0;
+	flex: 1;
+	min-width: 0;
+}
+.top .home {
+	color: var(--ink2);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.top .home:hover {
+	color: var(--ink);
+}
+.top nav {
+	display: flex;
+	gap: 4px;
+}
+.iconbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: var(--surface);
+	text-decoration: none;
+	cursor: pointer;
+}
+.iconbtn:hover {
+	background: var(--hover);
+}
+
+/* control row */
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	padding: 12px 24px;
+}
+.seg {
+	display: inline-flex;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--surface);
+}
+.seg button {
+	border: 0;
+	background: none;
+	padding: 5px 12px;
+	cursor: pointer;
+	color: var(--ink2);
+}
+.seg button + button {
+	border-left: 1px solid var(--border);
+}
+.seg button[aria-pressed="true"] {
+	background: var(--ink);
+	color: var(--surface);
+}
+.check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ink2);
+	cursor: pointer;
+}
+.search {
+	border: 1px solid var(--border);
+	background: var(--surface);
+	border-radius: 8px;
+	padding: 5px 10px;
+	min-width: 200px;
+}
+.stat {
+	color: var(--ink2);
+	font-variant-numeric: tabular-nums;
+}
+.btn {
+	border: 1px solid var(--border);
+	background: var(--surface);
+	border-radius: 8px;
+	padding: 5px 12px;
+	cursor: pointer;
+}
+.btn:hover {
+	background: var(--hover);
+}
+
+/* legend */
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	padding: 0 24px 8px;
+}
+.legend button {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border: 1px solid transparent;
+	background: none;
+	border-radius: 6px;
+	padding: 3px 8px;
+	cursor: pointer;
+	color: var(--ink2);
+}
+.legend button:hover {
+	background: var(--hover);
+}
+.legend button.off {
+	opacity: 0.4;
+}
+.legend .n {
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+.sw {
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	flex: none;
+}
+
+/* chart */
+.chart {
+	padding: 8px 24px 40px;
+	overflow-x: auto;
+}
+.chart svg {
+	display: block;
+	font: 12px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.chart svg text {
+	fill: var(--ink2);
+}
+.chart .lbl-strong {
+	fill: var(--ink);
+	font-weight: 600;
+}
+.chart .lbl-muted {
+	fill: var(--muted);
+}
+.chart .halo {
+	paint-order: stroke;
+	stroke: var(--bg);
+	stroke-width: 3px;
+	stroke-linejoin: round;
+}
+.chart .axis line,
+.chart .axis path {
+	stroke: var(--axis);
+}
+.chart .grid line {
+	stroke: var(--grid);
+}
+.clickable {
+	cursor: pointer;
+}
+.loading {
+	padding: 40px 24px;
+	color: var(--muted);
+}
+
+/* tooltip */
+.tip {
+	position: fixed;
+	pointer-events: none;
+	z-index: 50;
+	max-width: 340px;
+	background: var(--surface);
+	color: var(--ink);
+	border: 1px solid var(--border);
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+	border-radius: 8px;
+	padding: 8px 10px;
+	font-size: 12.5px;
+	opacity: 0;
+	transition: opacity 0.08s;
+}
+.tip.on {
+	opacity: 1;
+}
+.tip b {
+	font-weight: 600;
+}
+.tip .row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ink2);
+}
+.tip .v {
+	font-variant-numeric: tabular-nums;
+	color: var(--ink);
+	margin-left: auto;
+	padding-left: 12px;
+}
+
+/* drawer */
+.drawer {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: min(460px, 100vw);
+	background: var(--surface);
+	border-left: 1px solid var(--border);
+	box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12);
+	transform: translateX(105%);
+	transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+	z-index: 40;
+	display: flex;
+	flex-direction: column;
+}
+.drawer.open {
+	transform: none;
+}
+.drawer header {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 18px 12px;
+	border-bottom: 1px solid var(--border);
+}
+.drawer header h2 {
+	font-size: 15px;
+	margin: 0;
+	flex: 1;
+}
+.drawer header .count {
+	color: var(--muted);
+	font-weight: 400;
+	margin-left: 6px;
+}
+.drawer .list {
+	overflow-y: auto;
+	padding: 4px 18px 40px;
+}
+.risk {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--grid);
+}
+.risk h3 {
+	font-size: 14px;
+	margin: 0 0 4px;
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+}
+.risk h3 .sw {
+	transform: translateY(1px);
+}
+.risk .meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	color: var(--muted);
+	font-size: 12px;
+	margin-bottom: 6px;
+}
+.risk p {
+	margin: 0 0 8px;
+	color: var(--ink2);
+}
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 6px;
+}
+.chip {
+	font-size: 11.5px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	padding: 1px 8px;
+	color: var(--ink2);
+}
+.risk details summary {
+	cursor: pointer;
+	color: var(--ink2);
+	font-size: 12.5px;
+}
+.risk details div {
+	white-space: pre-line;
+	color: var(--ink2);
+	font-size: 12.5px;
+	padding-top: 6px;
+}
+
+/* gallery */
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 12px;
+	padding: 24px;
+	max-width: 1200px;
+}
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	text-decoration: none;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 14px;
+	transition: transform 0.12s, box-shadow 0.12s;
+}
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.card svg {
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+	background: var(--bg);
+}
+.card .t {
+	display: flex;
+	gap: 8px;
+	font-weight: 600;
+}
+.card .num {
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+	font-weight: 400;
+}
+
+@media (max-width: 640px) {
+	.top,
+	.controls,
+	.legend,
+	.chart {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+	.gallery {
+		padding: 16px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		animation: none !important;
+	}
+}

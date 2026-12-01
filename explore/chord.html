@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AI Risk Repository</title>
+		<link rel="stylesheet" href="shared.css" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+		<script src="shared.js"></script>
+		<style>
+			.chart {
+				display: flex;
+				justify-content: center;
+			}
+		</style>
+	</head>
+	<body>
+		<script>
+			const ui = shell("chord");
+			let level = "domain";
+			let active;
+
+			loadData().then(({ risks, papers, subs }) => {
+				segmented(ui.controls, [["domain", "Domain"], ["sub", "Sub-domain"]], level, (v) => ((level = v), draw()));
+				const stat = Object.assign(document.createElement("span"), { className: "stat" });
+				ui.controls.appendChild(stat);
+				active = domainLegend(ui.legend, d3.rollup(risks, (v) => v.length, (r) => r.domain), draw);
+				draw();
+				onResize(draw);
+
+				function draw() {
+					// groups: domains or sub-domains; weight(i,j) = number of sources that name both
+					const groups =
+						level === "domain"
+							? DOMAIN_KEYS.filter((k) => active.has(k) && k !== "X").map((k) => ({ key: k, label: DOMAINS[k], domain: k }))
+							: subs.filter((s) => active.has(s.domain) && s.domain !== "X").map((s) => ({ key: s.code, label: `${s.code} ${s.name}`, domain: s.domain }));
+					const idx = new Map(groups.map((g, i) => [g.key, i]));
+					const keyOf = (r) => (level === "domain" ? r.domain : r.sub);
+					const n = groups.length;
+					const matrix = Array.from({ length: n }, () => new Array(n).fill(0));
+					const pairPapers = new Map();
+					for (const p of papers) {
+						const ks = [...new Set(p.risks.map(keyOf))].filter((k) => idx.has(k));
+						for (let a = 0; a < ks.length; a++)
+							for (let b = a + 1; b < ks.length; b++) {
+								const i = idx.get(ks[a]),
+									j = idx.get(ks[b]);
+								matrix[i][j]++;
+								matrix[j][i]++;
+								const key = [Math.min(i, j), Math.max(i, j)].join("-");
+								if (!pairPapers.has(key)) pairPapers.set(key, []);
+								pairPapers.get(key).push(p);
+							}
+					}
+					stat.textContent = `${papers.length} sources`;
+
+					const size = Math.min(900, Math.max(560, Math.min(ui.chart.clientWidth - 48, window.innerHeight - 150)));
+					const outer = size / 2 - (level === "domain" ? 170 : 125);
+					const inner = outer - 14;
+					const chord = d3.chord().padAngle(level === "domain" ? 0.03 : 0.012).sortSubgroups(d3.descending)(matrix);
+					const arc = d3.arc().innerRadius(inner).outerRadius(outer);
+					const ribbon = d3.ribbon().radius(inner - 2);
+
+					ui.chart.innerHTML = "";
+					const svg = d3
+						.select(ui.chart)
+						.append("svg")
+						.attr("viewBox", [-size / 2, -size / 2, size, size])
+						.attr("width", size)
+						.attr("height", size);
+
+					const rib = svg
+						.append("g")
+						.selectAll("path")
+						.data(chord)
+						.join("path")
+						.attr("class", "clickable")
+						.attr("d", ribbon)
+						.attr("fill", (d) => dColor(groups[d.source.value >= d.target.value ? d.source.index : d.target.index].domain))
+						.attr("fill-opacity", 0.55)
+						.attr("stroke", "var(--bg)")
+						.attr("stroke-width", 0.5)
+						.on("click", (ev, d) => {
+							const a = groups[d.source.index],
+								b = groups[d.target.index];
+							const ps = new Set(pairPapers.get([Math.min(d.source.index, d.target.index), Math.max(d.source.index, d.target.index)].join("-")) || []);
+							drawer.open(`${a.label} + ${b.label}`, risks.filter((r) => ps.has(r.paper) && (keyOf(r) === a.key || keyOf(r) === b.key)));
+						});
+					hover(rib, (d) => `${tipRow(dColor(groups[d.source.index].domain), groups[d.source.index].label)}${tipRow(dColor(groups[d.target.index].domain), groups[d.target.index].label)}${tipRow(null, "Shared sources", fmt(d.source.value))}`);
+
+					const grp = svg.append("g").selectAll("g").data(chord.groups).join("g");
+					const arcs = grp
+						.append("path")
+						.attr("class", "clickable")
+						.attr("d", arc)
+						.attr("fill", (d) => dColor(groups[d.index].domain))
+						.on("pointerenter.hl", (ev, d) => rib.attr("fill-opacity", (r) => (r.source.index === d.index || r.target.index === d.index ? 0.75 : 0.06)))
+						.on("pointerleave.hl", () => rib.attr("fill-opacity", 0.55))
+						.on("click", (ev, d) => drawer.open(groups[d.index].label, risks.filter((r) => keyOf(r) === groups[d.index].key)));
+					hover(arcs, (d) => `<b>${esc(groups[d.index].label)}</b>${tipRow(null, "Sources naming it", fmt(papers.filter((p) => p.risks.some((r) => keyOf(r) === groups[d.index].key)).length))}`);
+
+					grp.append("text")
+						.each((d) => (d.angle = (d.startAngle + d.endAngle) / 2))
+						.attr("dy", "0.35em")
+						.attr("transform", (d) => `rotate(${(d.angle * 180) / Math.PI - 90}) translate(${outer + 8}) ${d.angle > Math.PI ? "rotate(180)" : ""}`)
+						.attr("text-anchor", (d) => (d.angle > Math.PI ? "end" : null))
+						.style("font-size", level === "domain" ? "12px" : "10.5px")
+						.text((d) => (level === "domain" ? trunc(groups[d.index].label, 26) : trunc(groups[d.index].label, 18)));
+				}
+			});
+		</script>
+	</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AI Risk Repository</title>
+		<link rel="stylesheet" href="shared.css" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+		<script src="shared.js"></script>
+		<style>
+			.blocks {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+				gap: 28px 24px;
+			}
+			.block h2 {
+				font-size: 13px;
+				font-weight: 600;
+				margin: 0 0 8px;
+				display: flex;
+				gap: 8px;
+				align-items: baseline;
+			}
+			.block h2 .n {
+				color: var(--muted);
+				font-weight: 400;
+				font-variant-numeric: tabular-nums;
+			}
+			.block svg {
+				overflow: visible;
+			}
+			.block circle {
+				transition: opacity 0.12s;
+			}
+			.cleg {
+				display: flex;
+				gap: 12px;
+				color: var(--ink2);
+			}
+			.cleg span {
+				display: inline-flex;
+				gap: 6px;
+				align-items: center;
+			}
+		</style>
+	</head>
+	<body>
+		<script>
+			const ui = shell("units");
+			let colorBy = "domain";
+			let query = "";
+
+			loadData().then(({ risks, subs }) => {
+				const search = Object.assign(document.createElement("input"), { className: "search", type: "search", placeholder: "search" });
+				search.oninput = () => ((query = search.value.trim().toLowerCase()), applyFilter());
+				ui.controls.appendChild(search);
+				segmented(ui.controls, [["domain", "Domain"], ["entity", "Entity"], ["intent", "Intent"], ["timing", "Timing"]], colorBy, (v) => ((colorBy = v), recolor()));
+				const stat = Object.assign(document.createElement("span"), { className: "stat" });
+				ui.controls.appendChild(stat);
+
+				const slot = (dim, v) => {
+					const i = CAUSAL[dim].indexOf(v);
+					return i < 3 ? `var(--d${i + 1})` : "var(--dx)";
+				};
+				const fill = (r) => (colorBy === "domain" ? dColor(r.domain) : slot(colorBy, r[colorBy]));
+
+				ui.chart.innerHTML = '<div class="blocks"></div>';
+				const blocks = ui.chart.firstChild;
+				const perRow = 18,
+					step = 13,
+					rad = 5;
+				const dots = [];
+				for (const k of DOMAIN_KEYS) {
+					const rs = subs.filter((s) => s.domain === k).flatMap((s) => s.risks);
+					const div = document.createElement("section");
+					div.className = "block";
+					div.innerHTML = `<h2><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${rs.length}</span></h2>`;
+					blocks.appendChild(div);
+					const rows = Math.ceil(rs.length / perRow);
+					const svg = d3
+						.select(div)
+						.append("svg")
+						.attr("width", perRow * step)
+						.attr("height", rows * step);
+					const c = svg
+						.selectAll("circle")
+						.data(rs)
+						.join("circle")
+						.attr("class", "clickable")
+						.attr("cx", (d, i) => (i % perRow) * step + rad)
+						.attr("cy", (d, i) => Math.floor(i / perRow) * step + rad)
+						.attr("r", rad)
+						.on("click", (ev, d) => drawer.open(d.name, [d]));
+					hover(c, (d) => `<b>${esc(d.name)}</b>${tipRow(dColor(d.domain), d.subLabel)}${tipRow(null, `${d.entity} / ${d.intent} / ${d.timing}`)}${tipRow(null, d.paper.ref)}`);
+					dots.push(c);
+				}
+				recolor();
+				applyFilter();
+
+				function recolor() {
+					dots.forEach((c) => c.attr("fill", fill));
+					if (colorBy === "domain") ui.legend.innerHTML = "";
+					else ui.legend.innerHTML = `<div class="cleg">${CAUSAL[colorBy].map((v) => `<span><span class="sw" style="background:${slot(colorBy, v)}"></span>${esc(v)}</span>`).join("")}</div>`;
+				}
+				function applyFilter() {
+					const match = (r) => !query || `${r.name} ${r.description} ${r.paper.ref} ${r.subLabel} ${r.category}`.toLowerCase().includes(query);
+					let n = 0;
+					dots.forEach((c) =>
+						c.attr("opacity", (d) => {
+							const m = match(d);
+							n += m;
+							return m ? 1 : 0.12;
+						})
+					);
+					stat.textContent = query ? `${fmt(n)} of ${fmt(risks.length)}` : `${fmt(risks.length)} risks`;
+				}
+				search.onkeydown = (e) => {
+					if (e.key === "Enter" && query) drawer.open(`"${search.value}"`, risks.filter((r) => `${r.name} ${r.description} ${r.paper.ref} ${r.subLabel} ${r.category}`.toLowerCase().includes(query)));
+				};
+			});
+		</script>
+	</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AI Risk Repository</title>
+		<link rel="stylesheet" href="shared.css" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+		<script src="shared.js"></script>
+	</head>
+	<body>
+		<script>
+			const ui = shell("flow");
+			let hideUncoded = false;
+			let showSubs = true;
+			let active;
+
+			loadData().then(({ risks }) => {
+				checkbox(ui.controls, "Hide not coded", hideUncoded, (v) => ((hideUncoded = v), draw()));
+				checkbox(ui.controls, "Sub-domains", showSubs, (v) => ((showSubs = v), draw()));
+				active = domainLegend(ui.legend, d3.rollup(risks, (v) => v.length, (r) => r.domain), draw);
+				draw();
+				onResize(draw);
+
+				function draw() {
+					const data = risks.filter((r) => active.has(r.domain) && !(hideUncoded && (r.entity === "Not coded" || r.intent === "Not coded" || r.timing === "Not coded")));
+					const stages = [
+						["entity", (r) => r.entity, ENTITY],
+						["intent", (r) => r.intent, INTENT],
+						["timing", (r) => r.timing, TIMING],
+						["domain", (r) => r.domain, DOMAIN_KEYS],
+					];
+					if (showSubs) stages.push(["sub", (r) => r.sub, null]);
+
+					const nodes = [];
+					const nodeIndex = new Map();
+					stages.forEach(([s, get, order], si) => {
+						const present = new Set(data.map(get));
+						const vals = order ? order.filter((v) => present.has(v)) : [...present].sort((a, b) => d3.ascending(a[0] === "X" ? 9 : +a[0], b[0] === "X" ? 9 : +b[0]) || d3.ascending(+a.split(".")[1], +b.split(".")[1]));
+						for (const v of vals) {
+							nodeIndex.set(`${s}:${v}`, nodes.length);
+							const label = s === "domain" ? DOMAINS[v] : s === "sub" ? data.find((r) => r.sub === v).subLabel : v;
+							nodes.push({ id: `${s}:${v}`, stage: s, stageIdx: si, value0: v, label, risks: data.filter((r) => get(r) === v) });
+						}
+					});
+					const linkMap = new Map();
+					for (const r of data) {
+						for (let i = 0; i < stages.length - 1; i++) {
+							const a = `${stages[i][0]}:${stages[i][1](r)}`;
+							const b = `${stages[i + 1][0]}:${stages[i + 1][1](r)}`;
+							const key = `${a}|${b}|${r.domain}`;
+							if (!linkMap.has(key)) linkMap.set(key, { source: nodeIndex.get(a), target: nodeIndex.get(b), domain: r.domain, risks: [] });
+							linkMap.get(key).risks.push(r);
+						}
+					}
+					const links = [...linkMap.values()].map((l) => ({ ...l, value: l.risks.length }));
+
+					const W = chartWidth(ui.chart, showSubs ? 1100 : 860);
+					const right = showSubs ? 300 : 210;
+					const H = showSubs ? Math.max(720, nodes.filter((n) => n.stage === "sub").length * 26) : 620;
+					const sankey = d3
+						.sankey()
+						.nodeSort(null)
+						.linkSort((a, b) => d3.ascending(DOMAIN_KEYS.indexOf(a.domain), DOMAIN_KEYS.indexOf(b.domain)))
+						.nodeWidth(10)
+						.nodePadding(showSubs ? 8 : 14)
+						.extent([
+							[90, 24],
+							[W - right, H - 8],
+						]);
+					const g = sankey({ nodes: nodes.map((d) => ({ ...d })), links: links.map((d) => ({ ...d })) });
+
+					ui.chart.innerHTML = "";
+					const svg = d3.select(ui.chart).append("svg").attr("width", W).attr("height", H);
+
+					const stageX = d3.rollup(
+						g.nodes,
+						(v) => v[0].x0,
+						(n) => n.stage
+					);
+					const stageNames = { entity: "Entity", intent: "Intent", timing: "Timing", domain: "Domain", sub: "Sub-domain" };
+					svg.append("g")
+						.selectAll("text")
+						.data(stages)
+						.join("text")
+						.attr("class", "lbl-strong")
+						.attr("x", ([s]) => stageX.get(s) + 5)
+						.attr("y", 12)
+						.attr("text-anchor", "middle")
+						.text(([s]) => stageNames[s]);
+
+					const link = svg
+						.append("g")
+						.attr("fill", "none")
+						.selectAll("path")
+						.data(g.links)
+						.join("path")
+						.attr("class", "clickable")
+						.attr("d", d3.sankeyLinkHorizontal())
+						.attr("stroke", (d) => dColor(d.domain))
+						.attr("stroke-opacity", 0.38)
+						.attr("stroke-width", (d) => Math.max(1, d.width))
+						.on("click", (ev, d) => drawer.open(`${d.source.label} → ${d.target.label}`, d.risks));
+					hover(link, (d) => `<b>${esc(d.source.label)} → ${esc(d.target.label)}</b>${tipRow(dColor(d.domain), DOMAINS[d.domain], fmt(d.value))}`);
+
+					const node = svg
+						.append("g")
+						.selectAll("rect")
+						.data(g.nodes)
+						.join("rect")
+						.attr("class", "clickable")
+						.attr("x", (d) => d.x0)
+						.attr("y", (d) => d.y0)
+						.attr("width", (d) => d.x1 - d.x0)
+						.attr("height", (d) => Math.max(1, d.y1 - d.y0))
+						.attr("rx", 2)
+						.attr("fill", (d) => (d.stage === "domain" ? dColor(d.value0) : d.stage === "sub" ? dColor(d.value0[0]) : "var(--ink2)"))
+						.on("click", (ev, d) => drawer.open(d.label, d.risks))
+						.on("pointerenter.hl", (ev, d) => {
+							const ids = new Set(d.risks.map((r) => r.id));
+							link.attr("stroke-opacity", (l) => (l.risks.some((r) => ids.has(r.id)) ? 0.6 : 0.06));
+						})
+						.on("pointerleave.hl", () => link.attr("stroke-opacity", 0.38));
+					hover(node, (d) => `<b>${esc(d.label)}</b>${tipRow(null, "Risks", fmt(d.risks.length))}`);
+
+					svg.append("g")
+						.selectAll("text")
+						.data(g.nodes)
+						.join("text")
+						.attr("x", (d) => (d.stageIdx === 0 ? d.x0 - 6 : d.x1 + 6))
+						.attr("y", (d) => (d.y0 + d.y1) / 2)
+						.attr("dy", "0.35em")
+						.attr("text-anchor", (d) => (d.stageIdx === 0 ? "end" : "start"))
+						.attr("pointer-events", "none")
+						.attr("class", "halo")
+						.text((d) => {
+							const t = d.stage === "sub" ? trunc(d.label, 44) : d.stage === "domain" ? trunc(d.label, 30) : d.label;
+							return d.stage === "sub" || d.y1 - d.y0 > 6 ? t : "";
+						})
+						.append("tspan")
+						.attr("class", "lbl-muted")
+						.attr("dx", 6)
+						.text((d) => (d.y1 - d.y0 > 6 || d.stage === "sub" ? fmt(d.risks.length) : ""));
+				}
+			});
+		</script>
+	</body>
+</html>

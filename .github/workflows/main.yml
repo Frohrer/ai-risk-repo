@@ -43,4 +43,5 @@ jobs:
             .git-ftp.log
             .*
             README.md
+            docker-compose.yml
             LICENSE
