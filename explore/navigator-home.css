@@ -3,7 +3,7 @@
 .nh {
 	max-width: 1320px;
 	margin: 0 auto;
-	padding: 0 24px 96px;
+	padding: 0 24px 64px;
 }
 .nh .arr {
 	flex: none;
@@ -237,7 +237,7 @@
 
 @media (max-width: 640px) {
 	.nh {
-		padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+		padding: 0 16px 32px;
 	}
 	/* the floating bottom search bar replaces the hero search on phones; the prompt button stays */
 	.nh .hero {

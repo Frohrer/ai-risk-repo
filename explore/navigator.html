@@ -4,10 +4,10 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>AI Risk Repository</title>
-		<link rel="stylesheet" href="shared.css?v=8" />
+		<link rel="stylesheet" href="shared.css?v=9" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="ctext.js?v=1"></script>
-		<script src="shared.js?v=8"></script>
+		<script src="shared.js?v=10"></script>
 		<link rel="stylesheet" href="navigator-home.css?v=10" />
 		<script src="navigator-home.js?v=6"></script>
 		<style>
@@ -302,7 +302,7 @@
 					padding: 4px 16px 40px;
 				}
 				.page {
-					padding-bottom: calc(96px + env(safe-area-inset-bottom));
+					padding-bottom: 24px;
 				}
 				.finder {
 					position: fixed;
@@ -384,7 +384,7 @@
 	</head>
 	<body>
 		<script>
-			const ui = shell("navigator");
+			const ui = shell("navigator", { standalone: true, title: "Navigator" });
 			ui.legend.remove();
 			ui.chart.className = "";
 			const crumbsEl = Object.assign(document.createElement("nav"), { className: "crumbs" });

@@ -194,31 +194,41 @@ const drawer = (() => {
 })();
 
 // ---------- page shell ----------
-function shell(viewId) {
+// standalone pages (the released Navigator and Credits) link home to the site and get a footer,
+// without the prev/next arrows that cycle through the experimental views.
+function shell(viewId, { standalone = false, title: forced } = {}) {
 	const i = VIEWS.findIndex((v) => v[0] === viewId);
-	const [, title] = VIEWS[i];
+	const title = forced || VIEWS[i][1];
 	const prev = VIEWS[(i + VIEWS.length - 1) % VIEWS.length];
 	const next = VIEWS[(i + 1) % VIEWS.length];
 	document.title = `${title} | AI Risk Repository`;
 	document.body.insertAdjacentHTML(
 		"afterbegin",
 		`<header class="top">
-			<a class="home" href="./">AI Risk Repository</a>
-			<h1>${esc(title)}</h1>
-			<nav>
-				<a class="iconbtn" href="${prev[0]}.html" aria-label="${esc(prev[1])}" title="${esc(prev[1])}">←</a>
-				<a class="iconbtn" href="${next[0]}.html" aria-label="${esc(next[1])}" title="${esc(next[1])}">→</a>
-			</nav>
+			<a class="home" href="${standalone ? "../" : "./"}">AI Risk Repository</a>
+			<h1>${standalone ? `<a href="${viewId}.html">${esc(title)}</a>` : esc(title)}</h1>
+			<nav>${
+				standalone
+					? ""
+					: `<a class="iconbtn" href="${prev[0]}.html" aria-label="${esc(prev[1])}" title="${esc(prev[1])}">←</a>
+				<a class="iconbtn" href="${next[0]}.html" aria-label="${esc(next[1])}" title="${esc(next[1])}">→</a>`
+			}</nav>
 		</header>
 		<div class="controls" id="controls"></div>
 		<div class="legend" id="legend"></div>
 		<div class="chart" id="chart"><div class="loading">Loading…</div></div>`
 	);
-	document.addEventListener("keydown", (e) => {
-		if (e.target.matches("input, select, textarea")) return;
-		if (e.key === "ArrowLeft") location.href = `${prev[0]}.html`;
-		if (e.key === "ArrowRight") location.href = `${next[0]}.html`;
-	});
+	if (standalone)
+		document.body.insertAdjacentHTML(
+			"beforeend",
+			`<footer class="site-foot"><a href="credits.html">Credits</a><a href="https://github.com/Frohrer/ai-risk-repo">Source</a><a href="https://airisk.mit.edu/">MIT AI Risk Repository</a></footer>`
+		);
+	else
+		document.addEventListener("keydown", (e) => {
+			if (e.target.matches("input, select, textarea")) return;
+			if (e.key === "ArrowLeft") location.href = `${prev[0]}.html`;
+			if (e.key === "ArrowRight") location.href = `${next[0]}.html`;
+		});
 	return {
 		controls: document.getElementById("controls"),
 		legend: document.getElementById("legend"),
