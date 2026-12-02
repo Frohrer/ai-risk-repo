@@ -2,23 +2,58 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>AI Risk Repository</title>
 		<link rel="stylesheet" href="shared.css?v=5" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="shared.js?v=5"></script>
 		<style>
+			/* search lives in the header on desktop and floats at the bottom on phones */
+			.top h1 {
+				flex: none;
+			}
+			.top nav {
+				margin-left: auto;
+			}
 			.finder {
 				position: relative;
-				flex: 1;
-				max-width: 460px;
+				flex: 1 1 auto;
+				max-width: 520px;
+				margin: 0 auto;
 			}
-			.finder input {
-				width: 100%;
+			.glass {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				height: 34px;
+				padding: 0 14px;
+				border-radius: 999px;
+				background: var(--hover);
+				border: 1px solid var(--border);
+				transition: background 0.15s, border-color 0.15s;
+			}
+			.glass:focus-within {
+				background: var(--surface);
+				border-color: var(--axis);
+			}
+			.glass svg {
+				flex: none;
+				color: var(--muted);
+			}
+			.glass input {
+				flex: 1;
+				min-width: 0;
+				height: 100%;
+				border: 0;
+				padding: 0;
+				background: none;
+				outline: none;
+				-webkit-appearance: none;
+				appearance: none;
 			}
 			.results {
 				position: absolute;
-				top: calc(100% + 4px);
+				top: calc(100% + 6px);
 				left: 0;
 				right: 0;
 				z-index: 30;
@@ -55,7 +90,7 @@
 				flex-wrap: wrap;
 				align-items: center;
 				gap: 4px 8px;
-				padding: 0 24px 4px;
+				padding: 14px 24px 4px;
 				font-size: 13px;
 				color: var(--muted);
 			}
@@ -266,8 +301,7 @@
 				--wrap: 1840px;
 			}
 			.page,
-			.crumbs,
-			#controls {
+			.crumbs {
 				max-width: var(--wrap);
 				margin-inline: auto;
 			}
@@ -288,14 +322,56 @@
 				.page {
 					padding: 4px 16px 40px;
 				}
+				.page {
+					padding-bottom: calc(96px + env(safe-area-inset-bottom));
+				}
 				.finder {
+					position: fixed;
+					left: 12px;
+					right: 12px;
+					bottom: calc(12px + env(safe-area-inset-bottom));
 					max-width: none;
+					margin: 0;
+					z-index: 35;
+				}
+				.glass,
+				.results {
+					background: color-mix(in srgb, var(--surface) 55%, transparent);
+					-webkit-backdrop-filter: blur(24px) saturate(180%);
+					backdrop-filter: blur(24px) saturate(180%);
+					border: 1px solid var(--border);
+					box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+				}
+				.glass {
+					height: 50px;
+					padding: 0 18px;
+				}
+				.glass:focus-within {
+					background: color-mix(in srgb, var(--surface) 75%, transparent);
+				}
+				.glass input {
+					font-size: 16px;
+				}
+				/* opens upward, best match closest to the thumb */
+				.results {
+					top: auto;
+					bottom: calc(100% + 8px);
+					border-radius: 20px;
+					max-height: 55vh;
+					padding: 6px 0;
+				}
+				.results.on {
+					display: flex;
+					flex-direction: column-reverse;
+				}
+				.results a {
+					padding: 10px 16px;
 				}
 				.crumbs {
 					flex-wrap: nowrap;
 					overflow-x: auto;
 					white-space: nowrap;
-					padding: 0 16px 6px;
+					padding: 12px 16px 6px;
 					scrollbar-width: none;
 				}
 				.crumbs::-webkit-scrollbar {
@@ -594,8 +670,9 @@
 				];
 				const finder = document.createElement("div");
 				finder.className = "finder";
-				finder.innerHTML = `<input class="search" type="search" placeholder="risk, control, OWASP item, source" autocomplete="off"><div class="results"></div>`;
-				ui.controls.appendChild(finder);
+				finder.innerHTML = `<label class="glass"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><input type="search" placeholder="Search" aria-label="Search risks, controls, framework items and sources" autocomplete="off" enterkeyhint="go"></label><div class="results"></div>`;
+				document.querySelector(".top nav").before(finder);
+				ui.controls.remove();
 				const input = finder.querySelector("input");
 				const results = finder.querySelector(".results");
 				let hi = 0;
