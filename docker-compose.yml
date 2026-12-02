@@ -5,3 +5,8 @@ services:
       - "8087:80"
     volumes:
       - ./:/usr/share/nginx/html:ro
+  tools:
+    build: ./scripts
+    profiles: ["tools"]
+    volumes:
+      - ./:/w

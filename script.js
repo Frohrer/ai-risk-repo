@@ -2,6 +2,8 @@ let globalData = [];
 let globalHeaders = [];
 let globalDomains = {};
 let globalSubDomains = {};
+let globalControls = new Map();
+let globalMapping = {};
 
 function parseCSV(str, delimiter = ",") {
 	const rows = [];
@@ -62,6 +64,7 @@ function processData(data) {
 
 	globalDomains[""] = { color: "#FFFFFF" };
 	globalSubDomains[""] = { color: "#FFFFFF" };
+	const seenIds = new Map();
 
 	return data
 		.slice(1)
@@ -85,24 +88,41 @@ function processData(data) {
 				};
 			}
 
+			// the source reuses a few Ev_IDs; mappings key repeats as "Ev_ID#n"
+			const n = (seenIds.get(row[2]) || 0) + 1;
+			seenIds.set(row[2], n);
+			row.uid = n === 1 ? row[2] : `${row[2]}#${n}`;
 			return row;
 		});
 }
 
 function formatChildRow(d) {
-	console.log(d);
 	return `
         <dl>
             <dt>Description:</dt>
             <dd>${d[10] || "N/A"}</dd>
-			<dt>Technical Control:</dt>
-            <dd>${d[19] || "N/A"}</dd>
+			<dt>Technical controls:</dt>
+            <dd>${formatControls(d.uid)}</dd>
             <dt>Additional Evidence:</dt>
             <dd>${d[11] || "N/A"}</dd>
             <dt>Source:</dt>
             <dd>${d[0] || "N/A"}</dd>
         </dl>
     `;
+}
+
+function escapeHtml(s) {
+	return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function formatControls(evId) {
+	const ids = globalMapping[evId] || [];
+	if (!ids.length) return "N/A";
+	return ids
+		.map((id) => globalControls.get(id))
+		.filter(Boolean)
+		.map((c) => `<a href="explore/controls.html#${c.id}" class="me-2"><strong>${c.id}</strong> ${escapeHtml(c.name)}</a>`)
+		.join("<br>");
 }
 
 function getColorForValue(value) {
@@ -277,9 +297,16 @@ function updateSubDomainFilter(api, selectedDomain) {
 }
 
 function loadCSV() {
-	fetch("csv.csv")
-		.then((response) => response.text())
-		.then((contents) => {
+	Promise.all([
+		fetch("csv.csv?v=4.0-1").then((r) => r.text()),
+		fetch("data/controls.json?v=4.0-1").then((r) => r.json()),
+		fetch("data/risk-controls.json?v=4.0-1")
+			.then((r) => r.json())
+			.catch(() => ({ mappings: {} })),
+	])
+		.then(([contents, catalog, mapping]) => {
+			globalControls = new Map(catalog.controls.map((c) => [c.id, c]));
+			globalMapping = mapping.mappings;
 			const data = parseCSV(contents, ",");
 			globalHeaders = data[0];
 			globalData = processData(data);

@@ -11,6 +11,7 @@ const VIEWS = [
 	["timeline", "By year"],
 	["units", "Every risk"],
 	["chains", "Risk chains"],
+	["controls", "Controls"],
 ];
 
 const DOMAIN_KEYS = ["1", "2", "3", "4", "5", "6", "7", "X"];
@@ -40,17 +41,24 @@ function causal(v) {
 	return (v || "").replace(/^\d+\s*-\s*/, "").trim() || "Not coded";
 }
 
+const DATA_VERSION = "4.0-1";
 let _cache;
 function loadData() {
-	_cache ??= d3.csv("../csv.csv").then((rows) => {
+	_cache ??= Promise.all([
+		d3.csv(`../csv.csv?v=${DATA_VERSION}`),
+		d3.json(`../data/controls.json?v=${DATA_VERSION}`),
+		d3.json(`../data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
+	]).then(([rows, catalog, mapping]) => {
+		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [] }]));
 		const papers = new Map();
 		for (const r of rows) {
 			if (r["Category level"] !== "Paper") continue;
-			const y = r.QuickRef.match(/\d{4}/);
+			const y = r.QuickRef.match(/(?:19|20)\d{2}(?!\d)/);
 			papers.set(r.Paper_ID, { id: r.Paper_ID, title: r.Title, ref: r.QuickRef, year: y ? +y[0] : null, risks: [] });
 		}
 		const subs = new Map();
 		const risks = [];
+		const seenIds = new Map();
 		for (const r of rows) {
 			const level = r["Category level"];
 			if (level !== "Risk Category" && level !== "Risk Sub-Category") continue;
@@ -60,23 +68,28 @@ function loadData() {
 			const subName = m ? m[3].trim() : "Excluded";
 			if (!subs.has(sub)) subs.set(sub, { code: sub, name: subName, domain, risks: [] });
 			const paper = papers.get(r.Paper_ID);
+			const n = (seenIds.get(r.Ev_ID) || 0) + 1;
+			seenIds.set(r.Ev_ID, n);
+			const uid = n === 1 ? r.Ev_ID : `${r.Ev_ID}#${n}`;
 			const risk = {
-				id: r.Ev_ID,
+				id: uid,
 				paper,
-				catId: r.Cat_ID,
-				subId: r.SubCat_ID,
+				catId: r.Ev_ID.split(".")[1],
+				subId: r.Ev_ID.split(".")[2],
 				level: level === "Risk Category" ? "Category" : "Sub-category",
 				category: r["Risk category"],
 				subcategory: r["Risk subcategory"],
-				name: r["Risk subcategory"] || r["Risk category"] || "Untitled",
+				name: (r["Risk subcategory"] !== "-" && r["Risk subcategory"]) || r["Risk category"] || "Untitled",
 				description: r.Description,
 				entity: causal(r.Entity),
 				intent: causal(r.Intent),
 				timing: causal(r.Timing),
 				domain,
 				sub,
-				control: (r["Technical Control"] || "").trim(),
+				controls: (mapping.mappings[uid] || []).map((id) => controlMap.get(id)).filter(Boolean),
 			};
+			risk.controls.forEach((c) => c.risks.push(risk));
+			risk.family = risk.controls[0]?.family || "none";
 			risk.subLabel = `${sub} ${subName}`;
 			risks.push(risk);
 			paper.risks.push(risk);
@@ -84,7 +97,7 @@ function loadData() {
 		}
 		const subList = [...subs.values()].sort((a, b) => d3.ascending(a.domain === "X" ? 9 : +a.domain, b.domain === "X" ? 9 : +b.domain) || d3.ascending(+a.code.split(".")[1], +b.code.split(".")[1]));
 		const paperList = [...papers.values()].filter((p) => p.risks.length).sort((a, b) => d3.ascending(a.year, b.year) || d3.ascending(a.ref, b.ref));
-		return { risks, papers: paperList, subs: subList, subMap: subs };
+		return { risks, papers: paperList, subs: subList, subMap: subs, controls: [...controlMap.values()], controlMap, catalog, mapping };
 	});
 	return _cache;
 }
@@ -146,11 +159,11 @@ const drawer = (() => {
 		document.addEventListener("keydown", (e) => e.key === "Escape" && drawer.close());
 	}
 	return {
-		open(title, risks) {
+		open(title, risks, headerHtml = "") {
 			if (!el) build();
 			tip.hide();
 			titleEl.innerHTML = `${esc(title)}<span class="count">${fmt(risks.length)}</span>`;
-			listEl.innerHTML = risks
+			listEl.innerHTML = headerHtml + risks
 				.slice(0, 400)
 				.map(
 					(r) => `<article class="risk">
@@ -158,7 +171,7 @@ const drawer = (() => {
 				<div class="meta"><span>${esc(r.paper.ref)}</span><span>${esc(r.level)}</span><span>${esc(r.subLabel)}</span></div>
 				${r.description ? `<p>${esc(r.description)}</p>` : ""}
 				<div class="chips"><span class="chip">${esc(r.entity)}</span><span class="chip">${esc(r.intent)}</span><span class="chip">${esc(r.timing)}</span></div>
-				${r.control ? `<details><summary>Technical control</summary><div>${esc(r.control)}</div></details>` : ""}
+				${r.controls.length ? `<div class="ctrls">${r.controls.map((c, i) => `<a class="ctrl${i ? "" : " primary"}" href="controls.html#${c.id}" title="${esc(c.objective)}"><b>${c.id}</b> ${esc(c.name)}</a>`).join("")}</div>` : ""}
 			</article>`
 				)
 				.join("");
@@ -283,4 +296,37 @@ function onResize(fn) {
 function qStep(v, max) {
 	if (!v) return null;
 	return Math.max(1, Math.min(7, Math.ceil((v / max) * 7)));
+}
+
+// ---------- controls ----------
+const FW_LABEL = {
+	owasp_llm_2026: "OWASP LLM 2026",
+	owasp_llm_2025: "OWASP LLM 2025",
+	owasp_agentic_2026: "OWASP Agentic 2026",
+	owasp_ml_2023: "OWASP ML 2023",
+	owasp_aix: "OWASP AI Exchange",
+	mitre_atlas: "MITRE ATLAS",
+	nist_ai_rmf: "NIST AI RMF",
+	nist_ai_600_1: "NIST AI 600-1",
+	iso_42001: "ISO/IEC 42001",
+	eu_ai_act: "EU AI Act",
+};
+const FW_ORDER = Object.keys(FW_LABEL);
+
+function fwItemLabel(catalog, fw, id) {
+	const name = catalog.frameworks[fw]?.items?.[id];
+	if (fw === "nist_ai_600_1") return name || id;
+	if (fw === "owasp_aix") return id;
+	return name && name !== id ? `${id} ${name}` : id;
+}
+
+function controlHeader(c, catalog) {
+	const rows = FW_ORDER.filter((fw) => c.refs[fw]?.length)
+		.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${c.refs[fw].map((id) => `<span class="chip" title="${esc(catalog.frameworks[fw]?.items?.[id] || "")}">${esc(fw === "nist_ai_600_1" ? catalog.frameworks[fw].items[id] : id)}</span>`).join("")}</dd>`)
+		.join("");
+	return `<div class="head-block">
+		<p>${esc(c.objective)}</p>
+		<div class="chips"><span class="chip">${esc(catalog.families[c.family])}</span><span class="chip">${esc(c.type)}</span>${c.lifecycle.map((l) => `<span class="chip">${esc(l)}</span>`).join("")}</div>
+		<dl class="xwalk">${rows}</dl>
+	</div>`;
 }

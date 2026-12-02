@@ -472,3 +472,60 @@ input {
 		animation: none !important;
 	}
 }
+
+/* mapped controls */
+.ctrls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 2px;
+}
+.ctrl {
+	font-size: 12px;
+	text-decoration: none;
+	border-radius: 6px;
+	padding: 2px 8px;
+	background: var(--hover);
+	color: var(--ink2);
+}
+.ctrl b {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--ink);
+	margin-right: 2px;
+}
+.ctrl.primary {
+	background: var(--ink);
+	color: var(--surface);
+}
+.ctrl.primary b {
+	color: var(--surface);
+}
+.ctrl:hover {
+	outline: 1px solid var(--axis);
+}
+.drawer .head-block {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--grid);
+}
+.drawer .head-block p {
+	margin: 0 0 10px;
+	color: var(--ink2);
+}
+.xwalk {
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	gap: 6px 12px;
+	font-size: 12.5px;
+}
+.xwalk dt {
+	color: var(--muted);
+}
+.xwalk dd {
+	margin: 0;
+	display: flex;
+	align-items: flex-start;
+	align-content: flex-start;
+	flex-wrap: wrap;
+	gap: 4px;
+}

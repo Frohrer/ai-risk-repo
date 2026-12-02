@@ -4,9 +4,9 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>AI Risk Repository</title>
-		<link rel="stylesheet" href="shared.css" />
+		<link rel="stylesheet" href="shared.css?v=2" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-		<script src="shared.js"></script>
+		<script src="shared.js?v=2"></script>
 		<style>
 			.chart path.line {
 				fill: none;
@@ -34,15 +34,22 @@
 	<body>
 		<script>
 			const ui = shell("chains");
-			const sel = { entity: new Set(), intent: new Set(), timing: new Set(), domain: new Set(), sub: new Set() };
+			const sel = { entity: new Set(), intent: new Set(), timing: new Set(), domain: new Set(), sub: new Set(), family: new Set() };
 			let active;
+			let control = "";
 
-			loadData().then(({ risks, subs }) => {
+			loadData().then(({ risks, subs, controls, catalog }) => {
+				const csel = document.createElement("select");
+				csel.className = "search";
+				csel.innerHTML = `<option value="">All controls</option>` + Object.entries(catalog.families).map(([f, n]) => `<optgroup label="${esc(n)}">${controls.filter((c) => c.family === f).map((c) => `<option value="${c.id}">${c.id} ${esc(c.name)}</option>`).join("")}</optgroup>`).join("");
+				csel.onchange = () => ((control = csel.value), draw());
+				ui.controls.appendChild(csel);
+				const FAM = { ...catalog.families, none: "Unmapped" };
 				const stat = Object.assign(document.createElement("span"), { className: "stat" });
 				const listBtn = Object.assign(document.createElement("button"), { className: "btn", textContent: "List" });
 				const clearBtn = Object.assign(document.createElement("button"), { className: "btn", textContent: "Clear" });
 				ui.controls.append(listBtn, clearBtn, stat);
-				clearBtn.onclick = () => (Object.values(sel).forEach((s) => s.clear()), draw());
+				clearBtn.onclick = () => (Object.values(sel).forEach((s) => s.clear()), (control = csel.value = ""), draw());
 				listBtn.onclick = () => drawer.open("Selected chains", risks.filter(matches));
 				active = domainLegend(ui.legend, d3.rollup(risks, (v) => v.length, (r) => r.domain), draw);
 				draw();
@@ -50,6 +57,7 @@
 
 				function matches(r) {
 					if (!active.has(r.domain)) return false;
+					if (control && !r.controls.some((c) => c.id === control)) return false;
 					for (const [k, s] of Object.entries(sel)) if (s.size && !s.has(r[k])) return false;
 					return true;
 				}
@@ -61,10 +69,11 @@
 						{ key: "timing", label: "Timing", values: TIMING },
 						{ key: "domain", label: "Domain", values: DOMAIN_KEYS, fmt: (k) => DOMAINS[k] },
 						{ key: "sub", label: "Sub-domain", values: subs.map((s) => s.code), fmt: (c) => `${c} ${subs.find((s) => s.code === c).name}` },
+						{ key: "family", label: "Primary control", values: Object.keys(FAM).filter((f) => risks.some((r) => r.family === f)), fmt: (f) => FAM[f] },
 					];
-					const W = chartWidth(ui.chart, 1100);
+					const W = chartWidth(ui.chart, 1400);
 					const H = Math.max(640, subs.length * 22 + 60);
-					const m = { t: 34, b: 16, l: 120, r: 300 };
+					const m = { t: 34, b: 16, l: 120, r: 250 };
 					const x = d3.scalePoint(
 						axes.map((a) => a.key),
 						[m.l, W - m.r]
@@ -115,7 +124,7 @@
 							d3.select(this).classed("hot", false).attr("stroke-opacity", matches(r) ? (isSel ? 0.7 : 0.28) : 0.03);
 						})
 						.on("click", (ev, r) => drawer.open(r.name, [r]));
-					hover(lines, (r) => `<b>${esc(r.name)}</b>${tipRow(null, `${r.entity} → ${r.intent} → ${r.timing}`)}${tipRow(dColor(r.domain), r.subLabel)}${tipRow(null, r.paper.ref)}`);
+					hover(lines, (r) => `<b>${esc(r.name)}</b>${tipRow(null, `${r.entity} → ${r.intent} → ${r.timing}`)}${tipRow(dColor(r.domain), r.subLabel)}${r.controls.length ? tipRow(null, r.controls.map((c) => c.id).join("  ")) : ""}${tipRow(null, r.paper.ref)}`);
 
 					// axes with clickable values
 					const counts = {};
@@ -142,8 +151,8 @@
 						});
 					tick.each(function (d) {
 						const g = d3.select(this);
-						const onRight = d.a.key === last || d.a.key === "domain";
-						const label = trunc(d.a.fmt ? d.a.fmt(d.v) : d.v, d.a.key === "sub" ? 46 : 28);
+						const onRight = d.a.key === last || d.a.key === "domain" || d.a.key === "sub";
+						const label = trunc(d.a.fmt ? d.a.fmt(d.v) : d.v, d.a.key === "sub" ? 34 : 30);
 						const n = counts[d.a.key].get(d.v) || 0;
 						const t = g
 							.append("text")

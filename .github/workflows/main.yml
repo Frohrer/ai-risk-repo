@@ -44,4 +44,7 @@ jobs:
             .*
             README.md
             docker-compose.yml
+            scripts/**
+            data/raw/**
+            data/mapping-cache/**
             LICENSE

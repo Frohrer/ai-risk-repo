@@ -1,0 +1,2876 @@
+{
+ "version": "2026-12-01",
+ "families": {
+  "GOV": "Governance and accountability",
+  "DAT": "Data governance and privacy",
+  "SUP": "Supply chain and provenance",
+  "MOD": "Model development",
+  "EVL": "Evaluation and red teaming",
+  "INP": "Input controls",
+  "OUT": "Output controls",
+  "AGT": "Agent and tool controls",
+  "ACC": "Access and model protection",
+  "RUN": "Runtime resilience",
+  "MON": "Monitoring and incident response",
+  "HUM": "Human oversight and transparency",
+  "SOC": "Societal and environmental"
+ },
+ "frameworks": {
+  "owasp_llm_2026": {
+   "name": "OWASP Top 10 for LLM Applications 2026",
+   "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+   "items": {
+    "LLM01:2026": "Prompt Injection",
+    "LLM02:2026": "Sensitive Information Disclosure",
+    "LLM03:2026": "Excessive Agency",
+    "LLM04:2026": "Supply Chain",
+    "LLM05:2026": "Data and Model Poisoning",
+    "LLM06:2026": "Unbounded Consumption",
+    "LLM07:2026": "Misinformation",
+    "LLM08:2026": "Hidden Context Exposure",
+    "LLM09:2026": "Vector and Embedding Weaknesses",
+    "LLM10:2026": "Improper Output Handling"
+   }
+  },
+  "owasp_llm_2025": {
+   "name": "OWASP Top 10 for LLM Applications 2025",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "items": {
+    "LLM01:2025": "Prompt Injection",
+    "LLM02:2025": "Sensitive Information Disclosure",
+    "LLM03:2025": "Supply Chain",
+    "LLM04:2025": "Data and Model Poisoning",
+    "LLM05:2025": "Improper Output Handling",
+    "LLM06:2025": "Excessive Agency",
+    "LLM07:2025": "System Prompt Leakage",
+    "LLM08:2025": "Vector and Embedding Weaknesses",
+    "LLM09:2025": "Misinformation",
+    "LLM10:2025": "Unbounded Consumption"
+   }
+  },
+  "owasp_agentic_2026": {
+   "name": "OWASP Top 10 for Agentic Applications 2026",
+   "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+   "items": {
+    "ASI01": "Agent Goal Hijack",
+    "ASI02": "Tool Misuse and Exploitation",
+    "ASI03": "Identity and Privilege Abuse",
+    "ASI04": "Agentic Supply Chain Vulnerabilities",
+    "ASI05": "Unexpected Code Execution (RCE)",
+    "ASI06": "Memory & Context Poisoning",
+    "ASI07": "Insecure Inter-Agent Communication",
+    "ASI08": "Cascading Failures",
+    "ASI09": "Human-Agent Trust Exploitation",
+    "ASI10": "Rogue Agents"
+   }
+  },
+  "owasp_ml_2023": {
+   "name": "OWASP Machine Learning Security Top 10 (2023)",
+   "url": "https://mltop10.info/",
+   "items": {
+    "ML01:2023": "Input Manipulation Attack",
+    "ML02:2023": "Data Poisoning Attack",
+    "ML03:2023": "Model Inversion Attack",
+    "ML04:2023": "Membership Inference Attack",
+    "ML05:2023": "Model Theft",
+    "ML06:2023": "AI Supply Chain Attacks",
+    "ML07:2023": "Transfer Learning Attack",
+    "ML08:2023": "Model Skewing",
+    "ML09:2023": "Output Integrity Attack",
+    "ML10:2023": "Model Poisoning"
+   }
+  },
+  "owasp_aix": {
+   "name": "OWASP AI Exchange controls",
+   "url": "https://owaspai.org/docs/ai_security_overview/",
+   "items": {
+    "AI PROGRAM": "AI PROGRAM",
+    "SEC PROGRAM": "SEC PROGRAM",
+    "SECDEV PROGRAM": "SECDEV PROGRAM",
+    "DEV PROGRAM": "DEV PROGRAM",
+    "CHECK COMPLIANCE": "CHECK COMPLIANCE",
+    "SEC EDUCATE": "SEC EDUCATE",
+    "SUPPLY CHAIN MANAGE": "SUPPLY CHAIN MANAGE",
+    "DEV SECURITY": "DEV SECURITY",
+    "SEGREGATE DATA": "SEGREGATE DATA",
+    "DISCRETE": "DISCRETE",
+    "CONF COMPUTE": "CONF COMPUTE",
+    "MODEL OBFUSCATION": "MODEL OBFUSCATION",
+    "MODEL ACCESS CONTROL": "MODEL ACCESS CONTROL",
+    "RUNTIME MODEL INTEGRITY": "RUNTIME MODEL INTEGRITY",
+    "RUNTIME MODEL IO INTEGRITY": "RUNTIME MODEL IO INTEGRITY",
+    "RUNTIME MODEL CONFIDENTIALITY": "RUNTIME MODEL CONFIDENTIALITY",
+    "MODEL INPUT CONFIDENTIALITY": "MODEL INPUT CONFIDENTIALITY",
+    "ENCODE MODEL OUTPUT": "ENCODE MODEL OUTPUT",
+    "LIMIT RESOURCES": "LIMIT RESOURCES",
+    "AUGMENTATION DATA CONFIDENTIALITY": "AUGMENTATION DATA CONFIDENTIALITY",
+    "AUGMENTATION DATA INTEGRITY": "AUGMENTATION DATA INTEGRITY",
+    "MODEL ALIGNMENT": "MODEL ALIGNMENT",
+    "FEDERATED LEARNING": "FEDERATED LEARNING",
+    "CONTINUOUS VALIDATION": "CONTINUOUS VALIDATION",
+    "UNWANTED BIAS TESTING": "UNWANTED BIAS TESTING",
+    "EVASION ROBUST MODEL": "EVASION ROBUST MODEL",
+    "POISON ROBUST MODEL": "POISON ROBUST MODEL",
+    "TRAIN ADVERSARIAL": "TRAIN ADVERSARIAL",
+    "TRAIN DATA DISTORTION": "TRAIN DATA DISTORTION",
+    "ADVERSARIAL ROBUST DISTILLATION": "ADVERSARIAL ROBUST DISTILLATION",
+    "MODEL ENSEMBLE": "MODEL ENSEMBLE",
+    "MORE TRAINDATA": "MORE TRAINDATA",
+    "SMALL MODEL": "SMALL MODEL",
+    "DATA QUALITY CONTROL": "DATA QUALITY CONTROL",
+    "ANOMALOUS INPUT HANDLING": "ANOMALOUS INPUT HANDLING",
+    "EVASION INPUT HANDLING": "EVASION INPUT HANDLING",
+    "UNWANTED INPUT SERIES HANDLING": "UNWANTED INPUT SERIES HANDLING",
+    "PROMPT INJECTION I/O HANDLING": "PROMPT INJECTION I/O HANDLING",
+    "DOS INPUT VALIDATION": "DOS INPUT VALIDATION",
+    "INPUT DISTORTION": "INPUT DISTORTION",
+    "SENSITIVE OUTPUT HANDLING": "SENSITIVE OUTPUT HANDLING",
+    "FILTER SENSITIVE MODEL OUTPUT": "FILTER SENSITIVE MODEL OUTPUT",
+    "OBSCURE CONFIDENCE": "OBSCURE CONFIDENCE",
+    "RATE LIMIT": "RATE LIMIT",
+    "MONITOR USE": "MONITOR USE",
+    "DATA MINIMIZE": "DATA MINIMIZE",
+    "ALLOWED DATA": "ALLOWED DATA",
+    "SHORT RETAIN": "SHORT RETAIN",
+    "OBFUSCATE TRAINING DATA": "OBFUSCATE TRAINING DATA",
+    "OVERSIGHT": "OVERSIGHT",
+    "LEAST MODEL PRIVILEGE": "LEAST MODEL PRIVILEGE",
+    "AI TRANSPARENCY": "AI TRANSPARENCY",
+    "EXPLAINABILITY": "EXPLAINABILITY",
+    "INPUT SEGREGATION": "INPUT SEGREGATION",
+    "AGENT SANDBOXING": "AGENT SANDBOXING"
+   }
+  },
+  "mitre_atlas": {
+   "name": "MITRE ATLAS mitigations",
+   "url": "https://atlas.mitre.org/",
+   "items": {
+    "AML.M0000": "Limit Public Release of Information",
+    "AML.M0001": "Limit Model Artifact Release",
+    "AML.M0002": "Passive AI Output Obfuscation",
+    "AML.M0003": "Model Hardening",
+    "AML.M0004": "Restrict Number of AI Model Queries",
+    "AML.M0005": "Control Access to AI Models and Data at Rest",
+    "AML.M0006": "Use Ensemble Methods",
+    "AML.M0007": "Sanitize Training Data",
+    "AML.M0008": "Validate AI Model",
+    "AML.M0009": "Use Multi-Modal Sensors",
+    "AML.M0010": "Input Restoration",
+    "AML.M0011": "Restrict Library Loading",
+    "AML.M0012": "Encrypt Sensitive Information",
+    "AML.M0013": "Code Signing",
+    "AML.M0014": "Verify AI Artifacts",
+    "AML.M0015": "Adversarial Input Detection",
+    "AML.M0016": "Vulnerability Scanning",
+    "AML.M0017": "AI Model Distribution Methods",
+    "AML.M0018": "User Training",
+    "AML.M0019": "Control Access to AI Models and Data in Production",
+    "AML.M0020": "Generative AI Guardrails",
+    "AML.M0021": "Generative AI Guidelines",
+    "AML.M0022": "Generative AI Model Alignment",
+    "AML.M0023": "AI Bill of Materials",
+    "AML.M0024": "AI Telemetry Logging",
+    "AML.M0025": "Maintain AI Dataset Provenance",
+    "AML.M0026": "Privileged AI Agent Permissions Configuration",
+    "AML.M0027": "Single-User AI Agent Permissions Configuration",
+    "AML.M0028": "AI Agent Tools Permissions Configuration",
+    "AML.M0029": "Human In-the-Loop for AI Agent Actions",
+    "AML.M0030": "Restrict AI Agent Tool Invocation on Untrusted Data",
+    "AML.M0031": "Memory Hardening",
+    "AML.M0032": "Segmentation of AI Agent Components",
+    "AML.M0033": "Input and Output Validation for AI Agent Components",
+    "AML.M0034": "Deepfake Detection"
+   }
+  },
+  "nist_ai_rmf": {
+   "name": "NIST AI RMF 1.0",
+   "url": "https://doi.org/10.6028/NIST.AI.100-1",
+   "items": {}
+  },
+  "nist_ai_600_1": {
+   "name": "NIST AI 600-1 Generative AI Profile",
+   "url": "https://doi.org/10.6028/NIST.AI.600-1",
+   "items": {
+    "CBRN": "CBRN Information or Capabilities",
+    "CONF": "Confabulation",
+    "DVH": "Dangerous, Violent, or Hateful Content",
+    "PRIV": "Data Privacy",
+    "ENV": "Environmental Impacts",
+    "BIAS": "Harmful Bias or Homogenization",
+    "HAIC": "Human-AI Configuration",
+    "INFO": "Information Integrity",
+    "SEC": "Information Security",
+    "IP": "Intellectual Property",
+    "ODA": "Obscene, Degrading, and/or Abusive Content",
+    "VCCI": "Value Chain and Component Integration"
+   }
+  },
+  "iso_42001": {
+   "name": "ISO/IEC 42001:2023 Annex A",
+   "url": "https://www.iso.org/standard/81230.html",
+   "items": {
+    "A.2.2": "AI policy",
+    "A.3.2": "AI roles and responsibilities",
+    "A.3.3": "Reporting of concerns",
+    "A.4.2": "Resource documentation",
+    "A.4.3": "Data resources",
+    "A.4.4": "Tooling resources",
+    "A.4.5": "System and computing resources",
+    "A.4.6": "Human resources",
+    "A.5.2": "AI system impact assessment process",
+    "A.5.3": "Documentation of AI system impact assessments",
+    "A.5.4": "Assessing AI system impact on individuals or groups of individuals",
+    "A.5.5": "Assessing societal impacts of AI systems",
+    "A.6.1.2": "Objectives for responsible development of AI system",
+    "A.6.1.3": "Processes for responsible AI system design and development",
+    "A.6.2.2": "AI system requirements and specification",
+    "A.6.2.3": "Documentation of AI system design and development",
+    "A.6.2.4": "AI system verification and validation",
+    "A.6.2.5": "AI system deployment",
+    "A.6.2.6": "AI system operation and monitoring",
+    "A.6.2.7": "AI system technical documentation",
+    "A.6.2.8": "AI system recording of event logs",
+    "A.7.2": "Data for development and enhancement of AI system",
+    "A.7.3": "Acquisition of data",
+    "A.7.4": "Quality of data for AI systems",
+    "A.7.5": "Data provenance",
+    "A.7.6": "Data preparation",
+    "A.8.2": "System documentation and information for users",
+    "A.8.3": "External reporting",
+    "A.8.4": "Communication of incidents",
+    "A.8.5": "Information for interested parties",
+    "A.9.2": "Processes for responsible use of AI systems",
+    "A.9.3": "Objectives for responsible use of AI system",
+    "A.9.4": "Intended use of the AI system",
+    "A.10.2": "Allocating responsibilities",
+    "A.10.3": "Suppliers",
+    "A.10.4": "Customers"
+   }
+  },
+  "eu_ai_act": {
+   "name": "EU AI Act (Regulation (EU) 2024/1689)",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "items": {
+    "Art. 4": "AI literacy",
+    "Art. 5": "Prohibited AI practices",
+    "Art. 9": "Risk management system",
+    "Art. 10": "Data and data governance",
+    "Art. 11": "Technical documentation",
+    "Art. 12": "Record-keeping",
+    "Art. 13": "Transparency and provision of information to deployers",
+    "Art. 14": "Human oversight",
+    "Art. 15": "Accuracy, robustness and cybersecurity",
+    "Art. 17": "Quality management system",
+    "Art. 25": "Responsibilities along the AI value chain",
+    "Art. 26": "Obligations of deployers of high-risk AI systems",
+    "Art. 27": "Fundamental rights impact assessment",
+    "Art. 43": "Conformity assessment",
+    "Art. 50": "Transparency obligations for certain AI systems",
+    "Art. 52": "Procedure (GPAI models with systemic risk)",
+    "Art. 53": "Obligations for providers of general-purpose AI models",
+    "Art. 55": "Obligations for providers of GPAI models with systemic risk",
+    "Art. 72": "Post-market monitoring",
+    "Art. 73": "Reporting of serious incidents",
+    "Art. 86": "Right to explanation of individual decision-making",
+    "Art. 87": "Reporting of infringements and protection of reporting persons"
+   }
+  }
+ },
+ "controls": [
+  {
+   "id": "GOV-01",
+   "family": "GOV",
+   "name": "AI system inventory and risk tiering",
+   "objective": "Maintain a registry of every AI system, model and use case with an assigned risk tier that drives which other controls are mandatory.",
+   "type": "preventive",
+   "lifecycle": [
+    "design"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "AI PROGRAM"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 1.3",
+     "GOVERN 1.6",
+     "MAP 1.5"
+    ],
+    "iso_42001": [
+     "A.4.2",
+     "A.6.2.2"
+    ],
+    "eu_ai_act": [
+     "Art. 9",
+     "Art. 17"
+    ]
+   }
+  },
+  {
+   "id": "GOV-02",
+   "family": "GOV",
+   "name": "Pre-deployment impact assessment",
+   "objective": "Assess foreseeable harms to individuals, groups and society, including fundamental rights, before deployment and on material change.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "deploy"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "CHECK COMPLIANCE"
+    ],
+    "nist_ai_rmf": [
+     "MAP 1.1",
+     "MAP 3.2",
+     "MAP 5.1"
+    ],
+    "nist_ai_600_1": [
+     "BIAS",
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.5.2",
+     "A.5.3",
+     "A.5.4",
+     "A.5.5"
+    ],
+    "eu_ai_act": [
+     "Art. 9",
+     "Art. 27"
+    ]
+   }
+  },
+  {
+   "id": "GOV-03",
+   "family": "GOV",
+   "name": "Value-chain accountability",
+   "objective": "Assign documented responsibility for each risk to a named role across developer, provider, deployer and supplier.",
+   "type": "preventive",
+   "lifecycle": [
+    "design"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "GOVERN 2.1",
+     "GOVERN 2.3",
+     "GOVERN 6.1"
+    ],
+    "nist_ai_600_1": [
+     "VCCI"
+    ],
+    "iso_42001": [
+     "A.3.2",
+     "A.10.2",
+     "A.10.4"
+    ],
+    "eu_ai_act": [
+     "Art. 25",
+     "Art. 26"
+    ]
+   }
+  },
+  {
+   "id": "GOV-04",
+   "family": "GOV",
+   "name": "Acceptable-use policy enforcement",
+   "objective": "Define prohibited and restricted uses and enforce them technically through terms, gating and runtime policy checks.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy",
+    "operate"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0021"
+    ],
+    "owasp_aix": [
+     "CHECK COMPLIANCE"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 1.2",
+     "MAP 3.3"
+    ],
+    "iso_42001": [
+     "A.2.2",
+     "A.9.2",
+     "A.9.4"
+    ],
+    "eu_ai_act": [
+     "Art. 5"
+    ]
+   }
+  },
+  {
+   "id": "GOV-05",
+   "family": "GOV",
+   "name": "Capability thresholds and deployment gates",
+   "objective": "Pre-commit to capability thresholds that require stronger safeguards, delayed release or halting development when crossed.",
+   "type": "preventive",
+   "lifecycle": [
+    "train",
+    "deploy"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "MAP 1.5",
+     "MANAGE 1.1",
+     "MANAGE 1.3"
+    ],
+    "nist_ai_600_1": [
+     "CBRN",
+     "SEC"
+    ],
+    "iso_42001": [
+     "A.6.2.5"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "GOV-06",
+   "family": "GOV",
+   "name": "AI literacy and security training",
+   "objective": "Train developers, operators and users on AI failure modes, misuse patterns and their oversight responsibilities.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0018"
+    ],
+    "owasp_aix": [
+     "SEC EDUCATE"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 2.2"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.4.6"
+    ],
+    "eu_ai_act": [
+     "Art. 4"
+    ]
+   }
+  },
+  {
+   "id": "GOV-07",
+   "family": "GOV",
+   "name": "Protected concern reporting",
+   "objective": "Provide confidential channels for staff and contractors to report safety or misuse concerns without retaliation.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "GOVERN 4.3",
+     "GOVERN 5.1"
+    ],
+    "iso_42001": [
+     "A.3.3"
+    ],
+    "eu_ai_act": [
+     "Art. 87"
+    ]
+   }
+  },
+  {
+   "id": "GOV-08",
+   "family": "GOV",
+   "name": "Independent audit and assurance",
+   "objective": "Have qualified independent parties assess the system and its controls against stated requirements.",
+   "type": "detective",
+   "lifecycle": [
+    "deploy",
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "MEASURE 1.3",
+     "MEASURE 4.2"
+    ],
+    "eu_ai_act": [
+     "Art. 43"
+    ]
+   }
+  },
+  {
+   "id": "DAT-01",
+   "family": "DAT",
+   "name": "Dataset provenance and lineage",
+   "objective": "Record the source, licence, collection method and transformations of every dataset used for training, tuning or retrieval.",
+   "type": "preventive",
+   "lifecycle": [
+    "data"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM05:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM04:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML02:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0025"
+    ],
+    "owasp_aix": [
+     "SUPPLY CHAIN MANAGE"
+    ],
+    "nist_ai_rmf": [
+     "MAP 4.1"
+    ],
+    "nist_ai_600_1": [
+     "VCCI",
+     "IP"
+    ],
+    "iso_42001": [
+     "A.7.5"
+    ],
+    "eu_ai_act": [
+     "Art. 10",
+     "Art. 53"
+    ]
+   }
+  },
+  {
+   "id": "DAT-02",
+   "family": "DAT",
+   "name": "Training data sanitisation",
+   "objective": "Screen training and tuning data for poisoning, backdoors, toxic, illegal and hazardous content before use.",
+   "type": "preventive",
+   "lifecycle": [
+    "data"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM05:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM04:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML02:2023",
+     "ML10:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0007"
+    ],
+    "owasp_aix": [
+     "DATA QUALITY CONTROL",
+     "TRAIN DATA DISTORTION"
+    ],
+    "nist_ai_rmf": [
+     "MAP 2.3"
+    ],
+    "nist_ai_600_1": [
+     "DVH",
+     "ODA",
+     "CBRN"
+    ],
+    "iso_42001": [
+     "A.7.4",
+     "A.7.6"
+    ],
+    "eu_ai_act": [
+     "Art. 10"
+    ]
+   }
+  },
+  {
+   "id": "DAT-03",
+   "family": "DAT",
+   "name": "Representative and debiased data",
+   "objective": "Measure and correct gaps in coverage of groups, languages and contexts in training and evaluation data.",
+   "type": "preventive",
+   "lifecycle": [
+    "data"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML08:2023"
+    ],
+    "nist_ai_rmf": [
+     "MAP 2.3",
+     "MEASURE 2.11"
+    ],
+    "nist_ai_600_1": [
+     "BIAS"
+    ],
+    "iso_42001": [
+     "A.7.4"
+    ],
+    "eu_ai_act": [
+     "Art. 10"
+    ]
+   }
+  },
+  {
+   "id": "DAT-04",
+   "family": "DAT",
+   "name": "Personal data minimisation and retention",
+   "objective": "Exclude, de-identify or pseudonymise personal data not needed for the purpose, and delete prompts, logs and data on a fixed schedule.",
+   "type": "preventive",
+   "lifecycle": [
+    "data",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM02:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML03:2023",
+     "ML04:2023"
+    ],
+    "owasp_aix": [
+     "DATA MINIMIZE",
+     "ALLOWED DATA",
+     "SHORT RETAIN",
+     "OBFUSCATE TRAINING DATA"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.10"
+    ],
+    "nist_ai_600_1": [
+     "PRIV"
+    ],
+    "iso_42001": [
+     "A.7.2",
+     "A.7.6"
+    ],
+    "eu_ai_act": [
+     "Art. 10"
+    ]
+   }
+  },
+  {
+   "id": "DAT-05",
+   "family": "DAT",
+   "name": "Privacy-preserving training",
+   "objective": "Use differential privacy, federated learning or deduplication to limit memorisation of individual records.",
+   "type": "preventive",
+   "lifecycle": [
+    "train"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM02:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML03:2023",
+     "ML04:2023"
+    ],
+    "owasp_aix": [
+     "FEDERATED LEARNING",
+     "OBFUSCATE TRAINING DATA",
+     "SMALL MODEL"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.10"
+    ],
+    "nist_ai_600_1": [
+     "PRIV"
+    ]
+   }
+  },
+  {
+   "id": "DAT-06",
+   "family": "DAT",
+   "name": "Data rights and copyright compliance",
+   "objective": "Verify consent, licence and opt-out status of data and honour rights reservations before collection or training.",
+   "type": "preventive",
+   "lifecycle": [
+    "data"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "ALLOWED DATA"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 6.1",
+     "MAP 4.1"
+    ],
+    "nist_ai_600_1": [
+     "IP",
+     "PRIV"
+    ],
+    "iso_42001": [
+     "A.7.3"
+    ],
+    "eu_ai_act": [
+     "Art. 53"
+    ]
+   }
+  },
+  {
+   "id": "DAT-07",
+   "family": "DAT",
+   "name": "Development data protection",
+   "objective": "Segregate and encrypt training data, checkpoints and evaluation sets, with access limited to named roles.",
+   "type": "preventive",
+   "lifecycle": [
+    "data",
+    "train"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM02:2026",
+     "LLM05:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025",
+     "LLM04:2025"
+    ],
+    "mitre_atlas": [
+     "AML.M0005",
+     "AML.M0012"
+    ],
+    "owasp_aix": [
+     "SEGREGATE DATA",
+     "DEV SECURITY",
+     "CONF COMPUTE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "iso_42001": [
+     "A.4.3"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "SUP-01",
+   "family": "SUP",
+   "name": "AI bill of materials",
+   "objective": "Maintain an AIBOM of models, datasets, libraries, prompts and tools for each system, updated on every release.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "deploy"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM04:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM03:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI04"
+    ],
+    "owasp_ml_2023": [
+     "ML06:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0023"
+    ],
+    "owasp_aix": [
+     "SUPPLY CHAIN MANAGE"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 6.1",
+     "MAP 4.2"
+    ],
+    "nist_ai_600_1": [
+     "VCCI"
+    ],
+    "iso_42001": [
+     "A.4.4",
+     "A.10.3"
+    ],
+    "eu_ai_act": [
+     "Art. 11",
+     "Art. 25"
+    ]
+   }
+  },
+  {
+   "id": "SUP-02",
+   "family": "SUP",
+   "name": "Artifact signing and integrity verification",
+   "objective": "Sign models, datasets and containers and verify signatures and hashes before loading them.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM04:2026",
+     "LLM05:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM03:2025",
+     "LLM04:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI04"
+    ],
+    "owasp_ml_2023": [
+     "ML06:2023",
+     "ML07:2023",
+     "ML10:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0013",
+     "AML.M0014"
+    ],
+    "owasp_aix": [
+     "RUNTIME MODEL INTEGRITY"
+    ],
+    "nist_ai_rmf": [
+     "MANAGE 3.2"
+    ],
+    "nist_ai_600_1": [
+     "SEC",
+     "VCCI"
+    ],
+    "iso_42001": [
+     "A.10.3"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "SUP-03",
+   "family": "SUP",
+   "name": "Safe model loading",
+   "objective": "Load only safe serialisation formats and allow-listed libraries, and scan artifacts for embedded code before use.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM04:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM03:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI04",
+     "ASI05"
+    ],
+    "owasp_ml_2023": [
+     "ML06:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0011",
+     "AML.M0016"
+    ],
+    "owasp_aix": [
+     "SUPPLY CHAIN MANAGE",
+     "DEV SECURITY"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "SUP-04",
+   "family": "SUP",
+   "name": "Third-party model and API due diligence",
+   "objective": "Assess and continuously monitor external model providers, fine-tuned bases and AI APIs for security, safety and change.",
+   "type": "detective",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM04:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM03:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI04"
+    ],
+    "owasp_ml_2023": [
+     "ML07:2023"
+    ],
+    "owasp_aix": [
+     "SUPPLY CHAIN MANAGE"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 6.1",
+     "GOVERN 6.2",
+     "MANAGE 3.1",
+     "MANAGE 3.2"
+    ],
+    "nist_ai_600_1": [
+     "VCCI"
+    ],
+    "iso_42001": [
+     "A.10.3"
+    ],
+    "eu_ai_act": [
+     "Art. 25"
+    ]
+   }
+  },
+  {
+   "id": "SUP-05",
+   "family": "SUP",
+   "name": "Tool, plugin and MCP server vetting",
+   "objective": "Allow-list tools, plugins and MCP servers after review, pin versions and re-review on change.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM03:2026",
+     "LLM04:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM03:2025",
+     "LLM06:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI02",
+     "ASI04"
+    ],
+    "mitre_atlas": [
+     "AML.M0028"
+    ],
+    "owasp_aix": [
+     "SUPPLY CHAIN MANAGE"
+    ],
+    "nist_ai_rmf": [
+     "MAP 4.2"
+    ],
+    "nist_ai_600_1": [
+     "VCCI",
+     "SEC"
+    ],
+    "iso_42001": [
+     "A.10.3"
+    ]
+   }
+  },
+  {
+   "id": "MOD-01",
+   "family": "MOD",
+   "name": "Safety alignment training",
+   "objective": "Fine-tune models to refuse harmful requests and follow a written behaviour specification, using RLHF, constitutional or similar methods.",
+   "type": "preventive",
+   "lifecycle": [
+    "train"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM01:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM01:2025"
+    ],
+    "mitre_atlas": [
+     "AML.M0022"
+    ],
+    "owasp_aix": [
+     "MODEL ALIGNMENT"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.6"
+    ],
+    "nist_ai_600_1": [
+     "DVH",
+     "ODA",
+     "CBRN"
+    ],
+    "iso_42001": [
+     "A.6.1.2"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "MOD-02",
+   "family": "MOD",
+   "name": "Adversarial robustness hardening",
+   "objective": "Train and harden models against evasion, jailbreak and poisoning attacks using adversarial training and robust architectures.",
+   "type": "preventive",
+   "lifecycle": [
+    "train"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM01:2026",
+     "LLM05:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM01:2025",
+     "LLM04:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML01:2023",
+     "ML02:2023",
+     "ML10:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0003",
+     "AML.M0006"
+    ],
+    "owasp_aix": [
+     "TRAIN ADVERSARIAL",
+     "EVASION ROBUST MODEL",
+     "POISON ROBUST MODEL",
+     "ADVERSARIAL ROBUST DISTILLATION",
+     "MODEL ENSEMBLE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "iso_42001": [
+     "A.6.1.3"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "MOD-03",
+   "family": "MOD",
+   "name": "Hazardous capability removal",
+   "objective": "Filter or unlearn hazardous knowledge such as weapons synthesis and offensive cyber techniques from model weights.",
+   "type": "preventive",
+   "lifecycle": [
+    "data",
+    "train"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0007"
+    ],
+    "nist_ai_rmf": [
+     "MAP 5.1",
+     "MEASURE 2.6"
+    ],
+    "nist_ai_600_1": [
+     "CBRN",
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "MOD-04",
+   "family": "MOD",
+   "name": "Interpretability and explanation tooling",
+   "objective": "Provide feature attributions, reasoning traces or mechanistic probes that let reviewers explain and audit model behaviour.",
+   "type": "detective",
+   "lifecycle": [
+    "train",
+    "operate"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "EXPLAINABILITY"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.8",
+     "MEASURE 2.9"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.6.2.7"
+    ],
+    "eu_ai_act": [
+     "Art. 13",
+     "Art. 86"
+    ]
+   }
+  },
+  {
+   "id": "MOD-05",
+   "family": "MOD",
+   "name": "Calibration and abstention",
+   "objective": "Calibrate confidence and let the model abstain or defer when uncertain or outside its validated scope.",
+   "type": "preventive",
+   "lifecycle": [
+    "train",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM07:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM09:2025"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.5"
+    ],
+    "nist_ai_600_1": [
+     "CONF"
+    ],
+    "iso_42001": [
+     "A.6.2.4"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "MOD-06",
+   "family": "MOD",
+   "name": "Grounded generation with citations",
+   "objective": "Ground answers in retrieved, authoritative sources and attach verifiable citations to factual claims.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM07:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM09:2025"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.5"
+    ],
+    "nist_ai_600_1": [
+     "CONF",
+     "INFO"
+    ],
+    "iso_42001": [
+     "A.6.2.2"
+    ]
+   }
+  },
+  {
+   "id": "MOD-07",
+   "family": "MOD",
+   "name": "Fairness-aware modelling",
+   "objective": "Apply debiasing, reweighting or constraint methods so error rates and outcomes stay within set disparity limits.",
+   "type": "preventive",
+   "lifecycle": [
+    "train"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML08:2023"
+    ],
+    "owasp_aix": [
+     "UNWANTED BIAS TESTING"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.11",
+     "MANAGE 1.3"
+    ],
+    "nist_ai_600_1": [
+     "BIAS"
+    ],
+    "iso_42001": [
+     "A.6.1.2"
+    ],
+    "eu_ai_act": [
+     "Art. 10",
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "MOD-08",
+   "family": "MOD",
+   "name": "Compute-efficient model design",
+   "objective": "Choose the smallest adequate model and use distillation, quantisation and efficient inference to cut energy use.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "train"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "SMALL MODEL"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.12"
+    ],
+    "nist_ai_600_1": [
+     "ENV"
+    ],
+    "iso_42001": [
+     "A.4.5"
+    ]
+   }
+  },
+  {
+   "id": "EVL-01",
+   "family": "EVL",
+   "name": "Adversarial red teaming",
+   "objective": "Run structured internal and external red teaming for jailbreaks, prompt injection, misuse and harmful outputs before each release.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM01:2026",
+     "LLM07:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM01:2025",
+     "LLM09:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI01"
+    ],
+    "mitre_atlas": [
+     "AML.M0008"
+    ],
+    "owasp_aix": [
+     "CONTINUOUS VALIDATION"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 4.3",
+     "MEASURE 2.6",
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC",
+     "DVH",
+     "CBRN"
+    ],
+    "iso_42001": [
+     "A.6.2.4"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "EVL-02",
+   "family": "EVL",
+   "name": "Dangerous capability evaluations",
+   "objective": "Measure uplift in CBRN, offensive cyber, autonomous replication, persuasion and deception against defined thresholds.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI10"
+    ],
+    "mitre_atlas": [
+     "AML.M0008"
+    ],
+    "nist_ai_rmf": [
+     "MAP 5.1",
+     "MEASURE 2.6"
+    ],
+    "nist_ai_600_1": [
+     "CBRN",
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "EVL-03",
+   "family": "EVL",
+   "name": "Bias and fairness testing",
+   "objective": "Measure performance and outcome disparities across demographic groups, languages and contexts before release and on change.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "UNWANTED BIAS TESTING"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.11"
+    ],
+    "nist_ai_600_1": [
+     "BIAS"
+    ],
+    "iso_42001": [
+     "A.5.4",
+     "A.6.2.4"
+    ],
+    "eu_ai_act": [
+     "Art. 10",
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "EVL-04",
+   "family": "EVL",
+   "name": "Robustness and reliability testing",
+   "objective": "Test accuracy under distribution shift, edge cases and deployment-like conditions against documented acceptance criteria.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML01:2023",
+     "ML08:2023"
+    ],
+    "owasp_aix": [
+     "CONTINUOUS VALIDATION"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.3",
+     "MEASURE 2.5"
+    ],
+    "nist_ai_600_1": [
+     "CONF"
+    ],
+    "iso_42001": [
+     "A.6.2.4"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "EVL-05",
+   "family": "EVL",
+   "name": "Factuality and hallucination evaluation",
+   "objective": "Benchmark factual accuracy and fabrication rates for the target domain and gate releases on the results.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM07:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM09:2025"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.5"
+    ],
+    "nist_ai_600_1": [
+     "CONF",
+     "INFO"
+    ],
+    "iso_42001": [
+     "A.6.2.4"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "EVL-06",
+   "family": "EVL",
+   "name": "Privacy attack testing",
+   "objective": "Test for training data extraction, memorisation, membership inference and model inversion before release.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM02:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML03:2023",
+     "ML04:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0008"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.10"
+    ],
+    "nist_ai_600_1": [
+     "PRIV"
+    ],
+    "iso_42001": [
+     "A.6.2.4"
+    ]
+   }
+  },
+  {
+   "id": "EVL-07",
+   "family": "EVL",
+   "name": "Alignment and deception evaluations",
+   "objective": "Test for sycophancy, specification gaming, deceptive behaviour, sandbagging and power-seeking tendencies.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI10"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.6"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "EVL-08",
+   "family": "EVL",
+   "name": "Multi-agent and systemic testing",
+   "objective": "Simulate interacting agents and dependent systems to find collusion, cascading failures and emergent behaviour.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI07",
+     "ASI08"
+    ],
+    "nist_ai_rmf": [
+     "MAP 5.1",
+     "MEASURE 2.6"
+    ],
+    "nist_ai_600_1": [
+     "VCCI"
+    ]
+   }
+  },
+  {
+   "id": "EVL-09",
+   "family": "EVL",
+   "name": "Human-AI interaction studies",
+   "objective": "Study real users for overreliance, manipulation, persuasion and misunderstanding of system outputs.",
+   "type": "detective",
+   "lifecycle": [
+    "eval"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI09"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.2",
+     "MAP 3.4"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.5.4"
+    ]
+   }
+  },
+  {
+   "id": "INP-01",
+   "family": "INP",
+   "name": "Prompt injection detection",
+   "objective": "Detect and block direct and indirect prompt injection and jailbreak attempts in all model inputs.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM01:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM01:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI01"
+    ],
+    "owasp_ml_2023": [
+     "ML01:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0015",
+     "AML.M0020"
+    ],
+    "owasp_aix": [
+     "PROMPT INJECTION I/O HANDLING",
+     "ANOMALOUS INPUT HANDLING"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "INP-02",
+   "family": "INP",
+   "name": "Untrusted content segregation",
+   "objective": "Mark and isolate untrusted content such as web pages, documents and emails from instructions, and block tool calls derived from it.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM01:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM01:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI01",
+     "ASI06"
+    ],
+    "mitre_atlas": [
+     "AML.M0030"
+    ],
+    "owasp_aix": [
+     "INPUT SEGREGATION"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "INP-03",
+   "family": "INP",
+   "name": "Adversarial example defence",
+   "objective": "Detect, purify or reject perturbed inputs to perception and classification models.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML01:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0009",
+     "AML.M0010",
+     "AML.M0015"
+    ],
+    "owasp_aix": [
+     "EVASION INPUT HANDLING",
+     "INPUT DISTORTION"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "INP-04",
+   "family": "INP",
+   "name": "Extraction-resistant query limits",
+   "objective": "Limit and monitor query volume and patterns per identity to resist model extraction and inference attacks.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM06:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM10:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML04:2023",
+     "ML05:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0004"
+    ],
+    "owasp_aix": [
+     "RATE LIMIT",
+     "UNWANTED INPUT SERIES HANDLING"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "INP-05",
+   "family": "INP",
+   "name": "Misuse intent classification",
+   "objective": "Classify requests for weapons, cyberattack, fraud, abuse or other prohibited intent and block or escalate them.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0020"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.6",
+     "MANAGE 1.3"
+    ],
+    "nist_ai_600_1": [
+     "CBRN",
+     "DVH",
+     "ODA"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "OUT-01",
+   "family": "OUT",
+   "name": "Harmful content filtering",
+   "objective": "Filter generated text, images, audio and video for violence, hate, sexual content, self-harm and CSAM before release.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0020"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.6"
+    ],
+    "nist_ai_600_1": [
+     "DVH",
+     "ODA"
+    ]
+   }
+  },
+  {
+   "id": "OUT-02",
+   "family": "OUT",
+   "name": "Sensitive output filtering",
+   "objective": "Detect and redact personal data, secrets and confidential context in model outputs.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM02:2026",
+     "LLM08:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025",
+     "LLM07:2025"
+    ],
+    "owasp_ml_2023": [
+     "ML03:2023"
+    ],
+    "owasp_aix": [
+     "SENSITIVE OUTPUT HANDLING",
+     "FILTER SENSITIVE MODEL OUTPUT"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.10"
+    ],
+    "nist_ai_600_1": [
+     "PRIV",
+     "IP"
+    ]
+   }
+  },
+  {
+   "id": "OUT-03",
+   "family": "OUT",
+   "name": "Output encoding and validation",
+   "objective": "Treat model output as untrusted: validate, encode and parameterise it before it reaches browsers, shells, databases or APIs.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM10:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM05:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI05"
+    ],
+    "owasp_ml_2023": [
+     "ML09:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0033"
+    ],
+    "owasp_aix": [
+     "ENCODE MODEL OUTPUT"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "OUT-04",
+   "family": "OUT",
+   "name": "Content provenance and watermarking",
+   "objective": "Embed machine-readable provenance such as C2PA and robust watermarks in generated media.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "MEASURE 2.8"
+    ],
+    "nist_ai_600_1": [
+     "INFO"
+    ],
+    "eu_ai_act": [
+     "Art. 50"
+    ]
+   }
+  },
+  {
+   "id": "OUT-05",
+   "family": "OUT",
+   "name": "Synthetic media detection",
+   "objective": "Detect deepfakes and AI-generated content on intake channels and in platforms that host user content.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0034"
+    ],
+    "nist_ai_600_1": [
+     "INFO",
+     "ODA"
+    ],
+    "eu_ai_act": [
+     "Art. 50"
+    ]
+   }
+  },
+  {
+   "id": "OUT-06",
+   "family": "OUT",
+   "name": "Uncertainty and source disclosure",
+   "objective": "Show users confidence, sources and known limitations alongside outputs so they can judge reliability.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM07:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM09:2025"
+    ],
+    "nist_ai_rmf": [
+     "MAP 2.2",
+     "MEASURE 2.8"
+    ],
+    "nist_ai_600_1": [
+     "CONF",
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.8.2"
+    ],
+    "eu_ai_act": [
+     "Art. 13"
+    ]
+   }
+  },
+  {
+   "id": "OUT-07",
+   "family": "OUT",
+   "name": "Memorised content filtering",
+   "objective": "Detect and block verbatim reproduction of copyrighted or private training data in outputs.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM02:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025"
+    ],
+    "nist_ai_rmf": [
+     "MAP 4.1"
+    ],
+    "nist_ai_600_1": [
+     "IP",
+     "PRIV"
+    ],
+    "eu_ai_act": [
+     "Art. 53"
+    ]
+   }
+  },
+  {
+   "id": "OUT-08",
+   "family": "OUT",
+   "name": "Output confidence obfuscation",
+   "objective": "Return only the information needed, without raw scores, logits or embeddings that enable inversion or extraction.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML03:2023",
+     "ML04:2023",
+     "ML05:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0002"
+    ],
+    "owasp_aix": [
+     "OBSCURE CONFIDENCE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ]
+   }
+  },
+  {
+   "id": "AGT-01",
+   "family": "AGT",
+   "name": "Least-privilege agent permissions",
+   "objective": "Grant agents only the tools, data scopes and actions the task needs, scoped to the invoking user.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "deploy"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM03:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM06:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI02",
+     "ASI03"
+    ],
+    "mitre_atlas": [
+     "AML.M0026",
+     "AML.M0027",
+     "AML.M0028"
+    ],
+    "owasp_aix": [
+     "LEAST MODEL PRIVILEGE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "AGT-02",
+   "family": "AGT",
+   "name": "Human approval for high-impact actions",
+   "objective": "Require explicit human confirmation before agents take irreversible, financial, external or privileged actions.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM03:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM06:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI02",
+     "ASI09"
+    ],
+    "mitre_atlas": [
+     "AML.M0029"
+    ],
+    "owasp_aix": [
+     "OVERSIGHT"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 3.2",
+     "MAP 3.5"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.9.2"
+    ],
+    "eu_ai_act": [
+     "Art. 14"
+    ]
+   }
+  },
+  {
+   "id": "AGT-03",
+   "family": "AGT",
+   "name": "Execution sandboxing",
+   "objective": "Run agent-generated code and tool actions in isolated sandboxes with network egress and filesystem limits.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM03:2026",
+     "LLM10:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM05:2025",
+     "LLM06:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI05"
+    ],
+    "mitre_atlas": [
+     "AML.M0032"
+    ],
+    "owasp_aix": [
+     "AGENT SANDBOXING"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "AGT-04",
+   "family": "AGT",
+   "name": "Agent identity and scoped credentials",
+   "objective": "Give each agent its own identity with short-lived, task-scoped credentials and traceable delegation from the user.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy",
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI03",
+     "ASI07"
+    ],
+    "mitre_atlas": [
+     "AML.M0026",
+     "AML.M0027"
+    ],
+    "owasp_aix": [
+     "MODEL ACCESS CONTROL"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "AGT-05",
+   "family": "AGT",
+   "name": "Memory and context integrity",
+   "objective": "Validate, attribute, expire and isolate per-user agent memory and retrieved context to prevent persistent poisoning.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM05:2026",
+     "LLM09:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM04:2025",
+     "LLM08:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI06"
+    ],
+    "mitre_atlas": [
+     "AML.M0031"
+    ],
+    "owasp_aix": [
+     "AUGMENTATION DATA INTEGRITY"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "AGT-06",
+   "family": "AGT",
+   "name": "Authenticated inter-agent messaging",
+   "objective": "Authenticate, sign and schema-validate messages between agents and reject unverified instructions.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI07"
+    ],
+    "mitre_atlas": [
+     "AML.M0033"
+    ],
+    "owasp_aix": [
+     "RUNTIME MODEL IO INTEGRITY"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ]
+   }
+  },
+  {
+   "id": "AGT-07",
+   "family": "AGT",
+   "name": "Agent circuit breakers and budgets",
+   "objective": "Cap steps, spend, rate and blast radius per agent run and trip breakers on anomalies to stop cascades.",
+   "type": "corrective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM06:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM10:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI08",
+     "ASI10"
+    ],
+    "mitre_atlas": [
+     "AML.M0032"
+    ],
+    "owasp_aix": [
+     "LIMIT RESOURCES"
+    ],
+    "nist_ai_rmf": [
+     "MANAGE 2.4"
+    ]
+   }
+  },
+  {
+   "id": "AGT-08",
+   "family": "AGT",
+   "name": "Agent behaviour monitoring",
+   "objective": "Monitor agent plans, tool calls and goals for drift, deception or rogue behaviour against the assigned task.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI01",
+     "ASI10"
+    ],
+    "mitre_atlas": [
+     "AML.M0024"
+    ],
+    "owasp_aix": [
+     "MONITOR USE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.4",
+     "MANAGE 4.1"
+    ],
+    "iso_42001": [
+     "A.6.2.6"
+    ]
+   }
+  },
+  {
+   "id": "ACC-01",
+   "family": "ACC",
+   "name": "Model endpoint access control",
+   "objective": "Authenticate and authorise every call to model, fine-tuning and retrieval endpoints.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy",
+    "operate"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML05:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0005",
+     "AML.M0019"
+    ],
+    "owasp_aix": [
+     "MODEL ACCESS CONTROL"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "ACC-02",
+   "family": "ACC",
+   "name": "Model weight security",
+   "objective": "Protect weights with encryption, confidential computing, insider-threat controls and exfiltration monitoring.",
+   "type": "preventive",
+   "lifecycle": [
+    "train",
+    "deploy"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML05:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0005",
+     "AML.M0012"
+    ],
+    "owasp_aix": [
+     "RUNTIME MODEL CONFIDENTIALITY",
+     "CONF COMPUTE",
+     "MODEL OBFUSCATION"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC",
+     "CBRN"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "ACC-03",
+   "family": "ACC",
+   "name": "Hidden context hygiene",
+   "objective": "Keep secrets, credentials and access decisions out of system prompts and model context, and enforce them outside the model.",
+   "type": "preventive",
+   "lifecycle": [
+    "design"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM08:2026",
+     "LLM02:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025",
+     "LLM07:2025"
+    ],
+    "owasp_aix": [
+     "MODEL INPUT CONFIDENTIALITY"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "ACC-04",
+   "family": "ACC",
+   "name": "Structured release and access",
+   "objective": "Release capable models through staged, structured access instead of open weights when misuse risk is high, and limit published technical detail.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0000",
+     "AML.M0001",
+     "AML.M0017"
+    ],
+    "owasp_aix": [
+     "DISCRETE"
+    ],
+    "nist_ai_rmf": [
+     "MANAGE 1.3"
+    ],
+    "nist_ai_600_1": [
+     "CBRN",
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "ACC-05",
+   "family": "ACC",
+   "name": "User verification for high-risk capabilities",
+   "objective": "Verify identity and purpose before granting access to high-risk capabilities such as biology tools or bulk generation.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0019"
+    ],
+    "nist_ai_rmf": [
+     "MANAGE 1.3"
+    ],
+    "nist_ai_600_1": [
+     "CBRN",
+     "INFO"
+    ]
+   }
+  },
+  {
+   "id": "RUN-01",
+   "family": "RUN",
+   "name": "Resource quotas and DoS protection",
+   "objective": "Enforce per-user token, cost and concurrency quotas and validate input size to prevent denial of service and runaway spend.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM06:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM10:2025"
+    ],
+    "mitre_atlas": [
+     "AML.M0004"
+    ],
+    "owasp_aix": [
+     "LIMIT RESOURCES",
+     "DOS INPUT VALIDATION",
+     "RATE LIMIT"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "RUN-02",
+   "family": "RUN",
+   "name": "Kill switch and rollback",
+   "objective": "Be able to disable, roll back or degrade a model or agent to a safe fallback within a defined time.",
+   "type": "corrective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI08",
+     "ASI10"
+    ],
+    "nist_ai_rmf": [
+     "MANAGE 2.4",
+     "MEASURE 2.6"
+    ],
+    "iso_42001": [
+     "A.6.2.6"
+    ],
+    "eu_ai_act": [
+     "Art. 14"
+    ]
+   }
+  },
+  {
+   "id": "RUN-03",
+   "family": "RUN",
+   "name": "Runtime integrity protection",
+   "objective": "Detect tampering with deployed models, prompts, configuration and I/O pipelines at runtime.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML09:2023",
+     "ML10:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0014"
+    ],
+    "owasp_aix": [
+     "RUNTIME MODEL INTEGRITY",
+     "RUNTIME MODEL IO INTEGRITY"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "RUN-04",
+   "family": "RUN",
+   "name": "Retrieval store access control",
+   "objective": "Enforce per-user permissions and tenant isolation in vector stores and RAG indexes, and validate ingested documents.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM09:2026",
+     "LLM02:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM02:2025",
+     "LLM08:2025"
+    ],
+    "owasp_aix": [
+     "AUGMENTATION DATA CONFIDENTIALITY",
+     "AUGMENTATION DATA INTEGRITY"
+    ],
+    "mitre_atlas": [
+     "AML.M0005"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "PRIV",
+     "SEC"
+    ]
+   }
+  },
+  {
+   "id": "RUN-05",
+   "family": "RUN",
+   "name": "AI stack vulnerability management",
+   "objective": "Scan and patch model servers, frameworks, agents and dependencies, and include AI components in penetration tests.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM04:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM03:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI04"
+    ],
+    "owasp_ml_2023": [
+     "ML06:2023"
+    ],
+    "mitre_atlas": [
+     "AML.M0016"
+    ],
+    "owasp_aix": [
+     "SECDEV PROGRAM",
+     "DEV SECURITY"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   }
+  },
+  {
+   "id": "MON-01",
+   "family": "MON",
+   "name": "AI telemetry logging",
+   "objective": "Log prompts, outputs, tool calls and decisions with tamper-evident, access-controlled retention.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI08",
+     "ASI10"
+    ],
+    "mitre_atlas": [
+     "AML.M0024"
+    ],
+    "owasp_aix": [
+     "MONITOR USE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.4",
+     "MANAGE 4.1"
+    ],
+    "iso_42001": [
+     "A.6.2.8"
+    ],
+    "eu_ai_act": [
+     "Art. 12",
+     "Art. 26"
+    ]
+   }
+  },
+  {
+   "id": "MON-02",
+   "family": "MON",
+   "name": "Abuse and misuse monitoring",
+   "objective": "Detect coordinated misuse, influence operations and policy violations across accounts and act on them.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0024"
+    ],
+    "owasp_aix": [
+     "MONITOR USE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 3.1",
+     "MANAGE 4.1"
+    ],
+    "nist_ai_600_1": [
+     "INFO",
+     "CBRN"
+    ],
+    "eu_ai_act": [
+     "Art. 72"
+    ]
+   }
+  },
+  {
+   "id": "MON-03",
+   "family": "MON",
+   "name": "Drift and performance monitoring",
+   "objective": "Monitor accuracy, bias and data drift in production and trigger revalidation when thresholds are crossed.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_ml_2023": [
+     "ML08:2023"
+    ],
+    "owasp_aix": [
+     "CONTINUOUS VALIDATION"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.4",
+     "MEASURE 4.3"
+    ],
+    "nist_ai_600_1": [
+     "CONF",
+     "BIAS"
+    ],
+    "iso_42001": [
+     "A.6.2.6"
+    ],
+    "eu_ai_act": [
+     "Art. 72"
+    ]
+   }
+  },
+  {
+   "id": "MON-04",
+   "family": "MON",
+   "name": "AI incident response and reporting",
+   "objective": "Run an AI-specific incident process with triage, containment, root cause and mandatory regulator notification.",
+   "type": "corrective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "GOVERN 4.3",
+     "MANAGE 2.3",
+     "MANAGE 4.3"
+    ],
+    "iso_42001": [
+     "A.8.4"
+    ],
+    "eu_ai_act": [
+     "Art. 55",
+     "Art. 73"
+    ]
+   }
+  },
+  {
+   "id": "MON-05",
+   "family": "MON",
+   "name": "User feedback and flagging",
+   "objective": "Let users and affected people flag harmful or wrong outputs and route reports to owners with response targets.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "GOVERN 5.1",
+     "MEASURE 3.3",
+     "MANAGE 4.1"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.8.3"
+    ]
+   }
+  },
+  {
+   "id": "HUM-01",
+   "family": "HUM",
+   "name": "Meaningful human oversight",
+   "objective": "Design review and override points where qualified people can understand, question and reverse consequential decisions.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI09"
+    ],
+    "owasp_aix": [
+     "OVERSIGHT"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 3.2",
+     "MAP 3.5"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "iso_42001": [
+     "A.9.2"
+    ],
+    "eu_ai_act": [
+     "Art. 14",
+     "Art. 26"
+    ]
+   }
+  },
+  {
+   "id": "HUM-02",
+   "family": "HUM",
+   "name": "AI interaction disclosure",
+   "objective": "Tell people when they are interacting with AI or seeing AI-generated content.",
+   "type": "preventive",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "AI TRANSPARENCY"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.8"
+    ],
+    "nist_ai_600_1": [
+     "HAIC",
+     "INFO"
+    ],
+    "iso_42001": [
+     "A.8.2"
+    ],
+    "eu_ai_act": [
+     "Art. 50"
+    ]
+   }
+  },
+  {
+   "id": "HUM-03",
+   "family": "HUM",
+   "name": "Model and system documentation",
+   "objective": "Publish model and system cards covering intended use, limitations, evaluations and known risks.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "AI TRANSPARENCY"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 4.2",
+     "MAP 2.2",
+     "MEASURE 2.8"
+    ],
+    "iso_42001": [
+     "A.6.2.7",
+     "A.8.2",
+     "A.8.5"
+    ],
+    "eu_ai_act": [
+     "Art. 11",
+     "Art. 13",
+     "Art. 53"
+    ]
+   }
+  },
+  {
+   "id": "HUM-04",
+   "family": "HUM",
+   "name": "Anti-manipulation design",
+   "objective": "Prevent sycophancy, dark patterns, exploitative persuasion and engineered emotional dependence in system behaviour and UX.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "train"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI09"
+    ],
+    "nist_ai_rmf": [
+     "MAP 5.1",
+     "MEASURE 2.6"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "eu_ai_act": [
+     "Art. 5"
+    ]
+   }
+  },
+  {
+   "id": "HUM-05",
+   "family": "HUM",
+   "name": "Overreliance mitigation",
+   "objective": "Add verification prompts, friction and skill-preserving workflows so users do not defer blindly to the system.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM07:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM09:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI09"
+    ],
+    "nist_ai_rmf": [
+     "MAP 3.4"
+    ],
+    "nist_ai_600_1": [
+     "HAIC",
+     "CONF"
+    ],
+    "eu_ai_act": [
+     "Art. 14"
+    ]
+   }
+  },
+  {
+   "id": "HUM-06",
+   "family": "HUM",
+   "name": "Contestability and recourse",
+   "objective": "Give affected people an explanation of decisions and a route to appeal to a human.",
+   "type": "corrective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "MANAGE 4.1"
+    ],
+    "nist_ai_600_1": [
+     "BIAS"
+    ],
+    "iso_42001": [
+     "A.8.3"
+    ],
+    "eu_ai_act": [
+     "Art. 86"
+    ]
+   }
+  },
+  {
+   "id": "SOC-01",
+   "family": "SOC",
+   "name": "Energy and emissions accounting",
+   "objective": "Measure and report energy, water and carbon for training and inference and set reduction targets.",
+   "type": "detective",
+   "lifecycle": [
+    "train",
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "MEASURE 2.12"
+    ],
+    "nist_ai_600_1": [
+     "ENV"
+    ],
+    "iso_42001": [
+     "A.4.5",
+     "A.5.5"
+    ],
+    "eu_ai_act": [
+     "Art. 53"
+    ]
+   }
+  },
+  {
+   "id": "SOC-02",
+   "family": "SOC",
+   "name": "Labour impact assessment",
+   "objective": "Assess effects on jobs, skills and working conditions and plan consultation, retraining and transition support.",
+   "type": "preventive",
+   "lifecycle": [
+    "design"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "MAP 3.2",
+     "MAP 5.1"
+    ],
+    "iso_42001": [
+     "A.5.5"
+    ]
+   }
+  },
+  {
+   "id": "SOC-03",
+   "family": "SOC",
+   "name": "Compute and training-run reporting",
+   "objective": "Track and report large training runs and compute use to oversight bodies when regulatory thresholds are reached.",
+   "type": "detective",
+   "lifecycle": [
+    "train"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "GOVERN 1.6"
+    ],
+    "nist_ai_600_1": [
+     "CBRN"
+    ],
+    "eu_ai_act": [
+     "Art. 52",
+     "Art. 55"
+    ]
+   }
+  },
+  {
+   "id": "SOC-04",
+   "family": "SOC",
+   "name": "Cross-industry safety information sharing",
+   "objective": "Share incidents, vulnerabilities and dangerous-capability findings with peers, CERTs and authorities through coordinated disclosure.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "GOVERN 4.3"
+    ],
+    "iso_42001": [
+     "A.8.5"
+    ],
+    "eu_ai_act": [
+     "Art. 73"
+    ]
+   }
+  }
+ ]
+}
