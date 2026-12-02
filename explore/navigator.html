@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AI Risk Repository</title>
+		<link rel="stylesheet" href="shared.css?v=4" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+		<script src="shared.js?v=4"></script>
+		<style>
+			.finder {
+				position: relative;
+				flex: 1;
+				max-width: 520px;
+			}
+			.finder input {
+				width: 100%;
+			}
+			.results {
+				position: absolute;
+				top: calc(100% + 4px);
+				left: 0;
+				right: 0;
+				z-index: 30;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+				max-height: 60vh;
+				overflow-y: auto;
+				display: none;
+			}
+			.results.on {
+				display: block;
+			}
+			.results a {
+				display: flex;
+				gap: 8px;
+				align-items: baseline;
+				padding: 6px 10px;
+				text-decoration: none;
+			}
+			.results a.hi,
+			.results a:hover {
+				background: var(--hover);
+			}
+			.results .k {
+				color: var(--muted);
+				font-size: 12px;
+				margin-left: auto;
+				white-space: nowrap;
+			}
+			.trail {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px 6px;
+				padding: 0 24px 8px;
+				font-size: 12.5px;
+			}
+			.trail a {
+				color: var(--ink2);
+				text-decoration: none;
+				border-radius: 6px;
+				padding: 2px 8px;
+				background: var(--hover);
+				max-width: 240px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.trail a.cur {
+				background: var(--ink);
+				color: var(--surface);
+			}
+			.nav {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+				gap: 24px 32px;
+				padding: 8px 24px 48px;
+				max-width: 1500px;
+			}
+			.focus h2 {
+				font-size: 22px;
+				line-height: 1.25;
+				margin: 0 0 8px;
+				display: flex;
+				gap: 10px;
+				align-items: baseline;
+			}
+			.focus h2 .sw {
+				width: 12px;
+				height: 12px;
+			}
+			.focus .meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px 12px;
+				color: var(--muted);
+				margin-bottom: 10px;
+			}
+			.focus .meta a {
+				color: var(--ink2);
+			}
+			.focus p {
+				color: var(--ink2);
+				margin: 0 0 12px;
+				max-width: 70ch;
+			}
+			.ego {
+				grid-row: span 2;
+				min-height: 420px;
+			}
+			.ego > svg {
+				display: block;
+				width: 100%;
+				height: auto;
+				font: 11.5px system-ui, -apple-system, "Segoe UI", sans-serif;
+				overflow: visible;
+			}
+			.ego text {
+				fill: var(--ink2);
+			}
+			.ego .node {
+				cursor: pointer;
+			}
+			.ego .node:hover text {
+				fill: var(--ink);
+			}
+			.ego .shapes {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px 14px;
+				color: var(--ink2);
+				font-size: 12px;
+				margin-top: 4px;
+			}
+			.ego .shapes span {
+				display: inline-flex;
+				gap: 6px;
+				align-items: center;
+			}
+			.cols {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 24px 28px;
+				align-content: start;
+			}
+			.cols.wide {
+				grid-column: 1 / -1;
+			}
+			.sec h3 {
+				font-size: 13px;
+				font-weight: 600;
+				margin: 0 0 6px;
+				display: flex;
+				gap: 8px;
+				align-items: baseline;
+			}
+			.sec h3 .n {
+				color: var(--muted);
+				font-weight: 400;
+			}
+			.sec h3 button {
+				margin-left: auto;
+				border: 0;
+				background: none;
+				color: var(--ink2);
+				cursor: pointer;
+				font-size: 12px;
+				text-decoration: underline;
+			}
+			.item {
+				display: grid;
+				grid-template-columns: 12px minmax(0, 1fr) auto;
+				gap: 2px 8px;
+				align-items: baseline;
+				padding: 5px 6px;
+				margin: 0 -6px;
+				border-radius: 6px;
+				text-decoration: none;
+			}
+			.item:hover {
+				background: var(--hover);
+			}
+			.item .sw {
+				transform: translateY(1px);
+			}
+			.item .nm {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.item .nm b {
+				font-weight: 600;
+				font-variant-numeric: tabular-nums;
+				margin-right: 4px;
+			}
+			.item .v {
+				color: var(--muted);
+				font-size: 12px;
+				font-variant-numeric: tabular-nums;
+				white-space: nowrap;
+			}
+			.item .why {
+				grid-column: 2 / -1;
+				color: var(--muted);
+				font-size: 12px;
+			}
+			.item .bar {
+				grid-column: 2 / -1;
+				height: 3px;
+				border-radius: 2px;
+				background: var(--ink2);
+				opacity: 0.5;
+			}
+			.item.primary .nm b {
+				background: var(--ink);
+				color: var(--surface);
+				border-radius: 4px;
+				padding: 0 4px;
+			}
+			.fwgroup {
+				margin-bottom: 8px;
+			}
+			.fwgroup .fwn {
+				color: var(--muted);
+				font-size: 12px;
+				margin: 6px 0 2px;
+			}
+			.start {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 24px 28px;
+				padding: 8px 24px 48px;
+				max-width: 1500px;
+			}
+			@media (max-width: 900px) {
+				.nav {
+					grid-template-columns: minmax(0, 1fr);
+				}
+				.ego {
+					grid-row: auto;
+					min-height: 0;
+				}
+			}
+			@media (max-width: 640px) {
+				.nav,
+				.start,
+				.trail {
+					padding-left: 16px;
+					padding-right: 16px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<script>
+			const ui = shell("navigator");
+			ui.legend.remove();
+			ui.chart.className = "";
+			const trailEl = Object.assign(document.createElement("nav"), { className: "trail" });
+			ui.chart.before(trailEl);
+
+			loadData().then((D) => {
+				const { risks, subs, subMap, papers, controls, controlMap, catalog } = D;
+				const riskMap = new Map(risks.map((r) => [r.id, r]));
+				const paperMap = new Map(papers.map((p) => [p.id, p]));
+
+				// framework items: "fw|id" -> { fw, id, controls }
+				const items = new Map();
+				for (const c of controls)
+					for (const fw of FW_ORDER)
+						for (const id of c.refs[fw] || []) {
+							const k = `${fw}|${id}`;
+							if (!items.has(k)) items.set(k, { fw, id, controls: [] });
+							items.get(k).controls.push(c);
+						}
+
+				// ---------- routing ----------
+				const href = (type, ...parts) => "#" + [type, ...parts.map(encodeURIComponent)].join("/");
+				const hrefOf = {
+					risk: (r) => href("risk", r.id),
+					control: (c) => href("control", c.id),
+					item: (it) => href("fw", it.fw, it.id),
+					sub: (s) => href("sub", s.code),
+					paper: (p) => href("paper", p.id),
+				};
+				function resolve(hash) {
+					const [type, ...rest] = hash.replace(/^#/, "").split("/").map(decodeURIComponent);
+					if (type === "risk" && riskMap.has(rest[0])) return { type, obj: riskMap.get(rest[0]) };
+					if (type === "control" && controlMap.has(rest[0])) return { type, obj: controlMap.get(rest[0]) };
+					if (type === "fw" && items.has(`${rest[0]}|${rest[1]}`)) return { type: "item", obj: items.get(`${rest[0]}|${rest[1]}`) };
+					if (type === "sub" && subMap.has(rest[0])) return { type, obj: subMap.get(rest[0]) };
+					if (type === "paper" && paperMap.has(rest[0])) return { type, obj: paperMap.get(rest[0]) };
+					return null;
+				}
+				const itemName = (it) => fwItemLabel(catalog, it.fw, it.id);
+				const titleOf = {
+					risk: (r) => r.name,
+					control: (c) => `${c.id} ${c.name}`,
+					item: (it) => `${FW_LABEL[it.fw]} ${itemName(it)}`,
+					sub: (s) => `${s.code === "X" ? "" : s.code + " "}${s.name}`,
+					paper: (p) => p.ref,
+				};
+
+				// ---------- relations ----------
+				const rank = (list, c) => 1 / (list.indexOf(c) + 1);
+				function relatedRisks(r, n = 12) {
+					const score = new Map();
+					for (const c of r.controls)
+						for (const s of c.risks) {
+							if (s === r) continue;
+							const e = score.get(s) || { s, v: 0, shared: [] };
+							e.v += rank(r.controls, c) * rank(s.controls, c);
+							e.shared.push(c);
+							score.set(s, e);
+						}
+					for (const e of score.values()) {
+						if (e.s.sub === r.sub && r.sub !== "X") e.v += 0.5;
+						if (e.s.entity === r.entity && e.s.intent === r.intent && e.s.timing === r.timing) e.v += 0.15;
+					}
+					return [...score.values()].sort((a, b) => b.v - a.v).slice(0, n);
+				}
+				function pairedControls(c, n = 10) {
+					const cnt = new Map();
+					for (const r of c.risks) for (const o of r.controls) if (o !== c) cnt.set(o, (cnt.get(o) || 0) + 1);
+					return [...cnt].sort((a, b) => b[1] - a[1]).slice(0, n);
+				}
+				function controlCounts(rs) {
+					const cnt = new Map();
+					for (const r of rs) r.controls.forEach((c, i) => cnt.set(c, (cnt.get(c) || 0) + (i ? 0.5 : 1)));
+					return [...cnt].sort((a, b) => b[1] - a[1]);
+				}
+				function subCounts(rs) {
+					return [...d3.rollup(rs, (v) => v.length, (r) => r.sub)].map(([k, v]) => [subMap.get(k), v]).sort((a, b) => b[1] - a[1]);
+				}
+				const subVec = new Map(subs.map((s) => [s, new Map(controlCounts(s.risks))]));
+				function relatedSubs(s, n = 6) {
+					const a = subVec.get(s);
+					const norm = (m) => Math.sqrt(d3.sum([...m.values()], (x) => x * x)) || 1;
+					return subs
+						.filter((t) => t !== s)
+						.map((t) => {
+							const b = subVec.get(t);
+							let dot = 0;
+							for (const [c, v] of a) dot += v * (b.get(c) || 0);
+							return [t, dot / norm(a) / norm(b)];
+						})
+						.sort((x, y) => y[1] - x[1])
+						.slice(0, n);
+				}
+				function itemsOf(ctrls) {
+					const set = new Set(ctrls);
+					return [...items.values()].filter((it) => it.controls.some((c) => set.has(c)));
+				}
+
+				// ---------- list markup ----------
+				const swRisk = (r) => `<span class="sw" style="background:${dColor(r.domain)}"></span>`;
+				const swNone = `<span></span>`;
+				const swCtl = `<span class="sw" style="background:var(--ink2);border-radius:2px"></span>`;
+				const swFw = `<span class="sw" style="border:1.5px solid var(--ink2);transform:rotate(45deg) scale(.8)"></span>`;
+				const row = (h, sw, name, v = "", extra = "", cls = "") => `<a class="item ${cls}" href="${h}">${sw}<span class="nm">${name}</span><span class="v">${v}</span>${extra}</a>`;
+				const bar = (v, max) => `<span class="bar" style="width:${Math.max(2, (v / max) * 100)}%"></span>`;
+				const sec = (title, n, body, action = "") => `<section class="sec"><h3>${esc(title)}${n != null ? `<span class="n">${fmt(n)}</span>` : ""}${action}</h3>${body}</section>`;
+				const riskRow = (r, why = "") => row(hrefOf.risk(r), swRisk(r), esc(r.name), esc(r.paper.ref), why ? `<span class="why">${why}</span>` : "");
+				const ctlRow = (c, v = "", extra = "", cls = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, v, extra, cls);
+				const subRow = (s, v = "", extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), v, extra);
+				const allBtn = (key) => `<button data-all="${key}">All</button>`;
+				function fwBlock(its) {
+					return FW_ORDER.map((fw) => {
+						const list = its.filter((it) => it.fw === fw);
+						if (!list.length) return "";
+						return `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${list.map((it) => row(hrefOf.item(it), swFw, esc(itemName(it)))).join("")}</div>`;
+					}).join("");
+				}
+				const drawerSets = {};
+				function riskList(key, title, rs, n = 15, rowFn = riskRow) {
+					drawerSets[key] = [title, rs];
+					return sec(title, rs.length, rs.slice(0, n).map((r) => rowFn(r)).join(""), rs.length > n ? allBtn(key) : "");
+				}
+
+				// ---------- ego graph ----------
+				const SHAPES = {
+					risk: d3.symbolCircle,
+					control: d3.symbolSquare,
+					item: d3.symbolDiamond,
+					sub: d3.symbolTriangle,
+					paper: d3.symbolCross,
+				};
+				const SHAPE_LABEL = { risk: "Risk", control: "Control", item: "Framework item", sub: "Sub-domain", paper: "Source" };
+				function nodeColor(type, obj) {
+					if (type === "risk") return dColor(obj.domain);
+					if (type === "sub") return dColor(obj.domain);
+					return "var(--ink2)";
+				}
+				function shortLabel(type, obj) {
+					if (type === "control") return obj.id;
+					if (type === "item") return trunc(fwItemLabel(catalog, obj.fw, obj.id), 22);
+					if (type === "sub") return trunc(titleOf.sub(obj), 22);
+					if (type === "paper") return trunc(obj.ref, 22);
+					return trunc(obj.name, 22);
+				}
+				// adjacency between two neighbor nodes (for cross links)
+				function adjacent(a, b) {
+					const pair = (x, y) => (a.type === x && b.type === y ? [a.obj, b.obj] : b.type === x && a.type === y ? [b.obj, a.obj] : null);
+					let p;
+					if ((p = pair("risk", "control"))) return p[0].controls.includes(p[1]);
+					if ((p = pair("control", "item"))) return p[1].controls.includes(p[0]);
+					if ((p = pair("risk", "sub"))) return p[0].sub === p[1].code;
+					if ((p = pair("risk", "paper"))) return p[0].paper === p[1];
+					return false;
+				}
+				function ego(el, focus, groups) {
+					const nodes = groups.flatMap(([type, objs]) => objs.map((obj) => ({ type, obj })));
+					const W = 760,
+						H = 640,
+						cx = W / 2,
+						cy = H / 2,
+						R = 190;
+					const n = nodes.length;
+					// spread groups around the circle with a gap between them
+					const gap = 0.6;
+					const slots = n + groups.filter(([, o]) => o.length).length * gap;
+					let pos = 0;
+					let prevType;
+					for (const d of nodes) {
+						if (d.type !== prevType) pos += gap;
+						prevType = d.type;
+						const a = ((pos + 0.5) / slots) * 2 * Math.PI - Math.PI / 2;
+						d.a = a;
+						d.x = cx + R * Math.cos(a);
+						d.y = cy + R * Math.sin(a);
+						pos += 1;
+					}
+					const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+					const cross = [];
+					for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (nodes[i].type !== nodes[j].type && adjacent(nodes[i], nodes[j])) cross.push([nodes[i], nodes[j]]);
+					svg.append("g")
+						.attr("fill", "none")
+						.attr("stroke", "var(--grid)")
+						.selectAll("path")
+						.data(cross)
+						.join("path")
+						.attr("d", ([a, b]) => `M${a.x},${a.y}Q${cx},${cy} ${b.x},${b.y}`);
+					svg.append("g")
+						.attr("stroke", "var(--axis)")
+						.selectAll("line")
+						.data(nodes)
+						.join("line")
+						.attr("x1", cx)
+						.attr("y1", cy)
+						.attr("x2", (d) => d.x)
+						.attr("y2", (d) => d.y);
+					const g = svg
+						.append("g")
+						.selectAll("a")
+						.data(nodes)
+						.join("a")
+						.attr("class", "node")
+						.attr("href", (d) => hrefOf[d.type](d.obj))
+						.attr("transform", (d) => `translate(${d.x},${d.y})`);
+					g.append("path")
+						.attr("d", (d) => d3.symbol(SHAPES[d.type], d.type === "risk" ? 90 : 110)())
+						.attr("fill", (d) => (d.type === "item" ? "var(--bg)" : nodeColor(d.type, d.obj)))
+						.attr("stroke", (d) => (d.type === "item" ? "var(--ink2)" : "var(--bg)"))
+						.attr("stroke-width", (d) => (d.type === "item" ? 1.5 : 2));
+					// radial labels, flipped on the left half so they read left to right
+					g.append("text")
+						.attr("class", "halo")
+						.attr("transform", (d) => `rotate(${((Math.cos(d.a) >= 0 ? d.a : d.a + Math.PI) * 180) / Math.PI})`)
+						.attr("x", (d) => (Math.cos(d.a) >= 0 ? 10 : -10))
+						.attr("dy", "0.35em")
+						.attr("text-anchor", (d) => (Math.cos(d.a) >= 0 ? "start" : "end"))
+						.text((d) => shortLabel(d.type, d.obj));
+					hover(g, (d) => `<b>${esc(titleOf[d.type](d.obj))}</b>${d.type === "control" ? `<div>${esc(d.obj.objective)}</div>` : ""}${d.type === "risk" ? tipRow(dColor(d.obj.domain), d.obj.subLabel) + tipRow(null, d.obj.paper.ref) : ""}`);
+					const c = svg.append("g").attr("transform", `translate(${cx},${cy})`);
+					c.append("path")
+						.attr("d", d3.symbol(SHAPES[focus.type], 420)())
+						.attr("fill", focus.type === "item" ? "var(--bg)" : nodeColor(focus.type, focus.obj))
+						.attr("stroke", focus.type === "item" ? "var(--ink)" : "var(--bg)")
+						.attr("stroke-width", 3);
+					c.append("text")
+						.attr("class", "halo")
+						.attr("y", 30)
+						.attr("text-anchor", "middle")
+						.style("font-weight", 600)
+						.style("fill", "var(--ink)")
+						.text(trunc(titleOf[focus.type](focus.obj), 34));
+					const used = [...new Set([focus.type, ...nodes.map((d) => d.type)])];
+					el.insertAdjacentHTML(
+						"beforeend",
+						`<div class="shapes">${used.map((t) => `<span><svg width="12" height="12" viewBox="-6 -6 12 12"><path d="${d3.symbol(SHAPES[t], 40)()}" fill="${t === "item" ? "none" : "var(--ink2)"}" stroke="${t === "item" ? "var(--ink2)" : "none"}"/></svg>${SHAPE_LABEL[t]}</span>`).join("")}</div>`
+					);
+				}
+
+				// ---------- pages ----------
+				const page = {
+					risk(r) {
+						const rel = relatedRisks(r);
+						const its = itemsOf(r.controls);
+						const siblings = r.paper.risks.filter((s) => s !== r && s.category === r.category);
+						return {
+							head: `<h2>${swRisk(r)}<span>${esc(r.name)}</span></h2>
+							<div class="meta"><a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.id)}</span></div>
+							${r.description ? `<p>${esc(r.description)}</p>` : ""}
+							<div class="chips"><span class="chip">${esc(r.entity)}</span><span class="chip">${esc(r.intent)}</span><span class="chip">${esc(r.timing)}</span></div>`,
+							ego: [["control", r.controls], ["item", its.filter((it) => it.fw === "owasp_llm_2026" || it.fw === "owasp_agentic_2026" || it.fw === "mitre_atlas").slice(0, 8)], ["risk", rel.slice(0, 8).map((e) => e.s)], ["sub", [subMap.get(r.sub)]], ["paper", [r.paper]]],
+							body: [
+								sec("Controls", r.controls.length, r.controls.map((c, i) => ctlRow(c, i ? "" : "primary", `<span class="why">${esc(c.objective)}</span>`, i ? "" : "primary")).join("")),
+								sec("Related risks", rel.length, rel.map((e) => riskRow(e.s, [e.shared.map((c) => c.id).join(", "), e.s.sub === r.sub && r.sub !== "X" ? "same sub-domain" : "", e.s.paper === r.paper ? "same source" : ""].filter(Boolean).join("  /  "))).join("")),
+								sec("Frameworks", its.length, fwBlock(its)),
+								siblings.length ? riskList("sib", "Same category in source", siblings, 8) : "",
+							],
+						};
+					},
+					control(c) {
+						const paired = pairedControls(c);
+						const its = itemsOf([c]);
+						const prim = c.risks.filter((r) => r.controls[0] === c);
+						const bySub = subCounts(c.risks);
+						const top = [...prim, ...c.risks.filter((r) => r.controls[0] !== c)];
+						return {
+							head: `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
+							<div class="meta"><span>${esc(catalog.families[c.family])}</span><span>${esc(c.type)}</span><span>${c.lifecycle.map(esc).join(", ")}</span><span>${fmt(prim.length)} primary of ${fmt(c.risks.length)} risks</span></div>
+							<p>${esc(c.objective)}</p>`,
+							ego: [["item", its.filter((it) => it.fw !== "owasp_llm_2025").slice(0, 10)], ["control", paired.slice(0, 6).map((p) => p[0])], ["sub", bySub.slice(0, 5).map((s) => s[0])], ["risk", prim.slice(0, 6)]],
+							body: [
+								sec("Frameworks", its.length, fwBlock(its)),
+								sec("Often paired with", paired.length, paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
+								sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+								riskList("ctl", "Risks", top, 15, (r) => riskRow(r, r.controls[0] === c ? "primary control" : "")),
+							],
+						};
+					},
+					item(it) {
+						const set = new Set(it.controls);
+						const rs = risks.filter((r) => r.controls.some((c) => set.has(c)));
+						const others = itemsOf(it.controls).filter((o) => o.fw !== it.fw && !(it.fw.startsWith("owasp_llm") && o.fw.startsWith("owasp_llm")));
+						const bySub = subCounts(rs);
+						return {
+							head: `<h2>${swFw}<span>${esc(itemName(it))}</span></h2>
+							<div class="meta"><a href="${esc(catalog.frameworks[it.fw].url)}" target="_blank" rel="noopener">${esc(FW_LABEL[it.fw])}</a><span>${fmt(it.controls.length)} controls</span><span>${fmt(rs.length)} risks</span></div>`,
+							ego: [["control", it.controls.slice(0, 10)], ["item", others.filter((o) => o.fw !== "owasp_llm_2025").slice(0, 12)], ["sub", bySub.slice(0, 5).map((s) => s[0])]],
+							body: [
+								sec("Controls", it.controls.length, it.controls.map((c) => ctlRow(c, fmt(c.risks.length))).join("")),
+								sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+								sec("Equivalent items", others.length, fwBlock(others)),
+								riskList("item", "Risks", rs),
+							],
+						};
+					},
+					sub(s) {
+						const cc = controlCounts(s.risks).slice(0, 12);
+						const rel = relatedSubs(s);
+						const byPaper = [...d3.rollup(s.risks, (v) => v.length, (r) => r.paper)].sort((a, b) => b[1] - a[1]);
+						return {
+							head: `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
+							<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.risks.length)} risks</span><span>${fmt(byPaper.length)} sources</span></div>`,
+							ego: [["control", cc.slice(0, 10).map((x) => x[0])], ["sub", rel.map((x) => x[0])], ["paper", byPaper.slice(0, 8).map((x) => x[0])]],
+							body: [
+								sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join("")),
+								sec("Related sub-domains", rel.length, rel.map(([t, v]) => subRow(t, pct(v), bar(v, 1))).join("")),
+								sec("Sources", byPaper.length, byPaper.slice(0, 12).map(([p, v]) => row(hrefOf.paper(p), swNone, esc(p.ref), fmt(v))).join("")),
+								riskList("sub", "Risks", s.risks),
+							],
+						};
+					},
+					paper(p) {
+						const bySub = subCounts(p.risks);
+						const cc = controlCounts(p.risks).slice(0, 10);
+						return {
+							head: `<h2><span>${esc(p.ref)}</span></h2>
+							<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} risks</span></div>
+							<p>${esc(p.title)}</p>`,
+							ego: [["sub", bySub.slice(0, 8).map((s) => s[0])], ["control", cc.slice(0, 8).map((x) => x[0])], ["risk", p.risks.slice(0, 10)]],
+							body: [
+								sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+								sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, "", bar(v, cc[0][1]))).join("")),
+								riskList("paper", "Risks", p.risks, 20),
+							],
+						};
+					},
+				};
+
+				function startPage() {
+					const byDomain = DOMAIN_KEYS.map((k) => subs.filter((s) => s.domain === k));
+					const fams = Object.entries(catalog.families);
+					return `<div class="start">
+						${sec("Sub-domains", subs.length, byDomain.flat().map((s) => subRow(s, fmt(s.risks.length))).join(""))}
+						${sec("Controls", controls.length, fams.map(([f, name]) => `<div class="fwgroup"><div class="fwn">${esc(name)}</div>${controls.filter((c) => c.family === f).map((c) => ctlRow(c, fmt(c.risks.length))).join("")}</div>`).join(""))}
+						${sec("Frameworks", null, FW_ORDER.filter((fw) => fw.startsWith("owasp_llm_2026") || fw === "owasp_agentic_2026" || fw === "owasp_ml_2023" || fw === "nist_ai_600_1").map((fw) => `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${[...items.values()].filter((it) => it.fw === fw).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true })).map((it) => row(hrefOf.item(it), swFw, esc(itemName(it)))).join("")}</div>`).join(""))}
+					</div>`;
+				}
+
+				// ---------- search ----------
+				const index = [
+					...risks.map((r) => ({ h: hrefOf.risk(r), t: r.name, k: r.paper.ref, s: `${r.name} ${r.id} ${r.paper.ref} ${r.category}`.toLowerCase(), w: 3 })),
+					...controls.map((c) => ({ h: hrefOf.control(c), t: `${c.id} ${c.name}`, k: "Control", s: `${c.id} ${c.name}`.toLowerCase(), w: 0 })),
+					...[...items.values()].map((it) => ({ h: hrefOf.item(it), t: itemName(it), k: FW_LABEL[it.fw], s: `${it.id} ${itemName(it)} ${FW_LABEL[it.fw]}`.toLowerCase(), w: 1 })),
+					...subs.map((s) => ({ h: hrefOf.sub(s), t: titleOf.sub(s), k: "Sub-domain", s: titleOf.sub(s).toLowerCase(), w: 0 })),
+					...papers.map((p) => ({ h: hrefOf.paper(p), t: p.ref, k: "Source", s: `${p.ref} ${p.title}`.toLowerCase(), w: 2 })),
+				];
+				const finder = document.createElement("div");
+				finder.className = "finder";
+				finder.innerHTML = `<input class="search" type="search" placeholder="risk, control, OWASP item, source" autocomplete="off"><div class="results"></div>`;
+				ui.controls.appendChild(finder);
+				const input = finder.querySelector("input");
+				const results = finder.querySelector(".results");
+				let hi = 0;
+				function search() {
+					const q = input.value.trim().toLowerCase();
+					if (!q) return results.classList.remove("on");
+					const words = q.split(/\s+/);
+					const hits = index
+						.filter((x) => words.every((w) => x.s.includes(w)))
+						.sort((a, b) => a.w - b.w || (b.s.startsWith(q) ? 1 : 0) - (a.s.startsWith(q) ? 1 : 0))
+						.slice(0, 14);
+					hi = 0;
+					results.innerHTML = hits.length ? hits.map((x, i) => `<a href="${x.h}" class="${i ? "" : "hi"}"><span>${esc(trunc(x.t, 70))}</span><span class="k">${esc(x.k)}</span></a>`).join("") : `<a><span class="k">No matches</span></a>`;
+					results.classList.add("on");
+				}
+				input.oninput = search;
+				input.onfocus = search;
+				input.onkeydown = (e) => {
+					const links = [...results.querySelectorAll("a[href]")];
+					if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+						e.preventDefault();
+						hi = (hi + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+						links.forEach((a, i) => a.classList.toggle("hi", i === hi));
+					} else if (e.key === "Enter" && links[hi]) {
+						location.hash = links[hi].getAttribute("href");
+						input.value = "";
+						input.blur();
+					} else if (e.key === "Escape") results.classList.remove("on");
+				};
+				document.addEventListener("click", (e) => !finder.contains(e.target) && results.classList.remove("on"));
+				results.addEventListener("click", () => {
+					results.classList.remove("on");
+					input.value = "";
+				});
+
+				// ---------- render ----------
+				const trail = [];
+				function render() {
+					tip.hide();
+					drawer.close();
+					results.classList.remove("on");
+					const f = resolve(location.hash);
+					if (!f) {
+						ui.chart.innerHTML = startPage();
+						trailEl.innerHTML = "";
+						document.title = "Navigator | AI Risk Repository";
+						return;
+					}
+					const h = hrefOf[f.type](f.obj);
+					const at = trail.indexOf(h);
+					if (at >= 0) trail.splice(at, 1);
+					trail.push(h);
+					if (trail.length > 10) trail.shift();
+					trailEl.innerHTML = trail.map((t) => `<a href="${t}" class="${t === h ? "cur" : ""}">${esc(titleOf[resolve(t).type](resolve(t).obj))}</a>`).join("");
+
+					const p = page[f.type](f.obj);
+					document.title = `${titleOf[f.type](f.obj)} | Navigator`;
+					ui.chart.innerHTML = `<div class="nav"><section class="focus">${p.head}</section><div class="ego"></div><div class="cols">${p.body.join("")}</div></div>`;
+					ego(ui.chart.querySelector(".ego"), f, p.ego);
+					ui.chart.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => drawer.open(...drawerSets[b.dataset.all])));
+					window.scrollTo(0, 0);
+				}
+				window.addEventListener("hashchange", render);
+				render();
+			});
+		</script>
+	</body>
+</html>

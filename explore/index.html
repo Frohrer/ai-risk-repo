@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Views | AI Risk Repository</title>
-		<link rel="stylesheet" href="shared.css?v=3" />
+		<link rel="stylesheet" href="shared.css?v=4" />
 	</head>
 	<body>
 		<header class="top">
@@ -24,6 +24,9 @@
 				timeline: [20, 34, 28, 60, 72, 45].map((h, i) => [0.4, 0.35, 0.25].map((f, j, a) => { const y0 = a.slice(0, j).reduce((s, x) => s + x, 0); return `<rect x="${26 + i * 20}" y="${80 - h * (y0 + f)}" width="14" height="${h * f - 1}" fill="var(--d${[1, 2, 7][j]})"/>`; }).join("")).join(""),
 				units: [...Array(7)].map((_, b) => [...Array(12)].map((_, k) => `<circle cx="${18 + b * 19 + (k % 3) * 5}" cy="${20 + Math.floor(k / 3) * 5 + (b % 3) * 4}" r="1.8" fill="var(--d${b + 1})"/>`).join("")).join(""),
 				controls: [...Array(7)].map((_, r) => `<rect x="20" y="${12 + r * 10}" width="${18 + ((r * 7) % 5) * 6}" height="6" rx="2" fill="var(--axis)"/>` + [...Array(6)].map((_, c) => `<rect x="${70 + c * 13}" y="${12 + r * 10}" width="11" height="8" rx="2" fill="var(--q${1 + ((r * 2 + c * 3) % 7)})"/>`).join("")).join(""),
+				navigator: `<g stroke="var(--axis)">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<line x1="80" y1="45" x2="${(80 + 34 * Math.cos(i * 0.785)).toFixed(1)}" y2="${(45 + 34 * Math.sin(i * 0.785)).toFixed(1)}"/>`).join("")}</g>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<circle cx="${(80 + 34 * Math.cos(i * 0.785)).toFixed(1)}" cy="${(45 + 34 * Math.sin(i * 0.785)).toFixed(1)}" r="4" fill="${i % 3 ? "var(--ink2)" : `var(--d${i + 1})`}"/>`).join("")}<circle cx="80" cy="45" r="8" fill="var(--d2)"/>`,
+				exposure: `<rect x="22" y="18" width="116" height="10" rx="3" fill="var(--grid)"/><rect x="22" y="18" width="64" height="10" rx="3" fill="var(--good)"/><rect x="88" y="18" width="22" height="10" fill="var(--warn)"/><rect x="112" y="18" width="26" height="10" rx="3" fill="var(--crit)"/>${[0, 1, 2, 3].map((r) => `<rect x="22" y="${40 + r * 11}" width="${30 + r * 18}" height="6" rx="2" fill="var(--good)"/><rect x="${54 + r * 18}" y="${40 + r * 11}" width="${70 - r * 16}" height="6" rx="2" fill="var(--crit)"/>`).join("")}`,
+				pairs: [...Array(8)].map((_, r) => [...Array(8)].map((_, c) => (r === c ? "" : `<rect x="${44 + c * 9}" y="${8 + r * 9}" width="8" height="8" rx="1.5" fill="var(--q${1 + ((Math.abs(r - c) < 2 ? 5 : 0) + ((r + c) % 3))})"/>`)).join("")).join(""),
 				chains: `<g stroke="var(--axis)"><line x1="25" y1="12" x2="25" y2="80"/><line x1="65" y1="12" x2="65" y2="80"/><line x1="105" y1="12" x2="105" y2="80"/><line x1="145" y1="12" x2="145" y2="80"/></g><g fill="none" stroke-width="1.5" opacity=".75"><path d="M25 20 C45 20 45 50 65 50 S85 30 105 30 S125 70 145 70" stroke="var(--d1)"/><path d="M25 60 C45 60 45 30 65 30 S85 64 105 64 S125 24 145 24" stroke="var(--d2)"/><path d="M25 40 C45 40 45 70 65 70 S85 46 105 46 S125 48 145 48" stroke="var(--d7)"/></g>`,
 			};
 			function arc(i, r0, r1) {
@@ -43,6 +46,9 @@
 				["units", "Every risk"],
 				["chains", "Risk chains"],
 				["controls", "Controls"],
+				["navigator", "Navigator"],
+				["exposure", "Exposure"],
+				["pairs", "Control pairs"],
 			];
 			document.getElementById("gallery").innerHTML = views
 				.map(([id, t], i) => `<a class="card" href="${id}.html"><svg viewBox="0 0 160 90" aria-hidden="true">${thumbs[id]}</svg><span class="t"><span class="num">${String(i + 1).padStart(2, "0")}</span>${t}</span></a>`)

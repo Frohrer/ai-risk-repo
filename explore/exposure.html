@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>AI Risk Repository</title>
+		<link rel="stylesheet" href="shared.css?v=4" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+		<script src="shared.js?v=4"></script>
+		<style>
+			.wrap {
+				display: grid;
+				grid-template-columns: 360px minmax(0, 1fr);
+				gap: 32px;
+				padding: 0 24px 48px;
+				max-width: 1500px;
+			}
+			.checklist {
+				position: sticky;
+				top: 72px;
+				max-height: calc(100vh - 90px);
+				overflow-y: auto;
+				padding-right: 8px;
+			}
+			.fam {
+				border-bottom: 1px solid var(--grid);
+				padding: 6px 0;
+			}
+			.fam summary {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+				cursor: pointer;
+				font-weight: 600;
+				padding: 4px 0;
+				list-style: none;
+			}
+			.fam summary::-webkit-details-marker {
+				display: none;
+			}
+			.fam summary .n {
+				margin-left: auto;
+				color: var(--muted);
+				font-weight: 400;
+				font-variant-numeric: tabular-nums;
+				font-size: 12px;
+			}
+			.ctl {
+				display: grid;
+				grid-template-columns: 16px 58px minmax(0, 1fr) auto;
+				gap: 6px;
+				align-items: baseline;
+				padding: 3px 0;
+				cursor: pointer;
+				font-size: 13px;
+				color: var(--ink2);
+			}
+			.ctl:hover {
+				color: var(--ink);
+			}
+			.ctl b {
+				font-weight: 600;
+				color: var(--ink);
+				font-variant-numeric: tabular-nums;
+			}
+			.ctl .v {
+				color: var(--muted);
+				font-size: 12px;
+				font-variant-numeric: tabular-nums;
+			}
+			.ctl input,
+			.fam summary input {
+				margin: 0;
+				transform: translateY(2px);
+			}
+			.panel {
+				display: flex;
+				flex-direction: column;
+				gap: 32px;
+				min-width: 0;
+			}
+			.panel h2 {
+				font-size: 15px;
+				margin: 0 0 10px;
+				display: flex;
+				gap: 10px;
+				align-items: baseline;
+			}
+			.panel h2 .n {
+				color: var(--muted);
+				font-weight: 400;
+				font-size: 13px;
+			}
+			.summary {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px 40px;
+				margin-bottom: 12px;
+			}
+			.figure {
+				display: flex;
+				flex-direction: column;
+				cursor: pointer;
+			}
+			.figure .num {
+				font-size: 30px;
+				font-weight: 600;
+				line-height: 1.1;
+			}
+			.figure .lab {
+				display: inline-flex;
+				gap: 6px;
+				align-items: center;
+				color: var(--ink2);
+			}
+			.figure .lab i {
+				font-style: normal;
+				font-weight: 700;
+				width: 14px;
+				text-align: center;
+			}
+			.stack {
+				display: flex;
+				gap: 2px;
+				height: 14px;
+				border-radius: 4px;
+				overflow: hidden;
+			}
+			.stack span {
+				height: 100%;
+				cursor: pointer;
+				transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+			}
+			.s-good {
+				background: var(--good);
+			}
+			.s-warn {
+				background: var(--warn);
+			}
+			.s-crit {
+				background: var(--crit);
+			}
+			.i-good {
+				color: var(--good);
+			}
+			.i-warn {
+				color: var(--warn);
+			}
+			.i-crit {
+				color: var(--crit);
+			}
+			table {
+				border-collapse: collapse;
+				width: 100%;
+				font-size: 13px;
+			}
+			th {
+				text-align: left;
+				font-weight: 600;
+				color: var(--ink2);
+				padding: 4px 8px 6px 0;
+				border-bottom: 1px solid var(--axis);
+				white-space: nowrap;
+			}
+			td {
+				padding: 5px 8px 5px 0;
+				border-bottom: 1px solid var(--grid);
+				vertical-align: middle;
+			}
+			td.num,
+			th.num {
+				text-align: right;
+				font-variant-numeric: tabular-nums;
+			}
+			td .stack {
+				height: 10px;
+				min-width: 160px;
+			}
+			td a {
+				text-decoration: none;
+			}
+			td a:hover {
+				text-decoration: underline;
+			}
+			.add {
+				border: 1px solid var(--border);
+				background: var(--surface);
+				border-radius: 6px;
+				padding: 1px 8px;
+				cursor: pointer;
+			}
+			.add:hover {
+				background: var(--hover);
+			}
+			.fwrow summary {
+				display: grid;
+				grid-template-columns: 170px minmax(0, 1fr) 70px;
+				gap: 12px;
+				align-items: center;
+				cursor: pointer;
+				padding: 5px 0;
+				list-style: none;
+				border-bottom: 1px solid var(--grid);
+			}
+			.fwrow summary::-webkit-details-marker {
+				display: none;
+			}
+			.fwrow summary .num {
+				text-align: right;
+				font-variant-numeric: tabular-nums;
+				color: var(--ink2);
+			}
+			.fwrow .missing {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px;
+				padding: 8px 0 12px;
+			}
+			.fwrow .missing a {
+				text-decoration: none;
+			}
+			@media (max-width: 900px) {
+				.wrap {
+					grid-template-columns: minmax(0, 1fr);
+				}
+				.checklist {
+					position: static;
+					max-height: none;
+					order: 1;
+				}
+				.panel section {
+					overflow-x: auto;
+				}
+			}
+			@media (max-width: 640px) {
+				.wrap {
+					padding: 0 16px 48px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<script>
+			const ui = shell("exposure");
+			const KEY = "exposure.controls";
+
+			loadData().then((D) => {
+				const { risks, subs, controls, controlMap, catalog } = D;
+
+				// ---------- state: implemented controls, in hash and localStorage ----------
+				const have = new Set();
+				function readState() {
+					const m = location.hash.match(/c=([^&]*)/);
+					let ids = m ? decodeURIComponent(m[1]).split(",") : null;
+					if (!ids) {
+						try {
+							ids = JSON.parse(localStorage.getItem(KEY) || "[]");
+						} catch {
+							ids = [];
+						}
+					}
+					have.clear();
+					ids.filter((id) => controlMap.has(id)).forEach((id) => have.add(id));
+				}
+				function saveState() {
+					const ids = controls.filter((c) => have.has(c.id)).map((c) => c.id);
+					history.replaceState(null, "", ids.length ? `#c=${ids.join(",")}` : location.pathname);
+					try {
+						localStorage.setItem(KEY, JSON.stringify(ids));
+					} catch {}
+				}
+				readState();
+
+				// ---------- controls row ----------
+				const clear = Object.assign(document.createElement("button"), { className: "btn", textContent: "Clear" });
+				clear.onclick = () => (have.clear(), update());
+				const all = Object.assign(document.createElement("button"), { className: "btn", textContent: "Select all" });
+				all.onclick = () => (controls.forEach((c) => have.add(c.id)), update());
+				ui.controls.append(clear, all);
+				const stat = Object.assign(document.createElement("span"), { className: "stat" });
+				ui.controls.appendChild(stat);
+				const scope = domainLegend(ui.legend, d3.rollup(risks, (v) => v.length, (r) => r.domain), () => update());
+
+				ui.chart.className = "";
+				ui.chart.innerHTML = `<div class="wrap"><aside class="checklist"></aside><div class="panel">
+					<section><h2>Coverage</h2><div class="summary"></div><div class="stack" id="total"></div></section>
+					<section><h2>Next controls</h2><table id="next"></table></section>
+					<section><h2>Sub-domains</h2><table id="subs"></table></section>
+					<section><h2>Frameworks</h2><div id="fws"></div></section>
+				</div></div>`;
+				const $ = (s) => ui.chart.querySelector(s);
+
+				// ---------- checklist ----------
+				const fams = Object.entries(catalog.families);
+				$(".checklist").innerHTML = fams
+					.map(
+						([f, name]) => `<details class="fam" open data-f="${f}"><summary><input type="checkbox" data-fam="${f}" aria-label="${esc(name)}">${esc(name)}<span class="n"></span></summary>
+						${controls
+							.filter((c) => c.family === f)
+							.map((c) => `<label class="ctl" title="${esc(c.objective)}"><input type="checkbox" data-id="${c.id}"><b>${c.id}</b><span>${esc(c.name)}</span><span class="v">${fmt(c.risks.length)}</span></label>`)
+							.join("")}</details>`
+					)
+					.join("");
+				$(".checklist").addEventListener("change", (e) => {
+					const t = e.target;
+					if (t.dataset.id) t.checked ? have.add(t.dataset.id) : have.delete(t.dataset.id);
+					if (t.dataset.fam) controls.filter((c) => c.family === t.dataset.fam).forEach((c) => (t.checked ? have.add(c.id) : have.delete(c.id)));
+					update();
+				});
+				$(".checklist").addEventListener("click", (e) => e.target.dataset.fam && e.stopPropagation());
+
+				// ---------- model ----------
+				// covered: primary control in place. partial: some other mapped control in place. open: none.
+				const STATES = [
+					["good", "Covered", "✓"],
+					["warn", "Partial", "◐"],
+					["crit", "Open", "✕"],
+				];
+				const stateOf = (r) => (r.controls[0] && have.has(r.controls[0].id) ? "good" : r.controls.some((c) => have.has(c.id)) ? "warn" : "crit");
+				const split = (rs) => {
+					const g = d3.group(rs, stateOf);
+					return Object.fromEntries(STATES.map(([k]) => [k, g.get(k) || []]));
+				};
+				function stack(parts, total, title) {
+					return STATES.map(([k, label]) => `<span class="s-${k}" style="width:${(parts[k].length / total) * 100}%" data-k="${k}" data-title="${esc(title)}" title="${label}: ${fmt(parts[k].length)}"></span>`).join("");
+				}
+				let sets = {};
+				function bindStacks(root) {
+					root.querySelectorAll(".stack span, .figure").forEach((el) => {
+						el.onclick = () => {
+							const [rs, title] = sets[el.dataset.set || el.parentElement.dataset.set] || [];
+							if (!rs) return;
+							const k = el.dataset.k;
+							drawer.open(`${STATES.find((s) => s[0] === k)[1]}: ${title}`, rs[k]);
+						};
+					});
+				}
+
+				function update() {
+					saveState();
+					$(".checklist")
+						.querySelectorAll("input[data-id]")
+						.forEach((i) => (i.checked = have.has(i.dataset.id)));
+					for (const [f] of fams) {
+						const cs = controls.filter((c) => c.family === f);
+						const on = cs.filter((c) => have.has(c.id)).length;
+						const box = $(`input[data-fam="${f}"]`);
+						box.checked = on === cs.length;
+						box.indeterminate = on > 0 && on < cs.length;
+						$(`details[data-f="${f}"] .n`).textContent = `${on}/${cs.length}`;
+					}
+					stat.textContent = `${have.size} of ${controls.length} controls in place`;
+
+					const inScope = risks.filter((r) => scope.has(r.domain) && r.controls.length);
+					const parts = split(inScope);
+					sets = { total: [parts, "in scope"] };
+
+					// summary figures
+					$(".summary").innerHTML = STATES.map(
+						([k, label, icon]) => `<div class="figure" data-set="total" data-k="${k}"><span class="num">${pct(parts[k].length / (inScope.length || 1))}</span><span class="lab"><i class="i-${k}">${icon}</i>${label} ${fmt(parts[k].length)}</span></div>`
+					).join("");
+					$("#total").dataset.set = "total";
+					$("#total").innerHTML = stack(parts, inScope.length || 1, "in scope");
+
+					// next controls: greedy marginal gain over open risks (primary counts full, secondary half)
+					const gain = controls
+						.filter((c) => !have.has(c.id))
+						.map((c) => {
+							let open = 0,
+								prim = 0,
+								upgrade = 0;
+							for (const r of c.risks) {
+								if (!scope.has(r.domain)) continue;
+								const s = stateOf(r);
+								const isPrim = r.controls[0] === c;
+								if (s === "crit") open++;
+								if (s !== "good" && isPrim) prim++;
+								if (s === "warn" && isPrim) upgrade++;
+							}
+							return { c, open, prim, upgrade, score: open + prim * 0.5 };
+						})
+						.filter((g) => g.score > 0)
+						.sort((a, b) => b.score - a.score)
+						.slice(0, 10);
+					const maxG = gain[0]?.open || 1;
+					$("#next").innerHTML =
+						`<tr><th></th><th>Control</th><th></th><th class="num">Open risks addressed</th><th class="num">Becomes primary cover</th></tr>` +
+						gain
+							.map(
+								(g) => `<tr><td style="width:44px"><button class="add" data-add="${g.c.id}" aria-label="Add ${g.c.id}">+</button></td>
+								<td><a href="navigator.html#control/${g.c.id}"><b>${g.c.id}</b> ${esc(g.c.name)}</a></td>
+								<td style="width:160px"><div class="stack" style="height:6px;min-width:0"><span class="s-crit" style="width:${(g.open / maxG) * 100}%;cursor:default"></span></div></td>
+								<td class="num">${fmt(g.open)}</td><td class="num">${fmt(g.prim)}</td></tr>`
+							)
+							.join("");
+					$("#next")
+						.querySelectorAll("[data-add]")
+						.forEach((b) => (b.onclick = () => (have.add(b.dataset.add), update())));
+
+					// sub-domains
+					const subRows = subs
+						.filter((s) => scope.has(s.domain))
+						.map((s) => {
+							const rs = s.risks.filter((r) => r.controls.length);
+							const p = split(rs);
+							sets[s.code] = [p, s.name];
+							return { s, rs, p, openShare: p.crit.length / (rs.length || 1) };
+						})
+						.sort((a, b) => b.p.crit.length - a.p.crit.length);
+					$("#subs").innerHTML =
+						`<tr><th>Sub-domain</th><th class="num">Risks</th><th class="num">Open</th><th style="width:40%"></th></tr>` +
+						subRows
+							.map(
+								({ s, rs, p }) => `<tr><td><span class="sw" style="display:inline-block;background:${dColor(s.domain)};margin-right:6px"></span><a href="navigator.html#sub/${s.code}">${esc(s.code === "X" ? s.name : `${s.code} ${s.name}`)}</a></td>
+								<td class="num">${fmt(rs.length)}</td><td class="num">${fmt(p.crit.length)}</td>
+								<td><div class="stack" data-set="${s.code}">${stack(p, rs.length || 1, s.name)}</div></td></tr>`
+							)
+							.join("");
+
+					// frameworks: share of each framework's items that have at least one implementing control in place
+					const fwHtml = FW_ORDER.map((fw) => {
+						const ids = [...new Set(controls.flatMap((c) => c.refs[fw] || []))];
+						const order = Object.keys(catalog.frameworks[fw].items);
+						ids.sort((a, b) => order.indexOf(a) - order.indexOf(b) || a.localeCompare(b, undefined, { numeric: true }));
+						const done = ids.filter((id) => controls.some((c) => have.has(c.id) && c.refs[fw]?.includes(id)));
+						const miss = ids.filter((id) => !done.includes(id));
+						const share = done.length / (ids.length || 1);
+						return `<details class="fwrow"><summary><span>${esc(FW_LABEL[fw])}</span><div class="stack" style="height:8px"><span class="s-good" style="width:${share * 100}%;cursor:default"></span><span style="flex:1;background:var(--grid);cursor:default"></span></div><span class="num">${done.length}/${ids.length}</span></summary>
+						<div class="missing">${miss.map((id) => `<a class="ctrl" href="navigator.html#fw/${fw}/${encodeURIComponent(id)}">${esc(fwItemLabel(catalog, fw, id))}</a>`).join("") || `<span class="chip">Complete</span>`}</div></details>`;
+					}).join("");
+					const open = [...$("#fws").querySelectorAll("details[open] summary span:first-child")].map((s) => s.textContent);
+					$("#fws").innerHTML = fwHtml;
+					$("#fws")
+						.querySelectorAll("details")
+						.forEach((d) => open.includes(d.querySelector("summary span").textContent) && (d.open = true));
+
+					bindStacks(ui.chart);
+				}
+				update();
+			});
+		</script>
+	</body>
+</html>

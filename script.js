@@ -112,6 +112,8 @@ function formatChildRow(d) {
             <dd>${d[11] || "N/A"}</dd>
             <dt>Source:</dt>
             <dd>${d[0] || "N/A"}</dd>
+            <dt>Related:</dt>
+            <dd><a href="explore/navigator.html#risk/${encodeURIComponent(d.uid)}">Navigator</a></dd>
         </dl>
     `;
 }
@@ -126,7 +128,7 @@ function formatControls(evId) {
 	return ids
 		.map((id) => globalControls.get(id))
 		.filter(Boolean)
-		.map((c) => `<a href="explore/controls.html#${c.id}" class="me-2"><strong>${c.id}</strong> ${escapeHtml(c.name)}</a>`)
+		.map((c) => `<a href="explore/navigator.html#control/${c.id}" class="me-2"><strong>${c.id}</strong> ${escapeHtml(c.name)}</a>`)
 		.join("<br>");
 }
 

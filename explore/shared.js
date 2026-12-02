@@ -12,6 +12,9 @@ const VIEWS = [
 	["units", "Every risk"],
 	["chains", "Risk chains"],
 	["controls", "Controls"],
+	["navigator", "Navigator"],
+	["exposure", "Exposure"],
+	["pairs", "Control pairs"],
 ];
 
 const DOMAIN_KEYS = ["1", "2", "3", "4", "5", "6", "7", "X"];
@@ -168,11 +171,11 @@ const drawer = (() => {
 				.slice(0, 400)
 				.map(
 					(r) => `<article class="risk">
-				<h3><span class="sw" style="background:${dColor(r.domain)}"></span><span>${esc(r.name)}</span></h3>
+				<h3><span class="sw" style="background:${dColor(r.domain)}"></span><a href="navigator.html#risk/${encodeURIComponent(r.id)}">${esc(r.name)}</a></h3>
 				<div class="meta"><span>${esc(r.paper.ref)}</span><span>${esc(r.level)}</span><span>${esc(r.subLabel)}</span></div>
 				${r.description ? `<p>${esc(r.description)}</p>` : ""}
 				<div class="chips"><span class="chip">${esc(r.entity)}</span><span class="chip">${esc(r.intent)}</span><span class="chip">${esc(r.timing)}</span></div>
-				${r.controls.length ? `<div class="ctrls">${r.controls.map((c, i) => `<a class="ctrl${i ? "" : " primary"}" href="controls.html#${c.id}" title="${esc(c.objective)}"><b>${c.id}</b> ${esc(c.name)}</a>`).join("")}</div>` : ""}
+				${r.controls.length ? `<div class="ctrls">${r.controls.map((c, i) => `<a class="ctrl${i ? "" : " primary"}" href="navigator.html#control/${c.id}" title="${esc(c.objective)}"><b>${c.id}</b> ${esc(c.name)}</a>`).join("")}</div>` : ""}
 			</article>`
 				)
 				.join("");

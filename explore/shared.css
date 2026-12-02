@@ -26,6 +26,9 @@
 	--q7: #0d366b;
 	--qink-dark: #0b0b0b;
 	--qink-light: #ffffff;
+	--good: #0ca30c;
+	--warn: #fab219;
+	--crit: #d03b3b;
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
@@ -373,6 +376,12 @@ input {
 	display: flex;
 	gap: 8px;
 	align-items: baseline;
+}
+.risk h3 a {
+	text-decoration: none;
+}
+.risk h3 a:hover {
+	text-decoration: underline;
 }
 .risk h3 .sw {
 	transform: translateY(1px);
