@@ -78,11 +78,25 @@
 			ui.legend.remove();
 			ui.chart.className = "";
 
-			d3.json(`../data/controls.json?v=${DATA_VERSION}`).then((catalog) => {
+			Promise.all([d3.json(`../data/controls.json?v=${DATA_VERSION}`), d3.json(`../data/risk-controls.json?v=${DATA_VERSION}`)]).then(([catalog, mapping]) => {
+				const mapped = Object.keys(mapping.mappings).length;
 				const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 				const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
 
 				ui.chart.innerHTML = `<div class="credits">
+					<section>
+						<h2>${link("https://www.linkedin.com/in/frederic-rohrer/", "Frederic Rohrer")}</h2>
+						<dl>
+							${row("Control catalog", `${fmt(catalog.controls.length)} technical controls in ${Object.keys(catalog.families).length} families`)}
+							${row("Framework crosswalk", `Every control mapped to ${FW_ORDER.length} frameworks, from OWASP and MITRE ATLAS to NIST, ISO/IEC 42001 and the EU AI Act`)}
+							${row("Risk mapping", `${fmt(mapped)} risks mapped to the controls that address them`)}
+							${row("Technical controls", `Implementation requirements for every risk and every control`)}
+							${row("Navigator", "Browsing by domain, control and framework, control coverage, agent prompt")}
+							${row("Data update", "MIT AI Risk Database v4, with the risks added since 2024")}
+							${row("Source", link("https://github.com/Frohrer/ai-risk-repo", "github.com/Frohrer/ai-risk-repo"))}
+						</dl>
+					</section>
+
 					<section>
 						<h2>Data</h2>
 						<cite>Slattery, P., Saeri, A. K., Grundy, E. A. C., Graham, J., Noetel, M., Uuk, R., Dao, J., Pour, S., Casper, S., &amp; Thompson, N. (2024). <i>The AI Risk Repository: A meta-review, database, and taxonomy of risks from artificial intelligence.</i> ${link("https://arxiv.org/abs/2408.12622", "arXiv:2408.12622")}</cite>
@@ -110,13 +124,6 @@
 						</dl>
 					</section>
 
-					<section>
-						<h2>Site</h2>
-						<dl>
-							${row("Built by", link("https://www.linkedin.com/in/frederic-rohrer/", "Frederic Rohrer"))}
-							${row("Source", link("https://github.com/Frohrer/ai-risk-repo", "github.com/Frohrer/ai-risk-repo"))}
-						</dl>
-					</section>
 				</div>`;
 			});
 		</script>
