@@ -100,18 +100,12 @@ input {
 	outline-offset: 2px;
 }
 
-/* the signature: every control, risk and framework id is a small mono tag */
+/* control, risk and framework ids: plain text in their own column */
 .id {
-	display: inline-block;
-	font: 500 12px/18px var(--mono);
+	font-weight: 500;
 	font-variant-numeric: tabular-nums;
-	padding: 0 6px;
-	border-radius: 4px;
-	border: 1px solid var(--border);
-	background: var(--raised);
-	color: var(--ink2);
+	color: var(--ink);
 	white-space: nowrap;
-	vertical-align: 1px;
 }
 .mono {
 	font-family: var(--mono);
