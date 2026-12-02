@@ -23,7 +23,7 @@ const DOMAINS = {
 	5: "Human-Computer Interaction",
 	6: "Socioeconomic & Environmental",
 	7: "AI System Safety & Failures",
-	X: "Excluded",
+	X: "Other",
 };
 const ENTITY = ["Human", "AI", "Other", "Not coded"];
 const INTENT = ["Intentional", "Unintentional", "Other", "Not coded"];
@@ -41,7 +41,7 @@ function causal(v) {
 	return (v || "").replace(/^\d+\s*-\s*/, "").trim() || "Not coded";
 }
 
-const DATA_VERSION = "4.0-1";
+const DATA_VERSION = "4.0-2";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
@@ -62,10 +62,11 @@ function loadData() {
 		for (const r of rows) {
 			const level = r["Category level"];
 			if (level !== "Risk Category" && level !== "Risk Sub-Category") continue;
-			const m = (r["Sub-domain"] || "").match(/^([\dX])\.(\d+)\s*>\s*(.*)$/);
+			// MIT's X.0 Other, X.1 Excluded and blank sub-domains all mean "no specific domain": one Other bucket
+			const m = (r["Sub-domain"] || "").match(/^(\d)\.(\d+)\s*>\s*(.*)$/);
 			const domain = m ? m[1] : "X";
-			const sub = m ? `${m[1]}.${m[2]}` : "X.1";
-			const subName = m ? m[3].trim() : "Excluded";
+			const sub = m ? `${m[1]}.${m[2]}` : "X";
+			const subName = m ? m[3].trim() : "Other";
 			if (!subs.has(sub)) subs.set(sub, { code: sub, name: subName, domain, risks: [] });
 			const paper = papers.get(r.Paper_ID);
 			const n = (seenIds.get(r.Ev_ID) || 0) + 1;
@@ -95,7 +96,7 @@ function loadData() {
 			paper.risks.push(risk);
 			subs.get(sub).risks.push(risk);
 		}
-		const subList = [...subs.values()].sort((a, b) => d3.ascending(a.domain === "X" ? 9 : +a.domain, b.domain === "X" ? 9 : +b.domain) || d3.ascending(+a.code.split(".")[1], +b.code.split(".")[1]));
+		const subList = [...subs.values()].sort((a, b) => d3.ascending(a.domain === "X" ? 9 : +a.domain, b.domain === "X" ? 9 : +b.domain) || d3.ascending(+a.code.split(".")[1] || 0, +b.code.split(".")[1] || 0));
 		const paperList = [...papers.values()].filter((p) => p.risks.length).sort((a, b) => d3.ascending(a.year, b.year) || d3.ascending(a.ref, b.ref));
 		return { risks, papers: paperList, subs: subList, subMap: subs, controls: [...controlMap.values()], controlMap, catalog, mapping };
 	});

@@ -73,6 +73,11 @@ function processData(data) {
 			return categoryLevel !== "paper" && categoryLevel !== "additional evidence";
 		})
 		.map((row) => {
+			// MIT's X.0 Other, X.1 Excluded and blank sub-domains all mean "no specific domain": one Other bucket
+			if (!/^\d/.test(row[subDomainIndex] || "")) {
+				row[domainIndex] = "Other";
+				row[subDomainIndex] = "Other";
+			}
 			const domain = row[domainIndex] || "";
 			const subDomain = row[subDomainIndex] || "";
 
