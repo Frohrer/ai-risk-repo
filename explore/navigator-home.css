@@ -36,6 +36,28 @@
 	width: 19px;
 	height: 19px;
 }
+.nh .agent {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
+	padding: 9px 18px;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	background: none;
+	color: var(--ink2);
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.nh .agent:hover {
+	background: var(--hover);
+	color: var(--ink);
+	border-color: var(--axis);
+}
+.nh .agent.done {
+	color: var(--ink);
+	border-color: var(--axis);
+}
 .nh .finder.big .results {
 	border-radius: 16px;
 	z-index: 40;
@@ -122,9 +144,9 @@
 		transform: translateX(-50%);
 	}
 }
+/* slide only: never hide the rows if animations are paused (background tabs, previews) */
 @keyframes rise {
 	from {
-		opacity: 0;
 		transform: translateY(18px);
 	}
 }
@@ -217,9 +239,15 @@
 	.nh {
 		padding: 0 16px calc(96px + env(safe-area-inset-bottom));
 	}
-	/* the floating bottom search bar replaces the hero on phones */
+	/* the floating bottom search bar replaces the hero search on phones; the prompt button stays */
 	.nh .hero {
+		padding: 20px 0 4px;
+	}
+	.nh .finder.big {
 		display: none;
+	}
+	.nh .agent {
+		margin-top: 0;
 	}
 	.nh .rows {
 		padding-top: 12px;
