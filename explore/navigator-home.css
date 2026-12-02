@@ -216,13 +216,17 @@
 .nh .covlist.all .cov.more {
 	display: grid;
 }
+/* fixed id column so names line up; wrapped names hang under the name, not the id */
 .nh .cov .nm {
+	display: grid;
+	grid-template-columns: 5em minmax(0, 1fr);
+	column-gap: 8px;
 	min-width: 0;
 }
 .nh .cov .nm b {
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
-	margin-right: 8px;
+	white-space: nowrap;
 }
 .nh .fp {
 	display: flex;
