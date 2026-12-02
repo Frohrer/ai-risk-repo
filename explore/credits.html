@@ -44,6 +44,12 @@
 			.credits cite a {
 				color: var(--ink);
 			}
+			.credits .work {
+				margin: 0;
+				padding-left: 18px;
+				display: grid;
+				gap: 4px;
+			}
 			.credits cite {
 				display: block;
 				font-style: normal;
@@ -88,13 +94,7 @@
 						<h2>Data aggregation</h2>
 						<dl>
 							${row("By", link("https://www.linkedin.com/in/frederic-rohrer/", "Frederic Rohrer"))}
-							${row("Control catalog", `${fmt(catalog.controls.length)} technical controls in ${Object.keys(catalog.families).length} families`)}
-							${row("Framework crosswalk", `Every control mapped to ${FW_ORDER.length} frameworks, from OWASP and MITRE ATLAS to NIST, ISO/IEC 42001 and the EU AI Act`)}
-							${row("Risk mapping", `${fmt(mapped)} risks mapped to the controls that address them`)}
-							${row("Technical controls", `Implementation requirements for every risk and every control`)}
-							${row("Navigator", "Browsing by domain, control and framework, control coverage, agent prompt")}
-							${row("Data update", "MIT AI Risk Database v4, with the risks added since 2024")}
-							${row("Source", link("https://github.com/Frohrer/ai-risk-repo", "github.com/Frohrer/ai-risk-repo"))}
+							${row("Work", `<ul class="work"><li>Controls mapped to ${FW_ORDER.length} frameworks</li><li>${fmt(mapped)} risks mapped to controls</li><li>Wrote the technical controls</li></ul>`)}
 						</dl>
 					</section>
 
