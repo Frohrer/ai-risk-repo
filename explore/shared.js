@@ -44,7 +44,7 @@ function causal(v) {
 	return (v || "").replace(/^\d+\s*-\s*/, "").trim() || "Not coded";
 }
 
-const DATA_VERSION = "4.0-3";
+const DATA_VERSION = "4.0-4";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
@@ -53,7 +53,7 @@ function loadData() {
 		d3.json(`../data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
 		d3.json(`../data/control-text.json?v=${DATA_VERSION}`).catch(() => ({ texts: {} })),
 	]).then(([rows, catalog, mapping, ctext]) => {
-		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [] }]));
+		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], text: ctext.controls?.[c.id] || "" }]));
 		const papers = new Map();
 		for (const r of rows) {
 			if (r["Category level"] !== "Paper") continue;

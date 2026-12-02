@@ -50,7 +50,6 @@ const HOME = (() => {
 
 		root.innerHTML = `<div class="nh">
 			<section class="hero">
-				<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 				<div class="slot"></div>
 			</section>
 			<nav class="rows">${rows

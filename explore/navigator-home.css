@@ -11,53 +11,13 @@
 	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s;
 }
 
-/* hero: headline and search */
+/* hero: search */
+/* above the animated rows (their transforms create stacking contexts) so search results overlay them */
 .nh .hero {
 	position: relative;
-	isolation: isolate;
+	z-index: 5;
 	text-align: center;
 	padding: clamp(32px, 9vh, 104px) 0 clamp(32px, 6vh, 72px);
-}
-.nh .aurora {
-	position: absolute;
-	inset: -40px 0 0;
-	z-index: -1;
-	overflow: hidden;
-	pointer-events: none;
-	/* fade the glow out before the box edge so it never shows a hard rectangle */
-	-webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #000 20%, transparent 75%);
-	mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #000 20%, transparent 75%);
-}
-.nh .aurora i {
-	position: absolute;
-	width: 420px;
-	height: 420px;
-	border-radius: 50%;
-	filter: blur(90px);
-	opacity: 0.2;
-	animation: drift 18s ease-in-out infinite alternate;
-}
-.nh .aurora i:nth-child(1) {
-	background: var(--d1);
-	left: 10%;
-	top: 0;
-}
-.nh .aurora i:nth-child(2) {
-	background: var(--d7);
-	right: 10%;
-	top: 30px;
-	animation-delay: -6s;
-}
-.nh .aurora i:nth-child(3) {
-	background: var(--d3);
-	left: 38%;
-	top: 140px;
-	animation-delay: -12s;
-}
-@keyframes drift {
-	to {
-		transform: translate(60px, -40px) scale(1.15);
-	}
 }
 .nh .finder.big {
 	max-width: 640px;

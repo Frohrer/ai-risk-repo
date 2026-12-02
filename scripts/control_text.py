@@ -7,7 +7,9 @@ Runs on the host (opencode is a host CLI). Stdlib only:
     python3 -I scripts/control_text.py [--model google/gemini-4-carbon] [--workers 6] [--batch 15]
 
 Generated batches are cached in data/control-text-cache/ so reruns only fill gaps.
-Writes data/control-text.json: {"model", "generated", "texts": {uid: {"text", "source": "2024" | "llm"}}}.
+Each catalog control in data/controls.json also gets an implementation paragraph, written the same way.
+
+Writes data/control-text.json: {"model", "generated", "texts": {uid: {"text", "source": "2024" | "llm"}}, "controls": {id: text}}.
 """
 
 import argparse
@@ -43,6 +45,24 @@ RISKS
 {risks}
 
 Output format: {{"<risk id>": "<paragraph>", ...}}"""
+
+CONTROL_PROMPT = """You are an AI security and governance engineer writing an implementation standard for a catalog of AI technical controls.
+
+For each control below, write one paragraph of 100 to 150 words describing how to implement it so a security or ML platform team could build and audit it.
+
+Style rules:
+- Match the style of the examples: normative ("shall", "must"), concrete mechanisms, owners, frequencies, thresholds, logging and review.
+- Cover what is built, where it sits in the AI lifecycle, how it is tested, and what evidence shows it works. Use the example risks only to make it concrete.
+- Plain text only. No headings, bullets, markdown, quotes or ids. Do not restate the control name.
+- Do not use any tools. Output a single JSON object and nothing else, mapping each control id to its paragraph.
+
+EXAMPLES
+{examples}
+
+CONTROLS
+{controls}
+
+Output format: {{"<control id>": "<paragraph>", ...}}"""
 
 norm = lambda s: re.sub(r"\W+", " ", (s or "").lower()).strip()
 
@@ -141,7 +161,22 @@ def main():
         paths.append(path)
         if not os.path.exists(path):
             jobs.append((prompt, {u for u, _ in b}, path))
-    print(f"{len(paths)} batches, {len(jobs)} to run", flush=True)
+    # catalog controls, 12 per batch
+    uid_name = {u: (r["Risk subcategory"] if r["Risk subcategory"] not in ("", "-") else r["Risk category"]) for u, r in risks}
+    def cline(c):
+        prim = [uid_name[u] for u, ids in mapping.items() if ids and ids[0] == c["id"] and u in uid_name][:5]
+        return f'{c["id"]} | {c["name"]} | {c["objective"]} | {c["type"]}, {", ".join(c["lifecycle"])} | example risks: {"; ".join(prim) or "none"}'
+    cids = list(ctl)
+    cpaths = []
+    for i in range(0, len(cids), 12):
+        b = cids[i : i + 12]
+        prompt = CONTROL_PROMPT.format(examples=examples, controls="\n".join(cline(ctl[c]) for c in b))
+        h = hashlib.sha1((args.model + prompt).encode()).hexdigest()[:12]
+        path = os.path.join(CACHE, f"c-{h}.json")
+        cpaths.append(path)
+        if not os.path.exists(path):
+            jobs.append((prompt, set(b), path))
+    print(f"{len(paths) + len(cpaths)} batches, {len(jobs)} to run", flush=True)
 
     failed = 0
     with cf.ThreadPoolExecutor(args.workers) as ex:
@@ -159,15 +194,21 @@ def main():
             with open(path, encoding="utf-8") as f:
                 for uid, t in json.load(f).items():
                     texts.setdefault(uid, {"text": t, "source": "llm"})
+    ctexts = {}
+    for path in cpaths:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                ctexts.update(json.load(f))
     order = {u: i for i, (u, _) in enumerate(risks)}
     out = {
         "model": args.model,
         "generated": datetime.date.today().isoformat(),
         "texts": dict(sorted(texts.items(), key=lambda kv: order.get(kv[0], 1e9))),
+        "controls": {c: ctexts[c] for c in cids if c in ctexts},
     }
     with open(os.path.join(ROOT, "data", "control-text.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=0, ensure_ascii=False)
-    print(f"{len(texts)}/{len(risks)} risks have text; {failed} batches failed", flush=True)
+    print(f"{len(texts)}/{len(risks)} risks and {len(out['controls'])}/{len(cids)} controls have text; {failed} batches failed", flush=True)
     raise SystemExit(1 if failed else 0)
 
 

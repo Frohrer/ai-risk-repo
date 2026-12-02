@@ -116,7 +116,7 @@ input {
 	display: flex;
 	align-items: center;
 	gap: 16px;
-	padding: 14px 24px;
+	padding: 14px 12px;
 	border-bottom: 1px solid var(--border);
 	background: var(--surface);
 	position: sticky;
@@ -464,7 +464,6 @@ input {
 }
 
 @media (max-width: 640px) {
-	.top,
 	.controls,
 	.legend,
 	.chart {
