@@ -85,8 +85,9 @@
 
 				ui.chart.innerHTML = `<div class="credits">
 					<section>
-						<h2>${link("https://www.linkedin.com/in/frederic-rohrer/", "Frederic Rohrer")}</h2>
+						<h2>Data aggregation</h2>
 						<dl>
+							${row("By", link("https://www.linkedin.com/in/frederic-rohrer/", "Frederic Rohrer"))}
 							${row("Control catalog", `${fmt(catalog.controls.length)} technical controls in ${Object.keys(catalog.families).length} families`)}
 							${row("Framework crosswalk", `Every control mapped to ${FW_ORDER.length} frameworks, from OWASP and MITRE ATLAS to NIST, ISO/IEC 42001 and the EU AI Act`)}
 							${row("Risk mapping", `${fmt(mapped)} risks mapped to the controls that address them`)}
