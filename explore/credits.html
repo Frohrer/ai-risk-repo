@@ -78,14 +78,7 @@
 			ui.legend.remove();
 			ui.chart.className = "";
 
-			Promise.all([
-				d3.json(`../data/controls.json?v=${DATA_VERSION}`),
-				d3.json(`../data/risk-controls.json?v=${DATA_VERSION}`),
-				d3.json(`../data/control-text.json?v=${DATA_VERSION}`),
-			]).then(([catalog, mapping, ctext]) => {
-				const texts = Object.values(ctext.texts);
-				const restored = texts.filter((t) => t.source === "2024").length;
-				const written = texts.length - restored;
+			d3.json(`../data/controls.json?v=${DATA_VERSION}`).then((catalog) => {
 				const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 				const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
 
@@ -107,17 +100,6 @@
 					</section>
 
 					<section>
-						<h2>Generated content</h2>
-						<dl>
-							${row("Control catalog", `${fmt(catalog.controls.length)} controls in ${Object.keys(catalog.families).length} families, written for this site`)}
-							${row("Risk to control mapping", `${fmt(Object.keys(mapping.mappings).length)} risks, ${esc(mapping.model)}, ${esc(mapping.generated)}`)}
-							${row("Risk technical controls", `${fmt(restored)} from the 2024 edition of this site, ${fmt(written)} by ${esc(ctext.model)}, ${esc(ctext.generated)}`)}
-							${row("Control technical controls", `${fmt(Object.keys(ctext.controls || {}).length)} controls, ${esc(ctext.model)}, ${esc(ctext.generated)}`)}
-							${row("Review", "Not reviewed by a person")}
-						</dl>
-					</section>
-
-					<section>
 						<h2>Software</h2>
 						<dl>
 							${row("D3 7.9.0", link("https://d3js.org/", "ISC"))}
@@ -125,7 +107,6 @@
 							${row("DataTables 2.1.4", link("https://datatables.net/", "MIT"))}
 							${row("Bootstrap 5.3.0", link("https://getbootstrap.com/", "MIT"))}
 							${row("jQuery 3.7.1", link("https://jquery.com/", "MIT"))}
-							${row("opencode", link("https://opencode.ai/", "opencode.ai"))}
 						</dl>
 					</section>
 
