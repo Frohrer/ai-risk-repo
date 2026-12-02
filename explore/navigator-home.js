@@ -46,8 +46,6 @@ const HOME = (() => {
 		const covRow = (x, i) => `<a class="cov ${i >= SHOW ? "more" : ""}" href="${hrefOf.control(x.c)}" data-c="${x.c.id}">
 				<span class="nm"><b>${x.c.id}</b>${esc(x.c.name)}</span>
 				<span class="fp">${cells(x)}</span>
-				<span class="v"><b>${x.subs}</b> sub-domains</span>
-				<span class="v">${x.doms} domains</span>
 			</a>`;
 
 		root.innerHTML = `<div class="nh">

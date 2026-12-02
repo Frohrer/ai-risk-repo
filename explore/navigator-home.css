@@ -199,7 +199,7 @@
 }
 .nh .cov {
 	display: grid;
-	grid-template-columns: minmax(0, 340px) auto 116px 84px;
+	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
 	gap: 6px 22px;
 	padding: 6px 10px;
@@ -217,9 +217,7 @@
 	display: grid;
 }
 .nh .cov .nm {
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	min-width: 0;
 }
 .nh .cov .nm b {
 	font-weight: 600;
@@ -247,16 +245,6 @@
 	outline: 2px solid var(--ink);
 	outline-offset: 1px;
 }
-.nh .cov .v {
-	color: var(--muted);
-	font-size: 12.5px;
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
-}
-.nh .cov .v b {
-	color: var(--ink);
-	font-weight: 600;
-}
 .nh .showall {
 	margin-top: 14px;
 }
@@ -276,15 +264,11 @@
 		display: none;
 	}
 	.nh .cov {
-		grid-template-columns: auto auto 1fr;
-		gap: 6px 12px;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 6px;
 		padding: 10px;
 	}
-	.nh .cov .nm {
-		grid-column: 1 / -1;
-	}
 	.nh .cov .fp {
-		grid-column: 1 / -1;
 		gap: 5px;
 	}
 	.nh .fp i {
