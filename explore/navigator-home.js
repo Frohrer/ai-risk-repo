@@ -14,7 +14,7 @@ Reference data (fetch as needed):
 - Implementation guidance: ${SITE}/data/control-text.json ("controls" maps each control id to how to build, test and evidence it; "texts" holds per-risk guidance)
 - Risk to control mapping: ${SITE}/data/risk-controls.json (risk id to control ids, most relevant first)
 - Risks: ${SITE}/csv.csv
-- Human-readable page per control: ${SITE}/explore/navigator.html#control/<ID>
+- Human-readable page per control: ${SITE}/#control/<ID>
 
 Work in this order:
 1. Scan the codebase. Inventory every AI component with file paths: model and LLM API calls, prompts and system prompts, retrieval and RAG, agents, tool calls, MCP servers and plugins, model loading, training or fine-tuning data pipelines, evaluations, logging and monitoring, and anywhere model output reaches users or other systems.

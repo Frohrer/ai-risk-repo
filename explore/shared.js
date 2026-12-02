@@ -1,21 +1,4 @@
-// Shared data loading, colors, tooltip, drawer and page shell for the /explore prototypes.
-
-const VIEWS = [
-	["navigator", "Navigator"],
-	["flow", "Causal flow"],
-	["sunburst", "Taxonomy sunburst"],
-	["packing", "Source packing"],
-	["heatmap", "Cause heatmap"],
-	["coverage", "Source coverage"],
-	["chord", "Co-occurrence"],
-	["network", "Source network"],
-	["timeline", "By year"],
-	["units", "Every risk"],
-	["chains", "Risk chains"],
-	["controls", "Controls"],
-	["exposure", "Exposure"],
-	["pairs", "Control pairs"],
-];
+// Data loading, colors, tooltip, drawer and page shell for the Navigator (index.html).
 
 const DOMAIN_KEYS = ["1", "2", "3", "4", "5", "6", "7", "X"];
 const DOMAINS = {
@@ -28,12 +11,6 @@ const DOMAINS = {
 	7: "AI System Safety & Failures",
 	X: "Other",
 };
-const ENTITY = ["Human", "AI", "Other", "Not coded"];
-const INTENT = ["Intentional", "Unintentional", "Other", "Not coded"];
-const TIMING = ["Pre-deployment", "Post-deployment", "Other", "Not coded"];
-const CAUSAL = { entity: ENTITY, intent: INTENT, timing: TIMING };
-const CAUSAL_LABEL = { entity: "Entity", intent: "Intent", timing: "Timing" };
-
 const dColor = (k) => `var(--d${String(k).toLowerCase()})`;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const trunc = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
@@ -44,14 +21,17 @@ function causal(v) {
 	return (v || "").replace(/^\d+\s*-\s*/, "").trim() || "Not coded";
 }
 
+// site root, from this script's own URL (it lives in /explore/)
+const ROOT = new URL("../", document.currentScript.src).href;
+
 const DATA_VERSION = "4.0-4";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
-		d3.csv(`../csv.csv?v=${DATA_VERSION}`),
-		d3.json(`../data/controls.json?v=${DATA_VERSION}`),
-		d3.json(`../data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
-		d3.json(`../data/control-text.json?v=${DATA_VERSION}`).catch(() => ({ texts: {} })),
+		d3.csv(`${ROOT}csv.csv?v=${DATA_VERSION}`),
+		d3.json(`${ROOT}data/controls.json?v=${DATA_VERSION}`),
+		d3.json(`${ROOT}data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
+		d3.json(`${ROOT}data/control-text.json?v=${DATA_VERSION}`).catch(() => ({ texts: {} })),
 	]).then(([rows, catalog, mapping, ctext]) => {
 		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], text: ctext.controls?.[c.id] || "" }]));
 		const papers = new Map();
@@ -142,14 +122,6 @@ function tipRow(swatch, label, value) {
 	return `<div class="row">${sw}<span>${esc(label)}</span>${value != null ? `<span class="v">${esc(value)}</span>` : ""}</div>`;
 }
 
-// attach hover tooltip to a d3 selection; html(d) returns markup
-function hover(sel, html) {
-	sel.on("pointerenter.tip", (ev, d) => tip.show(html(d), ev))
-		.on("pointermove.tip", (ev) => tip.move(ev))
-		.on("pointerleave.tip", () => tip.hide());
-	return sel;
-}
-
 // ---------- drawer ----------
 const drawer = (() => {
 	let el, titleEl, listEl;
@@ -173,12 +145,12 @@ const drawer = (() => {
 				.slice(0, 400)
 				.map(
 					(r) => `<article class="risk">
-				<h3><span class="sw" style="background:${dColor(r.domain)}"></span><a href="navigator.html#risk/${encodeURIComponent(r.id)}">${esc(r.name)}</a></h3>
+				<h3><span class="sw" style="background:${dColor(r.domain)}"></span><a href="${ROOT}#risk/${encodeURIComponent(r.id)}">${esc(r.name)}</a></h3>
 				<div class="meta"><span>${esc(r.paper.ref)}</span><span>${esc(r.level)}</span><span>${esc(r.subLabel)}</span></div>
 				${r.description ? `<p>${esc(r.description)}</p>` : ""}
 				<div class="chips"><span class="chip">${esc(r.entity)}</span><span class="chip">${esc(r.intent)}</span><span class="chip">${esc(r.timing)}</span></div>
 				${r.controlText ? `<details class="ctl-text"><summary>Technical control</summary>${formatControlText(r.controlText)}</details>` : ""}
-				${r.controls.length ? `<div class="ctrls">${r.controls.map((c, i) => `<a class="ctrl${i ? "" : " primary"}" href="navigator.html#control/${c.id}" title="${esc(c.objective)}"><b>${c.id}</b> ${esc(c.name)}</a>`).join("")}</div>` : ""}
+				${r.controls.length ? `<div class="ctrls">${r.controls.map((c, i) => `<a class="ctrl${i ? "" : " primary"}" href="${ROOT}#control/${c.id}" title="${esc(c.objective)}"><b>${c.id}</b> ${esc(c.name)}</a>`).join("")}</div>` : ""}
 			</article>`
 				)
 				.join("");
@@ -194,125 +166,17 @@ const drawer = (() => {
 })();
 
 // ---------- page shell ----------
-// standalone pages (the released Navigator and Credits) link home to the site and get a footer,
-// without the prev/next arrows that cycle through the experimental views.
-function shell(viewId, { standalone = false, title: forced } = {}) {
-	const i = VIEWS.findIndex((v) => v[0] === viewId);
-	const title = forced || VIEWS[i][1];
-	const prev = VIEWS[(i + VIEWS.length - 1) % VIEWS.length];
-	const next = VIEWS[(i + 1) % VIEWS.length];
-	document.title = `${title} | AI Risk Repository`;
+function shell() {
 	document.body.insertAdjacentHTML(
 		"afterbegin",
-		`<header class="top">
-			<a class="home" href="${standalone ? "../" : "./"}">AI Risk Repository</a>
-			<h1>${standalone ? `<a href="${viewId}.html">${esc(title)}</a>` : esc(title)}</h1>
-			<nav>${
-				standalone
-					? ""
-					: `<a class="iconbtn" href="${prev[0]}.html" aria-label="${esc(prev[1])}" title="${esc(prev[1])}">←</a>
-				<a class="iconbtn" href="${next[0]}.html" aria-label="${esc(next[1])}" title="${esc(next[1])}">→</a>`
-			}</nav>
-		</header>
-		<div class="controls" id="controls"></div>
-		<div class="legend" id="legend"></div>
-		<div class="chart" id="chart"><div class="loading">Loading…</div></div>`
+		`<header class="top"><h1><a href="${ROOT}">AI Risk Repository</a></h1><nav></nav></header>
+		<div id="chart"><div class="loading">Loading…</div></div>`
 	);
-	if (standalone)
-		document.body.insertAdjacentHTML(
-			"beforeend",
-			`<footer class="site-foot"><a href="credits.html">Credits</a><a href="https://github.com/Frohrer/ai-risk-repo">Source</a><a href="https://airisk.mit.edu/">MIT AI Risk Repository</a></footer>`
-		);
-	else
-		document.addEventListener("keydown", (e) => {
-			if (e.target.matches("input, select, textarea")) return;
-			if (e.key === "ArrowLeft") location.href = `${prev[0]}.html`;
-			if (e.key === "ArrowRight") location.href = `${next[0]}.html`;
-		});
-	return {
-		controls: document.getElementById("controls"),
-		legend: document.getElementById("legend"),
-		chart: document.getElementById("chart"),
-	};
-}
-
-// segmented control; returns element. onChange(value)
-function segmented(parent, options, value, onChange) {
-	const seg = document.createElement("div");
-	seg.className = "seg";
-	for (const [val, label] of options) {
-		const b = document.createElement("button");
-		b.textContent = label;
-		b.setAttribute("aria-pressed", String(val === value));
-		b.onclick = () => {
-			seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
-			b.setAttribute("aria-pressed", "true");
-			onChange(val);
-		};
-		seg.appendChild(b);
-	}
-	parent.appendChild(seg);
-	return seg;
-}
-
-function checkbox(parent, label, checked, onChange) {
-	const l = document.createElement("label");
-	l.className = "check";
-	l.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""}> ${esc(label)}`;
-	l.querySelector("input").onchange = (e) => onChange(e.target.checked);
-	parent.appendChild(l);
-	return l;
-}
-
-// domain legend that doubles as a filter. Returns the active Set.
-function domainLegend(parent, counts, onChange, keys = DOMAIN_KEYS) {
-	const active = new Set(keys);
-	parent.innerHTML = "";
-	for (const k of keys) {
-		const b = document.createElement("button");
-		b.innerHTML = `<span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}${counts ? ` <span class="n">${fmt(counts.get(k) || 0)}</span>` : ""}`;
-		b.onclick = (e) => {
-			if (e.detail > 1) return;
-			active.has(k) ? active.delete(k) : active.add(k);
-			if (!active.size) keys.forEach((x) => active.add(x));
-			sync();
-			onChange?.(active);
-		};
-		b.ondblclick = () => {
-			active.clear();
-			active.add(k);
-			sync();
-			onChange?.(active);
-		};
-		b.dataset.k = k;
-		parent.appendChild(b);
-	}
-	function sync() {
-		parent.querySelectorAll("button").forEach((b) => b.classList.toggle("off", !active.has(b.dataset.k)));
-	}
-	return active;
-}
-
-function chartWidth(el, min = 640) {
-	return Math.max(min, el.clientWidth - 48);
-}
-
-// redraw on resize (debounced)
-function onResize(fn) {
-	let t;
-	let w = window.innerWidth;
-	window.addEventListener("resize", () => {
-		if (window.innerWidth === w) return;
-		w = window.innerWidth;
-		clearTimeout(t);
-		t = setTimeout(fn, 150);
-	});
-}
-
-// discrete sequential step 1..7 for a value in [0, max]
-function qStep(v, max) {
-	if (!v) return null;
-	return Math.max(1, Math.min(7, Math.ceil((v / max) * 7)));
+	document.body.insertAdjacentHTML(
+		"beforeend",
+		`<footer class="site-foot"><a href="${ROOT}#credits">Credits</a><a href="${ROOT}table.html">Table</a><a href="https://github.com/Frohrer/ai-risk-repo">Source</a><a href="https://airisk.mit.edu/">MIT AI Risk Repository</a></footer>`
+	);
+	return { chart: document.getElementById("chart") };
 }
 
 // ---------- controls ----------
@@ -335,15 +199,4 @@ function fwItemLabel(catalog, fw, id) {
 	if (fw === "nist_ai_600_1") return name || id;
 	if (fw === "owasp_aix") return id;
 	return name && name !== id ? `${id} ${name}` : id;
-}
-
-function controlHeader(c, catalog) {
-	const rows = FW_ORDER.filter((fw) => c.refs[fw]?.length)
-		.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${c.refs[fw].map((id) => `<span class="chip" title="${esc(catalog.frameworks[fw]?.items?.[id] || "")}">${esc(fw === "nist_ai_600_1" ? catalog.frameworks[fw].items[id] : id)}</span>`).join("")}</dd>`)
-		.join("");
-	return `<div class="head-block">
-		<p>${esc(c.objective)}</p>
-		<div class="chips"><span class="chip">${esc(catalog.families[c.family])}</span><span class="chip">${esc(c.type)}</span>${c.lifecycle.map((l) => `<span class="chip">${esc(l)}</span>`).join("")}</div>
-		<dl class="xwalk">${rows}</dl>
-	</div>`;
 }

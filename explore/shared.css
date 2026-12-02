@@ -130,14 +130,6 @@ input {
 	flex: 1;
 	min-width: 0;
 }
-.top .home {
-	color: var(--ink2);
-	text-decoration: none;
-	white-space: nowrap;
-}
-.top .home:hover {
-	color: var(--ink);
-}
 .top nav {
 	display: flex;
 	gap: 4px;
@@ -157,54 +149,6 @@ input {
 .iconbtn:hover {
 	background: var(--hover);
 }
-
-/* control row */
-.controls {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px 16px;
-	padding: 12px 24px;
-}
-.seg {
-	display: inline-flex;
-	border: 1px solid var(--border);
-	border-radius: 8px;
-	overflow: hidden;
-	background: var(--surface);
-}
-.seg button {
-	border: 0;
-	background: none;
-	padding: 5px 12px;
-	cursor: pointer;
-	color: var(--ink2);
-}
-.seg button + button {
-	border-left: 1px solid var(--border);
-}
-.seg button[aria-pressed="true"] {
-	background: var(--ink);
-	color: var(--surface);
-}
-.check {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	color: var(--ink2);
-	cursor: pointer;
-}
-.search {
-	border: 1px solid var(--border);
-	background: var(--surface);
-	border-radius: 8px;
-	padding: 5px 10px;
-	min-width: 200px;
-}
-.stat {
-	color: var(--ink2);
-	font-variant-numeric: tabular-nums;
-}
 .btn {
 	border: 1px solid var(--border);
 	background: var(--surface);
@@ -215,76 +159,11 @@ input {
 .btn:hover {
 	background: var(--hover);
 }
-
-/* legend */
-.legend {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 6px;
-	padding: 0 24px 8px;
-}
-.legend button {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	border: 1px solid transparent;
-	background: none;
-	border-radius: 6px;
-	padding: 3px 8px;
-	cursor: pointer;
-	color: var(--ink2);
-}
-.legend button:hover {
-	background: var(--hover);
-}
-.legend button.off {
-	opacity: 0.4;
-}
-.legend .n {
-	color: var(--muted);
-	font-variant-numeric: tabular-nums;
-}
 .sw {
 	width: 10px;
 	height: 10px;
 	border-radius: 3px;
 	flex: none;
-}
-
-/* chart */
-.chart {
-	padding: 8px 24px 40px;
-	overflow-x: auto;
-}
-.chart svg {
-	display: block;
-	font: 12px system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-.chart svg text {
-	fill: var(--ink2);
-}
-.chart .lbl-strong {
-	fill: var(--ink);
-	font-weight: 600;
-}
-.chart .lbl-muted {
-	fill: var(--muted);
-}
-.chart .halo {
-	paint-order: stroke;
-	stroke: var(--bg);
-	stroke-width: 3px;
-	stroke-linejoin: round;
-}
-.chart .axis line,
-.chart .axis path {
-	stroke: var(--axis);
-}
-.chart .grid line {
-	stroke: var(--grid);
-}
-.clickable {
-	cursor: pointer;
 }
 .loading {
 	padding: 40px 24px;
@@ -422,58 +301,6 @@ input {
 	font-size: 12.5px;
 	padding-top: 6px;
 }
-
-/* gallery */
-.gallery {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-	gap: 12px;
-	padding: 24px;
-	max-width: 1200px;
-}
-.card {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	text-decoration: none;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: 12px;
-	padding: 14px;
-	transition: transform 0.12s, box-shadow 0.12s;
-}
-.card:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-.card svg {
-	width: 100%;
-	height: auto;
-	border-radius: 8px;
-	background: var(--bg);
-}
-.card .t {
-	display: flex;
-	gap: 8px;
-	font-weight: 600;
-}
-.card .num {
-	color: var(--muted);
-	font-variant-numeric: tabular-nums;
-	font-weight: 400;
-}
-
-@media (max-width: 640px) {
-	.controls,
-	.legend,
-	.chart {
-		padding-left: 16px;
-		padding-right: 16px;
-	}
-	.gallery {
-		padding: 16px;
-	}
-}
 @media (prefers-reduced-motion: reduce) {
 	* {
 		transition: none !important;
@@ -511,31 +338,6 @@ input {
 }
 .ctrl:hover {
 	outline: 1px solid var(--axis);
-}
-.drawer .head-block {
-	padding: 14px 0;
-	border-bottom: 1px solid var(--grid);
-}
-.drawer .head-block p {
-	margin: 0 0 10px;
-	color: var(--ink2);
-}
-.xwalk {
-	display: grid;
-	grid-template-columns: 130px 1fr;
-	gap: 6px 12px;
-	font-size: 12.5px;
-}
-.xwalk dt {
-	color: var(--muted);
-}
-.xwalk dd {
-	margin: 0;
-	display: flex;
-	align-items: flex-start;
-	align-content: flex-start;
-	flex-wrap: wrap;
-	gap: 4px;
 }
 
 /* technical control text: one requirement per line */
@@ -583,7 +385,7 @@ input {
 	font-variant-numeric: tabular-nums;
 }
 
-/* standalone pages */
+/* header link and footer */
 .top h1 a {
 	text-decoration: none;
 }

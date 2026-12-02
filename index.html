@@ -1,113 +1,831 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>AI Risk Repository</title>
-		<meta property="og:title" content="AI Risk Repository" />
-		<meta property="og:description" content="Explore and analyze AI risks with MIT AI risk repository. Features include categorization by causal and domain taxonomies, risk descriptions, and interactive data filtering." />
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://airiskrepo.com/" />
-		<!-- <meta property="og:image" content="https://your-website-url.com/path-to-your-image.jpg" /> -->
-		<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
-		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.1.4/css/dataTables.bootstrap5.css" />
-		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/searchpanes/2.3.2/css/searchPanes.bootstrap5.css" />
-		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/select/2.0.5/css/select.bootstrap5.css" />
-		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.1.1/css/buttons.bootstrap5.css" />
-		<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
-		<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/2.1.4/js/dataTables.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/2.1.4/js/dataTables.bootstrap5.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/searchpanes/2.3.2/js/dataTables.searchPanes.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/searchpanes/2.3.2/js/searchPanes.bootstrap5.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/select/2.0.5/js/dataTables.select.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/select/2.0.5/js/select.bootstrap5.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/buttons/3.1.1/js/dataTables.buttons.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/buttons/3.1.1/js/buttons.bootstrap5.js"></script>
-		<script type="text/javascript" src="https://cdn.datatables.net/buttons/3.1.1/js/buttons.colVis.min.js"></script>
-		<link href="styles.css?v=2" rel="stylesheet" />
+		<meta name="description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls and 10 frameworks." />
+		<link rel="stylesheet" href="explore/shared.css?v=10" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+		<script src="explore/ctext.js?v=1"></script>
+		<script src="explore/shared.js?v=12"></script>
+		<link rel="stylesheet" href="explore/navigator-home.css?v=10" />
+		<script src="explore/navigator-home.js?v=7"></script>
+		<style>
+			/* search lives in the header on desktop and floats at the bottom on phones */
+			.top h1 {
+				flex: none;
+			}
+			.top nav {
+				margin-left: auto;
+			}
+			.finder {
+				position: relative;
+				flex: 1 1 auto;
+				max-width: 520px;
+				margin: 0 auto;
+			}
+			.glass {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				height: 34px;
+				padding: 0 14px;
+				border-radius: 999px;
+				background: var(--hover);
+				border: 1px solid var(--border);
+				transition: background 0.15s, border-color 0.15s;
+			}
+			.glass:focus-within {
+				background: var(--surface);
+				border-color: var(--axis);
+			}
+			.glass svg {
+				flex: none;
+				color: var(--muted);
+			}
+			.glass input {
+				flex: 1;
+				min-width: 0;
+				height: 100%;
+				border: 0;
+				padding: 0;
+				background: none;
+				outline: none;
+				-webkit-appearance: none;
+				appearance: none;
+			}
+			.results {
+				position: absolute;
+				top: calc(100% + 6px);
+				left: 0;
+				right: 0;
+				z-index: 30;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+				max-height: 60vh;
+				overflow-y: auto;
+				display: none;
+			}
+			.results.on {
+				display: block;
+			}
+			.results a {
+				display: flex;
+				gap: 8px;
+				align-items: baseline;
+				padding: 6px 10px;
+				text-decoration: none;
+			}
+			.results a.hi,
+			.results a:hover {
+				background: var(--hover);
+			}
+			.results .k {
+				color: var(--muted);
+				font-size: 12px;
+				margin-left: auto;
+				white-space: nowrap;
+			}
+			.crumbs {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 4px 8px;
+				padding: 14px 24px 4px;
+				font-size: 13px;
+				color: var(--muted);
+			}
+			.crumbs a {
+				color: var(--ink2);
+				text-decoration: none;
+				max-width: 280px;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.crumbs a:hover {
+				color: var(--ink);
+				text-decoration: underline;
+			}
+			.crumbs .sep {
+				color: var(--axis);
+			}
+			body.at-home .crumbs {
+				display: none;
+			}
+			.crumbs .cur {
+				color: var(--ink);
+			}
+			.page {
+				padding: 8px 24px 48px;
+			}
+
+			/* lists */
+			/* masonry: sections flow down columns and pack without row gaps */
+			.blocks,
+			.below {
+				columns: 320px;
+				column-gap: 36px;
+			}
+			.blocks > *,
+			.below > * {
+				display: block;
+				break-inside: avoid;
+				margin: 0 0 28px;
+			}
+			.sec h3,
+			.blocks summary {
+				font-size: 14px;
+				font-weight: 600;
+				margin: 0 0 6px;
+				display: flex;
+				gap: 8px;
+				align-items: center;
+			}
+			.sec h3 .n,
+			.blocks summary .n {
+				color: var(--muted);
+				font-weight: 400;
+				font-variant-numeric: tabular-nums;
+			}
+			.blocks summary {
+				cursor: pointer;
+				list-style: none;
+			}
+			.blocks summary::-webkit-details-marker {
+				display: none;
+			}
+			.blocks summary::after {
+				content: "+";
+				margin-left: auto;
+				color: var(--muted);
+				font-weight: 400;
+			}
+			.blocks details[open] summary::after {
+				content: "−";
+			}
+			.sec h3 button {
+				margin-left: auto;
+				border: 0;
+				background: none;
+				color: var(--ink2);
+				cursor: pointer;
+				font-size: 12px;
+				text-decoration: underline;
+			}
+			.item {
+				display: grid;
+				grid-template-columns: 12px minmax(0, 1fr) auto;
+				gap: 2px 8px;
+				align-items: baseline;
+				padding: 5px 6px;
+				margin: 0 -6px;
+				border-radius: 6px;
+				text-decoration: none;
+			}
+			.item:hover {
+				background: var(--hover);
+			}
+			.item .sw {
+				transform: translateY(1px);
+			}
+			.item .nm {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			.item .nm b {
+				font-weight: 600;
+				font-variant-numeric: tabular-nums;
+				margin-right: 4px;
+			}
+			.item .v {
+				color: var(--muted);
+				font-size: 12px;
+				font-variant-numeric: tabular-nums;
+				white-space: nowrap;
+			}
+			.item .why {
+				grid-column: 2 / -1;
+				color: var(--muted);
+				font-size: 12px;
+			}
+			.item .bar {
+				grid-column: 2 / -1;
+				height: 3px;
+				border-radius: 2px;
+				background: var(--ink2);
+				opacity: 0.5;
+			}
+			.item.primary .nm b {
+				background: var(--ink);
+				color: var(--surface);
+				border-radius: 4px;
+				padding: 0 4px;
+			}
+			.fwgroup {
+				margin-bottom: 8px;
+			}
+			.fwgroup .fwn {
+				color: var(--muted);
+				font-size: 12px;
+				margin: 6px 0 2px;
+			}
+
+			/* detail */
+			.focus h2 {
+				font-size: 22px;
+				line-height: 1.25;
+				margin: 0 0 8px;
+				display: flex;
+				gap: 10px;
+				align-items: baseline;
+			}
+			.focus h2 .sw {
+				width: 12px;
+				height: 12px;
+			}
+			.focus .meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px 12px;
+				color: var(--muted);
+				margin-bottom: 10px;
+			}
+			.focus .meta a {
+				color: var(--ink2);
+			}
+			.ctext {
+				max-width: 80ch;
+				margin: 4px 0 12px;
+				padding: 14px 16px;
+				border-radius: 12px;
+				background: var(--hover);
+			}
+			.ctext h3 {
+				font-size: 13px;
+				font-weight: 600;
+				margin: 0 0 6px;
+			}
+			.focus .ctext p {
+				margin: 0;
+				color: var(--ink);
+			}
+			.focus p {
+				color: var(--ink2);
+				margin: 0 0 12px;
+				max-width: 80ch;
+			}
+			/* centered content column */
+			:root {
+				--wrap: 1840px;
+			}
+			.page,
+			.crumbs {
+				max-width: var(--wrap);
+				margin-inline: auto;
+			}
+			/* wide screens: a detail page has 3-4 sections, so stretch them across one row instead of balancing columns */
+			@media (min-width: 1280px) {
+				.below {
+					columns: auto;
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+					column-gap: 36px;
+					align-items: start;
+				}
+			}
+			@media (max-width: 640px) {
+				.page {
+					padding: 4px 16px 40px;
+				}
+				.page {
+					padding-bottom: 24px;
+				}
+				.finder {
+					position: fixed;
+					left: 12px;
+					right: 12px;
+					bottom: calc(12px + env(safe-area-inset-bottom));
+					max-width: none;
+					margin: 0;
+					z-index: 35;
+				}
+				.glass,
+				.results {
+					background: color-mix(in srgb, var(--surface) 55%, transparent);
+					-webkit-backdrop-filter: blur(24px) saturate(180%);
+					backdrop-filter: blur(24px) saturate(180%);
+					border: 1px solid var(--border);
+					box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+				}
+				.glass {
+					height: 50px;
+					padding: 0 18px;
+				}
+				.glass:focus-within {
+					background: color-mix(in srgb, var(--surface) 75%, transparent);
+				}
+				.glass input {
+					font-size: 16px;
+				}
+				/* opens upward, best match closest to the thumb */
+				.results {
+					top: auto;
+					bottom: calc(100% + 8px);
+					border-radius: 20px;
+					max-height: 55vh;
+					padding: 6px 0;
+				}
+				.results.on {
+					display: flex;
+					flex-direction: column-reverse;
+				}
+				.results a {
+					padding: 10px 16px;
+				}
+				.crumbs {
+					flex-wrap: nowrap;
+					overflow-x: auto;
+					white-space: nowrap;
+					padding: 12px 16px 6px;
+					scrollbar-width: none;
+				}
+				.crumbs::-webkit-scrollbar {
+					display: none;
+				}
+				.crumbs a {
+					max-width: 180px;
+					flex: none;
+				}
+				.focus h2 {
+					font-size: 19px;
+				}
+				.blocks > *,
+				.below > * {
+					margin-bottom: 24px;
+				}
+				.item {
+					padding: 8px 6px;
+				}
+				.item .nm {
+					white-space: normal;
+					display: -webkit-box;
+					-webkit-line-clamp: 2;
+					-webkit-box-orient: vertical;
+				}
+				.blocks summary {
+					padding: 6px 0;
+				}
+			}
+			.credits {
+				max-width: 880px;
+				margin: 0 auto;
+				padding: clamp(24px, 6vh, 64px) 24px 64px;
+			}
+			.credits section {
+				padding: 28px 0;
+				border-top: 1px solid var(--grid);
+			}
+			.credits section:first-child {
+				border-top: 0;
+				padding-top: 0;
+			}
+			.credits h2 {
+				font-size: 20px;
+				font-weight: 680;
+				letter-spacing: -0.02em;
+				margin: 0 0 14px;
+			}
+			.credits dl {
+				display: grid;
+				grid-template-columns: 220px minmax(0, 1fr);
+				gap: 10px 24px;
+				margin: 0;
+			}
+			.credits dt {
+				color: var(--muted);
+			}
+			.credits dd {
+				margin: 0;
+				color: var(--ink2);
+			}
+			.credits dd a,
+			.credits cite a {
+				color: var(--ink);
+			}
+			.credits .work {
+				margin: 0;
+				padding-left: 18px;
+				display: grid;
+				gap: 4px;
+			}
+			.credits cite {
+				display: block;
+				font-style: normal;
+				color: var(--ink2);
+				line-height: 1.55;
+				padding: 14px 16px;
+				border-radius: 12px;
+				background: var(--hover);
+				margin-bottom: 16px;
+			}
+			.credits cite i {
+				font-style: italic;
+			}
+			@media (max-width: 640px) {
+				.credits {
+					padding: 20px 16px 40px;
+				}
+				.credits dl {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 2px 0;
+				}
+				.credits dd {
+					margin-bottom: 10px;
+				}
+			}
+		</style>
 	</head>
 	<body>
-		<a href="https://github.com/Frohrer/ai-risk-repo" class="github-corner" aria-label="View source on GitHub">
-			<svg width="80" height="80" viewBox="0 0 250 250" style="fill: #151513; color: #fff; position: absolute; top: 0; border: 0; left: 0; transform: scale(-1, 1)" aria-hidden="true">
-				<path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
-				<path
-					d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
-					fill="currentColor"
-					style="transform-origin: 130px 106px"
-					class="octo-arm"></path>
-				<path
-					d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
-					fill="currentColor"
-					class="octo-body"></path>
-			</svg>
-			<style>
-				.github-corner:hover .octo-arm {
-					animation: octocat-wave 560ms ease-in-out;
-				}
-				@keyframes octocat-wave {
-					0%,
-					100% {
-						transform: rotate(0);
-					}
-					20%,
-					60% {
-						transform: rotate(-25deg);
-					}
-					40%,
-					80% {
-						transform: rotate(10deg);
-					}
-				}
-				@media (max-width: 500px) {
-					.github-corner:hover .octo-arm {
-						animation: none;
-					}
-					.github-corner .octo-arm {
-						animation: octocat-wave 560ms ease-in-out;
-					}
-				}
-			</style>
-		</a>
-		<div class="container-fluid mt-0">
-			<h1 class="text-center mb-4">AI Risk Repository</h1>
-			<p class="d-inline-flex gap-1">
-				<button class="btn btn-dark" type="button" data-bs-toggle="collapse" data-bs-target="#explanation" aria-expanded="false" aria-controls="explanation">Explanation</button>
-				<a class="btn btn-outline-dark" href="explore/navigator.html">Navigator</a>
-				<a class="btn btn-outline-dark" href="explore/">Views</a>
-				<a class="btn btn-outline-dark" href="explore/controls.html">Controls</a>
-				<a class="btn btn-outline-dark" href="explore/exposure.html">Exposure</a>
-				<a class="btn btn-outline-dark" href="explore/credits.html">Credits</a>
-			</p>
-			<div class="collapse multi-collapse mb-2" id="explanation">
-				<div class="card card-body">
-					<div class="explanation mb-4">
-						<h2>Field Explanations</h2>
-						<p><strong>Causal Taxonomy:</strong> Classifies risks based on their causal factors such as the timing and intent.</p>
-						<p><strong>Domain Taxonomy:</strong> Classifies risks into specific AI risk domains and sub-domains.</p>
-						<h3>Key Fields:</h3>
-						<ul>
-							<li><strong>Category level:</strong> Paper, risk, subcategory of risk, or additional evidence.</li>
-							<li><strong>Risk category & subcategory:</strong> Extracted text for risk categories and subcategories.</li>
-							<li><strong>Description:</strong> Description of risk or risk category.</li>
-							<li><strong>Entity:</strong> Whether the risk is due to AI system, Human, or other.</li>
-							<li><strong>Intent:</strong> Whether the risk is due to expected or unexpected outcomes.</li>
-							<li><strong>Timing:</strong> Whether the risk occurs pre- or post-deployment.</li>
-							<li><strong>Domain:</strong> One of 7 AI risk domains.</li>
-							<li><strong>Sub-domain:</strong> One of 24 AI risk sub-domains.</li>
-						</ul>
-					</div>
-				</div>
-			</div>
+		<script>
+			const ui = shell();
+			const crumbsEl = Object.assign(document.createElement("nav"), { className: "crumbs" });
+			ui.chart.before(crumbsEl);
+			loadData().then((D) => {
+				const { risks, subs, subMap, papers, controls, controlMap, catalog } = D;
+				const riskMap = new Map(risks.map((r) => [r.id, r]));
+				const paperMap = new Map(papers.map((p) => [p.id, p]));
+				const fams = Object.entries(catalog.families);
 
-			<div class="table-responsive">
-				<table id="data-table" class="table table-striped" style="width: 100%">
-					<thead id="table-header" class="sticky-top"></thead>
-					<tbody id="table-body"></tbody>
-				</table>
-			</div>
-		</div>
-		<script src="explore/ctext.js?v=1"></script>
-		<script src="script.js?v=7"></script>
+				// framework items: "fw|id" -> { fw, id, controls }
+				const items = new Map();
+				for (const c of controls)
+					for (const fw of FW_ORDER)
+						for (const id of c.refs[fw] || []) {
+							const k = `${fw}|${id}`;
+							if (!items.has(k)) items.set(k, { fw, id, controls: [] });
+							items.get(k).controls.push(c);
+						}
+				const fwItems = (fw) => {
+					const order = Object.keys(catalog.frameworks[fw].items);
+					return [...items.values()].filter((it) => it.fw === fw).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || a.id.localeCompare(b.id, undefined, { numeric: true }));
+				};
+				const riskCache = new Map();
+				function risksOfItem(it) {
+					if (!riskCache.has(it)) {
+						const set = new Set(it.controls);
+						riskCache.set(it, risks.filter((r) => r.controls.some((c) => set.has(c))));
+					}
+					return riskCache.get(it);
+				}
+
+				// ---------- routing ----------
+				const href = (type, ...parts) => "#" + [type, ...parts.map(encodeURIComponent)].join("/");
+				const hrefOf = {
+					risk: (r) => href("risk", r.id),
+					control: (c) => href("control", c.id),
+					item: (it) => href("fw", it.fw, it.id),
+					sub: (s) => href("sub", s.code),
+					paper: (p) => href("paper", p.id),
+				};
+				const LISTS = {
+					domain: ["Domains", `${subs.length} sub-domains`],
+					control: ["Controls", `${controls.length} controls`],
+					framework: ["Frameworks", `${FW_ORDER.length} frameworks`],
+				};
+				const LIST_OF = { sub: "domain", paper: "domain", risk: "domain", control: "control", item: "framework" };
+				function resolve(hash) {
+					const [type, ...rest] = hash.replace(/^#/, "").split("/").map(decodeURIComponent);
+					if (type === "credits") return { type: "credits" };
+					if (type === "by" && LISTS[rest[0]]) return { type: "list", obj: rest[0] };
+					if (type === "risk" && riskMap.has(rest[0])) return { type, obj: riskMap.get(rest[0]) };
+					if (type === "control" && controlMap.has(rest[0])) return { type, obj: controlMap.get(rest[0]) };
+					if (type === "fw" && items.has(`${rest[0]}|${rest[1]}`)) return { type: "item", obj: items.get(`${rest[0]}|${rest[1]}`) };
+					if (type === "sub" && subMap.has(rest[0])) return { type, obj: subMap.get(rest[0]) };
+					if (type === "paper" && paperMap.has(rest[0])) return { type, obj: paperMap.get(rest[0]) };
+					return null;
+				}
+				const itemName = (it) => fwItemLabel(catalog, it.fw, it.id);
+				const titleOf = {
+					risk: (r) => r.name,
+					control: (c) => `${c.id} ${c.name}`,
+					item: (it) => `${FW_LABEL[it.fw]} ${itemName(it)}`,
+					sub: (s) => `${s.code === "X" ? "" : s.code + " "}${s.name}`,
+					paper: (p) => p.ref,
+				};
+
+				// ---------- relations ----------
+				const rank = (list, c) => 1 / (list.indexOf(c) + 1);
+				function relatedRisks(r, n = 12) {
+					const score = new Map();
+					for (const c of r.controls)
+						for (const s of c.risks) {
+							if (s === r) continue;
+							const e = score.get(s) || { s, v: 0, shared: [] };
+							e.v += rank(r.controls, c) * rank(s.controls, c);
+							e.shared.push(c);
+							score.set(s, e);
+						}
+					for (const e of score.values()) {
+						if (e.s.sub === r.sub && r.sub !== "X") e.v += 0.5;
+						if (e.s.entity === r.entity && e.s.intent === r.intent && e.s.timing === r.timing) e.v += 0.15;
+					}
+					return [...score.values()].sort((a, b) => b.v - a.v).slice(0, n);
+				}
+				function pairedControls(c, n = 10) {
+					const cnt = new Map();
+					for (const r of c.risks) for (const o of r.controls) if (o !== c) cnt.set(o, (cnt.get(o) || 0) + 1);
+					return [...cnt].sort((a, b) => b[1] - a[1]).slice(0, n);
+				}
+				// risks per control within a set of risks
+				function controlCounts(rs) {
+					const cnt = new Map();
+					for (const r of rs) for (const c of r.controls) cnt.set(c, (cnt.get(c) || 0) + 1);
+					return [...cnt].sort((a, b) => b[1] - a[1]);
+				}
+				function subCounts(rs) {
+					return [...d3.rollup(rs, (v) => v.length, (r) => r.sub)].map(([k, v]) => [subMap.get(k), v]).sort((a, b) => b[1] - a[1]);
+				}
+				function itemsOf(ctrls, fw) {
+					const set = new Set(ctrls);
+					return [...items.values()].filter((it) => (!fw || it.fw === fw) && it.controls.some((c) => set.has(c)));
+				}
+
+				// ---------- list markup ----------
+				const swRisk = (r) => `<span class="sw" style="background:${dColor(r.domain)}"></span>`;
+				const swNone = `<span></span>`;
+				const swCtl = `<span class="sw" style="background:var(--ink2);border-radius:2px"></span>`;
+				const swFw = `<span class="sw" style="border:1.5px solid var(--ink2);transform:rotate(45deg) scale(.8)"></span>`;
+				const row = (h, sw, name, v = "", extra = "", cls = "") => `<a class="item ${cls}" href="${h}">${sw}<span class="nm">${name}</span><span class="v">${v}</span>${extra}</a>`;
+				const bar = (v, max) => `<span class="bar" style="width:${Math.max(2, (v / max) * 100)}%"></span>`;
+				const sec = (title, n, body, action = "") => `<section class="sec"><h3>${esc(title)}${n != null ? `<span class="n">${fmt(n)}</span>` : ""}${action}</h3>${body}</section>`;
+				const riskRow = (r, why = "") => row(hrefOf.risk(r), swRisk(r), esc(r.name), esc(r.paper.ref), why ? `<span class="why">${why}</span>` : "");
+				const ctlRow = (c, v = "", extra = "", cls = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, v, extra, cls);
+				const subRow = (s, v = "", extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), v, extra);
+				const itemRow = (it, v = "", extra = "") => row(hrefOf.item(it), swFw, esc(itemName(it)), v, extra);
+				function fwBlock(its) {
+					return FW_ORDER.map((fw) => {
+						const list = its.filter((it) => it.fw === fw);
+						if (!list.length) return "";
+						return `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${list.map((it) => itemRow(it)).join("")}</div>`;
+					}).join("");
+				}
+				const drawerSets = {};
+				function riskList(key, title, rs, n = 15, rowFn = riskRow) {
+					drawerSets[key] = [title, rs];
+					return sec(title, rs.length, rs.slice(0, n).map((r) => rowFn(r)).join(""), rs.length > n ? `<button data-all="${key}">All</button>` : "");
+				}
+
+				// ---------- start and list pages ----------
+				function listPage(kind) {
+					let body;
+					if (kind === "domain") {
+						body = DOMAIN_KEYS.map((k) => {
+							const ss = subs.filter((s) => s.domain === k);
+							const n = d3.sum(ss, (s) => s.risks.length);
+							const max = d3.max(ss, (s) => s.risks.length);
+							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${fmt(n)}</span></h3>${ss.map((s) => subRow(s, fmt(s.risks.length), bar(s.risks.length, max))).join("")}</section>`;
+						}).join("");
+					} else if (kind === "control") {
+						body = fams
+							.map(([f, name]) => {
+								const cs = controls.filter((c) => c.family === f);
+								const max = d3.max(cs, (c) => c.risks.length);
+								return sec(name, cs.length, cs.map((c) => ctlRow(c, fmt(c.risks.length), bar(c.risks.length, max))).join(""));
+							})
+							.join("");
+					} else {
+						body = FW_ORDER.map((fw, i) => {
+							const its = fwItems(fw);
+							return `<details ${i < 2 ? "open" : ""}><summary>${esc(FW_LABEL[fw])}<span class="n">${its.length}</span></summary>${its.map((it) => itemRow(it, fmt(risksOfItem(it).length))).join("")}</details>`;
+						}).join("");
+					}
+					return `<div class="page"><div class="blocks">${body}</div></div>`;
+				}
+
+				// ---------- detail pages ----------
+				const listsModel = {
+					risk(r) {
+						const rel = relatedRisks(r);
+						return [
+							sec("Controls", r.controls.length, r.controls.map((c, i) => ctlRow(c, i ? "" : "primary", `<span class="why">${esc(c.objective)}</span>`, i ? "" : "primary")).join("")),
+							sec("Related risks", rel.length, rel.map((e) => riskRow(e.s, [e.shared.map((c) => c.id).join(", "), e.s.sub === r.sub && r.sub !== "X" ? "same sub-domain" : "", e.s.paper === r.paper ? "same source" : ""].filter(Boolean).join("  /  "))).join("")),
+							sec("Frameworks", null, fwBlock(itemsOf(r.controls))),
+						];
+					},
+					sub(s) {
+						const cc = controlCounts(s.risks).slice(0, 12);
+						return [sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join("")), sec("Frameworks", null, fwBlock(itemsOf(cc.slice(0, 6).map((x) => x[0]))))];
+					},
+					control(c) {
+						const paired = pairedControls(c);
+						const bySub = subCounts(c.risks);
+						return [
+							sec("Frameworks", null, fwBlock(itemsOf([c]))),
+							sec("Often paired with", paired.length, paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
+							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+						];
+					},
+					item(it) {
+						const bySub = subCounts(risksOfItem(it));
+						const others = itemsOf(it.controls).filter((o) => o.fw !== it.fw && !(it.fw.startsWith("owasp_llm") && o.fw.startsWith("owasp_llm")));
+						return [
+							sec("Controls", it.controls.length, it.controls.map((c) => ctlRow(c, fmt(c.risks.length))).join("")),
+							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+							sec("Equivalent items", others.length, fwBlock(others)),
+						];
+					},
+					paper(p) {
+						const bySub = subCounts(p.risks);
+						const cc = controlCounts(p.risks).slice(0, 10);
+						return [sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")), sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, fmt(v), bar(v, cc[0][1]))).join(""))];
+					},
+				};
+				const riskSection = {
+					risk: (r) => (r.paper.risks.length > 1 ? riskList("sib", "Same source", r.paper.risks.filter((s) => s !== r), 10) : ""),
+					sub: (s) => riskList("sub", "Risks", s.risks),
+					control: (c) => {
+						const top = [...c.risks.filter((r) => r.controls[0] === c), ...c.risks.filter((r) => r.controls[0] !== c)];
+						return riskList("ctl", "Risks", top, 15, (r) => riskRow(r, r.controls[0] === c ? "primary control" : ""));
+					},
+					item: (it) => riskList("item", "Risks", risksOfItem(it)),
+					paper: (p) => riskList("paper", "Risks", p.risks, 20),
+				};
+				const head = {
+					risk: (r) => `<h2>${swRisk(r)}<span>${esc(r.name)}</span></h2>
+						<div class="meta"><a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.entity)}</span><span>${esc(r.intent)}</span><span>${esc(r.timing)}</span></div>
+						${r.description ? `<p>${esc(r.description)}</p>` : ""}
+						${r.controlText ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(r.controlText)}</div>` : ""}`,
+					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
+						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.risks.length)} risks</span></div>`,
+					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
+						<p>${esc(c.objective)}</p>
+						${c.text ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(c.text)}</div>` : ""}`,
+					item: (it) => `<h2>${swFw}<span>${esc(itemName(it))}</span></h2>
+						<div class="meta"><a href="${esc(catalog.frameworks[it.fw].url)}" target="_blank" rel="noopener">${esc(FW_LABEL[it.fw])}</a><span>${fmt(it.controls.length)} controls</span><span>${fmt(risksOfItem(it).length)} risks</span></div>`,
+					paper: (p) => `<h2><span>${esc(p.ref)}</span></h2>
+						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} risks</span></div>
+						<p>${esc(p.title)}</p>`,
+				};
+
+				// ---------- search ----------
+				const index = [
+					...risks.map((r) => ({ h: hrefOf.risk(r), t: r.name, k: r.paper.ref, s: `${r.name} ${r.id} ${r.paper.ref} ${r.category}`.toLowerCase(), w: 3 })),
+					...controls.map((c) => ({ h: hrefOf.control(c), t: `${c.id} ${c.name}`, k: "Control", s: `${c.id} ${c.name}`.toLowerCase(), w: 0 })),
+					...[...items.values()].map((it) => ({ h: hrefOf.item(it), t: itemName(it), k: FW_LABEL[it.fw], s: `${it.id} ${itemName(it)} ${FW_LABEL[it.fw]}`.toLowerCase(), w: 1 })),
+					...subs.map((s) => ({ h: hrefOf.sub(s), t: titleOf.sub(s), k: "Sub-domain", s: titleOf.sub(s).toLowerCase(), w: 0 })),
+					...papers.map((p) => ({ h: hrefOf.paper(p), t: p.ref, k: "Source", s: `${p.ref} ${p.title}`.toLowerCase(), w: 2 })),
+				];
+				const ICON = `<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>`;
+				const finders = [];
+				const closeResults = () => finders.forEach((f) => f.results.classList.remove("on"));
+				function makeFinder(host, cls = "") {
+					const finder = document.createElement("div");
+					finder.className = `finder ${cls}`;
+					finder.innerHTML = `<label class="glass">${ICON}<input type="search" placeholder="Search" aria-label="Search risks, controls, framework items and sources" autocomplete="off" enterkeyhint="go"></label><div class="results"></div>`;
+					host(finder);
+					const input = finder.querySelector("input");
+					const results = finder.querySelector(".results");
+					let hi = 0;
+					function search() {
+						const q = input.value.trim().toLowerCase();
+						if (!q) return results.classList.remove("on");
+						const words = q.split(/\s+/);
+						const hits = index
+							.filter((x) => words.every((w) => x.s.includes(w)))
+							.sort((a, b) => a.w - b.w || (b.s.startsWith(q) ? 1 : 0) - (a.s.startsWith(q) ? 1 : 0))
+							.slice(0, 14);
+						hi = 0;
+						results.innerHTML = hits.length ? hits.map((x, i) => `<a href="${x.h}" class="${i ? "" : "hi"}"><span>${esc(trunc(x.t, 70))}</span><span class="k">${esc(x.k)}</span></a>`).join("") : `<a><span class="k">No matches</span></a>`;
+						results.classList.add("on");
+					}
+					input.oninput = search;
+					input.onfocus = search;
+					input.onkeydown = (e) => {
+						const links = [...results.querySelectorAll("a[href]")];
+						if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+							e.preventDefault();
+							hi = (hi + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+							links.forEach((a, i) => a.classList.toggle("hi", i === hi));
+						} else if (e.key === "Enter" && links[hi]) {
+							location.hash = links[hi].getAttribute("href");
+							input.value = "";
+							input.blur();
+						} else if (e.key === "Escape") results.classList.remove("on");
+					};
+					document.addEventListener("click", (e) => !finder.contains(e.target) && results.classList.remove("on"));
+					results.addEventListener("click", () => {
+						results.classList.remove("on");
+						input.value = "";
+					});
+					const f = { finder, input, results };
+					finders.push(f);
+					return f;
+				}
+				makeFinder((el) => document.querySelector(".top nav").before(el));
+
+				// ---------- home ----------
+				const homeCtx = { risks, subs, subMap, papers, controls, controlMap, catalog, items, fwItems, risksOfItem, hrefOf, titleOf, itemName, LISTS, makeFinder, finders };
+
+				// ---------- render ----------
+				let lastList = null;
+				const trail = [];
+				function crumbs(f) {
+					const parts = [`<a href="#">Home</a>`];
+					if (f?.type === "credits") parts.push(`<span class="cur">Credits</span>`);
+					else if (f?.type === "list") parts.push(`<span class="cur">${LISTS[f.obj][0]}</span>`);
+					else if (f) {
+						const list = lastList || LIST_OF[f.type];
+						parts.push(`<a href="#by/${list}">${LISTS[list][0]}</a>`);
+						const h = hrefOf[f.type](f.obj);
+						const at = trail.indexOf(h);
+						if (at >= 0) trail.splice(at + 1);
+						else trail.push(h);
+						while (trail.length > 5) trail.shift();
+						trail.forEach((t) => {
+							const r = resolve(t);
+							parts.push(t === h ? `<span class="cur">${esc(trunc(titleOf[r.type](r.obj), 50))}</span>` : `<a href="${t}">${esc(trunc(titleOf[r.type](r.obj), 40))}</a>`);
+						});
+					}
+					crumbsEl.innerHTML = parts.join(`<span class="sep">/</span>`);
+				}
+				function detail(f) {
+					ui.chart.innerHTML = `<div class="page"><section class="focus">${head[f.type](f.obj)}</section><div class="below">${listsModel[f.type](f.obj).join("")}${riskSection[f.type](f.obj)}</div></div>`;
+					ui.chart.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => drawer.open(...drawerSets[b.dataset.all])));
+				}
+				function creditsPage() {
+					const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+					const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
+					const mapped = risks.filter((r) => r.controls.length).length;
+					return `<div class="credits">
+						<section>
+							<h2>Data aggregation</h2>
+							<dl>
+								${row("By", link("https://www.linkedin.com/in/frederic-rohrer/", "Frederic Rohrer"))}
+								${row("Work", `<ul class="work"><li>Controls mapped to ${FW_ORDER.length} frameworks</li><li>${fmt(mapped)} risks mapped to controls</li><li>Wrote the technical controls</li></ul>`)}
+							</dl>
+						</section>
+						<section>
+							<h2>Data</h2>
+							<cite>Slattery, P., Saeri, A. K., Grundy, E. A. C., Graham, J., Noetel, M., Uuk, R., Dao, J., Pour, S., Casper, S., &amp; Thompson, N. (2024). <i>The AI Risk Repository: A meta-review, database, and taxonomy of risks from artificial intelligence.</i> ${link("https://arxiv.org/abs/2408.12622", "arXiv:2408.12622")}</cite>
+							<dl>
+								${row("Source", link("https://airisk.mit.edu/", "MIT AI Risk Repository"))}
+								${row("Version", "AI Risk Database v4, updated 2025-12-03")}
+								${row("License", link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"))}
+								${row("Changes", "Converted to CSV; X.0 Other, X.1 Excluded and uncoded risks shown as one Other domain")}
+							</dl>
+						</section>
+						<section>
+							<h2>Frameworks</h2>
+							<dl>${FW_ORDER.map((fw) => row(FW_LABEL[fw], link(catalog.frameworks[fw].url, catalog.frameworks[fw].name))).join("")}</dl>
+						</section>
+						<section>
+							<h2>Software</h2>
+							<dl>
+								${row("D3 7.9.0", link("https://d3js.org/", "ISC"))}
+								${row("DataTables 2.1.4", link("https://datatables.net/", "MIT"))}
+								${row("Bootstrap 5.3.0", link("https://getbootstrap.com/", "MIT"))}
+								${row("jQuery 3.7.1", link("https://jquery.com/", "MIT"))}
+							</dl>
+						</section>
+					</div>`;
+				}
+				function render() {
+					tip.hide();
+					drawer.close();
+					closeResults();
+					const f = resolve(location.hash);
+					crumbs(f);
+					if (!f) {
+						trail.length = 0;
+						ui.chart.innerHTML = "";
+						HOME.render(ui.chart, homeCtx);
+						document.title = "AI Risk Repository";
+					} else if (f.type === "credits") {
+						HOME.leave();
+						trail.length = 0;
+						ui.chart.innerHTML = creditsPage();
+						document.title = "Credits | AI Risk Repository";
+					} else if (f.type === "list") {
+						HOME.leave();
+						trail.length = 0;
+						lastList = f.obj;
+						ui.chart.innerHTML = listPage(f.obj);
+						document.title = `${LISTS[f.obj][0]} | AI Risk Repository`;
+					} else {
+						HOME.leave();
+						document.title = `${titleOf[f.type](f.obj)} | AI Risk Repository`;
+						detail(f);
+					}
+					window.scrollTo(0, 0);
+				}
+				window.addEventListener("hashchange", render);
+				render();
+			});
+		</script>
 	</body>
 </html>

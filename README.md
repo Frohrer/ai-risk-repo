@@ -1,6 +1,6 @@
 # ai-risk-repo
 
-Source for [airiskrepo.com](https://airiskrepo.com/): the [MIT AI Risk Repository](https://airisk.mit.edu/) (CC BY 4.0) as a searchable table, the Navigator in `explore/navigator.html`, and a catalog of technical controls mapped to every risk.
+Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html`) for browsing the [MIT AI Risk Repository](https://airisk.mit.edu/) (CC BY 4.0) by domain, control and framework, a searchable table (`table.html`), and a catalog of technical controls mapped to every risk.
 
 ## Data
 

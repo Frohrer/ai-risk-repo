@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Table | AI Risk Repository</title>
+		<meta property="og:title" content="AI Risk Repository" />
+		<meta property="og:description" content="Explore and analyze AI risks with MIT AI risk repository. Features include categorization by causal and domain taxonomies, risk descriptions, and interactive data filtering." />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://airiskrepo.com/" />
+		<!-- <meta property="og:image" content="https://your-website-url.com/path-to-your-image.jpg" /> -->
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.1.4/css/dataTables.bootstrap5.css" />
+		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/searchpanes/2.3.2/css/searchPanes.bootstrap5.css" />
+		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/select/2.0.5/css/select.bootstrap5.css" />
+		<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.1.1/css/buttons.bootstrap5.css" />
+		<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.js"></script>
+		<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/2.1.4/js/dataTables.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/2.1.4/js/dataTables.bootstrap5.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/searchpanes/2.3.2/js/dataTables.searchPanes.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/searchpanes/2.3.2/js/searchPanes.bootstrap5.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/select/2.0.5/js/dataTables.select.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/select/2.0.5/js/select.bootstrap5.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/buttons/3.1.1/js/dataTables.buttons.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/buttons/3.1.1/js/buttons.bootstrap5.js"></script>
+		<script type="text/javascript" src="https://cdn.datatables.net/buttons/3.1.1/js/buttons.colVis.min.js"></script>
+		<link href="styles.css?v=2" rel="stylesheet" />
+	</head>
+	<body>
+		<a href="https://github.com/Frohrer/ai-risk-repo" class="github-corner" aria-label="View source on GitHub">
+			<svg width="80" height="80" viewBox="0 0 250 250" style="fill: #151513; color: #fff; position: absolute; top: 0; border: 0; left: 0; transform: scale(-1, 1)" aria-hidden="true">
+				<path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+				<path
+					d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+					fill="currentColor"
+					style="transform-origin: 130px 106px"
+					class="octo-arm"></path>
+				<path
+					d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+					fill="currentColor"
+					class="octo-body"></path>
+			</svg>
+			<style>
+				.github-corner:hover .octo-arm {
+					animation: octocat-wave 560ms ease-in-out;
+				}
+				@keyframes octocat-wave {
+					0%,
+					100% {
+						transform: rotate(0);
+					}
+					20%,
+					60% {
+						transform: rotate(-25deg);
+					}
+					40%,
+					80% {
+						transform: rotate(10deg);
+					}
+				}
+				@media (max-width: 500px) {
+					.github-corner:hover .octo-arm {
+						animation: none;
+					}
+					.github-corner .octo-arm {
+						animation: octocat-wave 560ms ease-in-out;
+					}
+				}
+			</style>
+		</a>
+		<div class="container-fluid mt-0">
+			<h1 class="text-center mb-4">AI Risk Repository</h1>
+			<p class="d-inline-flex gap-1">
+				<button class="btn btn-dark" type="button" data-bs-toggle="collapse" data-bs-target="#explanation" aria-expanded="false" aria-controls="explanation">Explanation</button>
+				<a class="btn btn-outline-dark" href="./">Navigator</a>
+				<a class="btn btn-outline-dark" href="./#credits">Credits</a>
+			</p>
+			<div class="collapse multi-collapse mb-2" id="explanation">
+				<div class="card card-body">
+					<div class="explanation mb-4">
+						<h2>Field Explanations</h2>
+						<p><strong>Causal Taxonomy:</strong> Classifies risks based on their causal factors such as the timing and intent.</p>
+						<p><strong>Domain Taxonomy:</strong> Classifies risks into specific AI risk domains and sub-domains.</p>
+						<h3>Key Fields:</h3>
+						<ul>
+							<li><strong>Category level:</strong> Paper, risk, subcategory of risk, or additional evidence.</li>
+							<li><strong>Risk category & subcategory:</strong> Extracted text for risk categories and subcategories.</li>
+							<li><strong>Description:</strong> Description of risk or risk category.</li>
+							<li><strong>Entity:</strong> Whether the risk is due to AI system, Human, or other.</li>
+							<li><strong>Intent:</strong> Whether the risk is due to expected or unexpected outcomes.</li>
+							<li><strong>Timing:</strong> Whether the risk occurs pre- or post-deployment.</li>
+							<li><strong>Domain:</strong> One of 7 AI risk domains.</li>
+							<li><strong>Sub-domain:</strong> One of 24 AI risk sub-domains.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="table-responsive">
+				<table id="data-table" class="table table-striped" style="width: 100%">
+					<thead id="table-header" class="sticky-top"></thead>
+					<tbody id="table-body"></tbody>
+				</table>
+			</div>
+		</div>
+		<script src="explore/ctext.js?v=1"></script>
+		<script src="script.js?v=8"></script>
+	</body>
+</html>
