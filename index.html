@@ -5,12 +5,15 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>AI Risk Repository</title>
 		<meta name="description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls and 10 frameworks." />
-		<link rel="stylesheet" href="explore/shared.css?v=10" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+		<link rel="stylesheet" href="explore/shared.css?v=11" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="explore/ctext.js?v=1"></script>
 		<script src="explore/shared.js?v=12"></script>
-		<link rel="stylesheet" href="explore/navigator-home.css?v=10" />
-		<script src="explore/navigator-home.js?v=7"></script>
+		<link rel="stylesheet" href="explore/navigator-home.css?v=11" />
+		<script src="explore/navigator-home.js?v=8"></script>
 		<style>
 			/* search lives in the header on desktop and floats at the bottom on phones */
 			.top h1 {
@@ -29,12 +32,12 @@
 				display: flex;
 				align-items: center;
 				gap: 8px;
-				height: 34px;
-				padding: 0 14px;
-				border-radius: 999px;
-				background: var(--hover);
+				height: 36px;
+				padding: 0 12px;
+				border-radius: 10px;
+				background: var(--raised);
 				border: 1px solid var(--border);
-				transition: background 0.15s, border-color 0.15s;
+				transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
 			}
 			.glass:focus-within {
 				background: var(--surface);
@@ -55,15 +58,19 @@
 				-webkit-appearance: none;
 				appearance: none;
 			}
+			.glass input::placeholder {
+				color: var(--muted);
+			}
 			.results {
 				position: absolute;
-				top: calc(100% + 6px);
+				top: calc(100% + 8px);
 				left: 0;
 				right: 0;
 				z-index: 30;
+				padding: 4px;
 				background: var(--surface);
 				border: 1px solid var(--border);
-				border-radius: 8px;
+				border-radius: 12px;
 				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 				max-height: 60vh;
 				overflow-y: auto;
@@ -74,9 +81,10 @@
 			}
 			.results a {
 				display: flex;
-				gap: 8px;
+				gap: 12px;
 				align-items: baseline;
-				padding: 6px 10px;
+				padding: 8px;
+				border-radius: 8px;
 				text-decoration: none;
 			}
 			.results a.hi,
@@ -89,12 +97,14 @@
 				margin-left: auto;
 				white-space: nowrap;
 			}
+
+			/* breadcrumb and page */
 			.crumbs {
 				display: flex;
 				flex-wrap: wrap;
 				align-items: center;
 				gap: 4px 8px;
-				padding: 14px 24px 4px;
+				padding: 16px 24px 8px;
 				font-size: 13px;
 				color: var(--muted);
 			}
@@ -105,51 +115,57 @@
 				overflow: hidden;
 				text-overflow: ellipsis;
 				white-space: nowrap;
+				transition: color 0.15s var(--ease);
 			}
 			.crumbs a:hover {
 				color: var(--ink);
-				text-decoration: underline;
 			}
 			.crumbs .sep {
 				color: var(--axis);
 			}
+			.crumbs .cur {
+				color: var(--ink);
+			}
 			body.at-home .crumbs {
 				display: none;
 			}
-			.crumbs .cur {
-				color: var(--ink);
+			:root {
+				--wrap: 1840px;
+			}
+			.page,
+			.crumbs {
+				max-width: var(--wrap);
+				margin-inline: auto;
 			}
 			.page {
 				padding: 8px 24px 48px;
 			}
 
-			/* lists */
-			/* masonry: sections flow down columns and pack without row gaps */
+			/* lists: sections flow down columns and pack without row gaps */
 			.blocks,
 			.below {
 				columns: 320px;
-				column-gap: 36px;
+				column-gap: 32px;
 			}
 			.blocks > *,
 			.below > * {
 				display: block;
 				break-inside: avoid;
-				margin: 0 0 28px;
+				margin: 0 0 32px;
 			}
 			.sec h3,
 			.blocks summary {
-				font-size: 14px;
-				font-weight: 600;
-				margin: 0 0 6px;
+				font-size: 15px;
+				line-height: 20px;
+				margin: 0 0 8px;
 				display: flex;
 				gap: 8px;
 				align-items: center;
 			}
 			.sec h3 .n,
 			.blocks summary .n {
+				font: 400 12px/16px var(--mono);
 				color: var(--muted);
-				font-weight: 400;
-				font-variant-numeric: tabular-nums;
 			}
 			.blocks summary {
 				cursor: pointer;
@@ -161,6 +177,7 @@
 			.blocks summary::after {
 				content: "+";
 				margin-left: auto;
+				font-family: var(--mono);
 				color: var(--muted);
 				font-weight: 400;
 			}
@@ -171,60 +188,61 @@
 				margin-left: auto;
 				border: 0;
 				background: none;
+				padding: 0;
 				color: var(--ink2);
 				cursor: pointer;
-				font-size: 12px;
-				text-decoration: underline;
+				font-size: 13px;
+				transition: color 0.15s var(--ease);
+			}
+			.sec h3 button:hover {
+				color: var(--ink);
 			}
 			.item {
 				display: grid;
-				grid-template-columns: 12px minmax(0, 1fr) auto;
-				gap: 2px 8px;
+				grid-template-columns: 8px minmax(0, 1fr) auto;
+				gap: 4px 12px;
 				align-items: baseline;
-				padding: 5px 6px;
-				margin: 0 -6px;
-				border-radius: 6px;
+				padding: 8px;
+				margin: 0 -8px;
+				border-radius: 8px;
 				text-decoration: none;
+				transition: background-color 0.15s var(--ease);
 			}
 			.item:hover {
 				background: var(--hover);
 			}
-			.item .sw {
-				transform: translateY(1px);
+			.item > .sw {
+				transform: translateY(-1px);
 			}
-			.item .nm {
-				overflow: hidden;
-				text-overflow: ellipsis;
-				white-space: nowrap;
+			/* id tag in its own column so a wrapped name hangs under the name */
+			.item .nm:has(.id) {
+				display: grid;
+				grid-template-columns: auto minmax(0, 1fr);
+				align-items: baseline;
+				column-gap: 8px;
 			}
-			.item .nm b {
-				font-weight: 600;
-				font-variant-numeric: tabular-nums;
-				margin-right: 4px;
+			.item .nm .id {
+				justify-self: start;
 			}
 			.item .v {
+				font: 400 12px/20px var(--mono);
 				color: var(--muted);
-				font-size: 12px;
-				font-variant-numeric: tabular-nums;
 				white-space: nowrap;
 			}
 			.item .why {
 				grid-column: 2 / -1;
 				color: var(--muted);
-				font-size: 12px;
+				font-size: 13px;
 			}
 			.item .bar {
 				grid-column: 2 / -1;
-				height: 3px;
-				border-radius: 2px;
-				background: var(--ink2);
-				opacity: 0.5;
+				height: 2px;
+				border-radius: 1px;
+				background: var(--axis);
 			}
-			.item.primary .nm b {
-				background: var(--ink);
-				color: var(--surface);
-				border-radius: 4px;
-				padding: 0 4px;
+			.item.primary .id {
+				border-color: var(--axis);
+				color: var(--ink);
 			}
 			.fwgroup {
 				margin-bottom: 8px;
@@ -232,163 +250,79 @@
 			.fwgroup .fwn {
 				color: var(--muted);
 				font-size: 12px;
-				margin: 6px 0 2px;
+				margin: 8px 0 0;
 			}
 
-			/* detail */
+			/* item page */
+			.focus {
+				max-width: 72ch;
+				margin-bottom: 32px;
+			}
 			.focus h2 {
-				font-size: 22px;
-				line-height: 1.25;
-				margin: 0 0 8px;
+				font-size: 28px;
+				line-height: 34px;
+				letter-spacing: -0.01em;
+				margin: 8px 0 12px;
 				display: flex;
-				gap: 10px;
+				gap: 12px;
 				align-items: baseline;
 			}
 			.focus h2 .sw {
 				width: 12px;
 				height: 12px;
+				border-radius: 3px;
+				transform: translateY(-3px);
 			}
 			.focus .meta {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 4px 12px;
+				align-items: baseline;
+				gap: 4px 16px;
 				color: var(--muted);
-				margin-bottom: 10px;
+				margin-bottom: 16px;
 			}
 			.focus .meta a {
 				color: var(--ink2);
 			}
+			.focus p {
+				color: var(--ink2);
+				line-height: 22px;
+				margin: 0 0 16px;
+			}
 			.ctext {
-				max-width: 80ch;
-				margin: 4px 0 12px;
-				padding: 14px 16px;
+				margin: 0 0 16px;
+				padding: 16px 20px;
 				border-radius: 12px;
-				background: var(--hover);
+				border: 1px solid var(--border);
+				background: var(--surface);
 			}
 			.ctext h3 {
 				font-size: 13px;
-				font-weight: 600;
-				margin: 0 0 6px;
+				line-height: 20px;
+				color: var(--muted);
+				margin: 0 0 8px;
 			}
-			.focus .ctext p {
-				margin: 0;
-				color: var(--ink);
-			}
-			.focus p {
-				color: var(--ink2);
-				margin: 0 0 12px;
-				max-width: 80ch;
-			}
-			/* centered content column */
-			:root {
-				--wrap: 1840px;
-			}
-			.page,
-			.crumbs {
-				max-width: var(--wrap);
-				margin-inline: auto;
-			}
+
 			/* wide screens: a detail page has 3-4 sections, so stretch them across one row instead of balancing columns */
 			@media (min-width: 1280px) {
 				.below {
 					columns: auto;
 					display: grid;
 					grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-					column-gap: 36px;
+					column-gap: 32px;
 					align-items: start;
 				}
 			}
-			@media (max-width: 640px) {
-				.page {
-					padding: 4px 16px 40px;
-				}
-				.page {
-					padding-bottom: 24px;
-				}
-				.finder {
-					position: fixed;
-					left: 12px;
-					right: 12px;
-					bottom: calc(12px + env(safe-area-inset-bottom));
-					max-width: none;
-					margin: 0;
-					z-index: 35;
-				}
-				.glass,
-				.results {
-					background: color-mix(in srgb, var(--surface) 55%, transparent);
-					-webkit-backdrop-filter: blur(24px) saturate(180%);
-					backdrop-filter: blur(24px) saturate(180%);
-					border: 1px solid var(--border);
-					box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-				}
-				.glass {
-					height: 50px;
-					padding: 0 18px;
-				}
-				.glass:focus-within {
-					background: color-mix(in srgb, var(--surface) 75%, transparent);
-				}
-				.glass input {
-					font-size: 16px;
-				}
-				/* opens upward, best match closest to the thumb */
-				.results {
-					top: auto;
-					bottom: calc(100% + 8px);
-					border-radius: 20px;
-					max-height: 55vh;
-					padding: 6px 0;
-				}
-				.results.on {
-					display: flex;
-					flex-direction: column-reverse;
-				}
-				.results a {
-					padding: 10px 16px;
-				}
-				.crumbs {
-					flex-wrap: nowrap;
-					overflow-x: auto;
-					white-space: nowrap;
-					padding: 12px 16px 6px;
-					scrollbar-width: none;
-				}
-				.crumbs::-webkit-scrollbar {
-					display: none;
-				}
-				.crumbs a {
-					max-width: 180px;
-					flex: none;
-				}
-				.focus h2 {
-					font-size: 19px;
-				}
-				.blocks > *,
-				.below > * {
-					margin-bottom: 24px;
-				}
-				.item {
-					padding: 8px 6px;
-				}
-				.item .nm {
-					white-space: normal;
-					display: -webkit-box;
-					-webkit-line-clamp: 2;
-					-webkit-box-orient: vertical;
-				}
-				.blocks summary {
-					padding: 6px 0;
-				}
-			}
+
+			/* credits */
 			.credits {
 				max-width: 880px;
 				margin: 0 auto;
 				padding: clamp(24px, 6vh, 64px) 24px 64px;
 			}
 			.credits section {
-				padding: 28px 0;
-				border-top: 1px solid var(--grid);
+				padding: 32px 0;
+				border-top: 1px solid var(--border);
 			}
 			.credits section:first-child {
 				border-top: 0;
@@ -396,14 +330,13 @@
 			}
 			.credits h2 {
 				font-size: 20px;
-				font-weight: 680;
-				letter-spacing: -0.02em;
-				margin: 0 0 14px;
+				line-height: 28px;
+				margin: 0 0 16px;
 			}
 			.credits dl {
 				display: grid;
-				grid-template-columns: 220px minmax(0, 1fr);
-				gap: 10px 24px;
+				grid-template-columns: 200px minmax(0, 1fr);
+				gap: 12px 24px;
 				margin: 0;
 			}
 			.credits dt {
@@ -419,7 +352,7 @@
 			}
 			.credits .work {
 				margin: 0;
-				padding-left: 18px;
+				padding-left: 16px;
 				display: grid;
 				gap: 4px;
 			}
@@ -427,25 +360,101 @@
 				display: block;
 				font-style: normal;
 				color: var(--ink2);
-				line-height: 1.55;
-				padding: 14px 16px;
+				line-height: 22px;
+				padding: 16px 20px;
 				border-radius: 12px;
-				background: var(--hover);
+				border: 1px solid var(--border);
+				background: var(--surface);
 				margin-bottom: 16px;
 			}
-			.credits cite i {
-				font-style: italic;
-			}
+
 			@media (max-width: 640px) {
+				.page {
+					padding: 4px 16px 24px;
+				}
+				.finder {
+					position: fixed;
+					left: 12px;
+					right: 12px;
+					bottom: calc(12px + env(safe-area-inset-bottom));
+					max-width: none;
+					margin: 0;
+					z-index: 35;
+				}
+				.glass,
+				.results {
+					background: color-mix(in srgb, var(--surface) 60%, transparent);
+					-webkit-backdrop-filter: blur(24px) saturate(180%);
+					backdrop-filter: blur(24px) saturate(180%);
+					border: 1px solid var(--border);
+					box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+				}
+				.glass {
+					height: 48px;
+					padding: 0 20px;
+					border-radius: 24px;
+				}
+				.glass:focus-within {
+					background: color-mix(in srgb, var(--surface) 80%, transparent);
+				}
+				/* 16px stops iOS zooming into the field */
+				.glass input {
+					font-size: 16px;
+				}
+				/* opens upward, best match closest to the thumb */
+				.results {
+					top: auto;
+					bottom: calc(100% + 8px);
+					border-radius: 20px;
+					max-height: 55vh;
+					padding: 8px;
+				}
+				.results.on {
+					display: flex;
+					flex-direction: column-reverse;
+				}
+				.results a {
+					padding: 12px;
+					border-radius: 12px;
+				}
+				.crumbs {
+					flex-wrap: nowrap;
+					overflow-x: auto;
+					white-space: nowrap;
+					padding: 12px 16px 8px;
+					scrollbar-width: none;
+				}
+				.crumbs::-webkit-scrollbar {
+					display: none;
+				}
+				.crumbs a {
+					max-width: 180px;
+					flex: none;
+				}
+				.focus h2 {
+					font-size: 24px;
+					line-height: 30px;
+				}
+				.blocks > *,
+				.below > * {
+					margin-bottom: 24px;
+				}
+				/* 44px touch rows */
+				.item {
+					padding: 12px 8px;
+				}
+				.blocks summary {
+					padding: 12px 0;
+				}
 				.credits {
 					padding: 20px 16px 40px;
 				}
 				.credits dl {
 					grid-template-columns: minmax(0, 1fr);
-					gap: 2px 0;
+					gap: 4px 0;
 				}
 				.credits dd {
-					margin-bottom: 10px;
+					margin-bottom: 12px;
 				}
 			}
 		</style>
@@ -558,15 +567,28 @@
 				// ---------- list markup ----------
 				const swRisk = (r) => `<span class="sw" style="background:${dColor(r.domain)}"></span>`;
 				const swNone = `<span></span>`;
-				const swCtl = `<span class="sw" style="background:var(--ink2);border-radius:2px"></span>`;
-				const swFw = `<span class="sw" style="border:1.5px solid var(--ink2);transform:rotate(45deg) scale(.8)"></span>`;
+				// controls and framework items carry their id as a mono tag instead of a swatch
+				const swCtl = swNone;
+				const swFw = swNone;
+				const idTag = (id) => `<span class="id">${esc(id)}</span>`;
+				// AI Exchange ids are names, NIST AI RMF items have no names: show whichever exists, tag the rest
+				function itemParts(it) {
+					const name = catalog.frameworks[it.fw]?.items?.[it.id];
+					if (it.fw === "owasp_aix") return { id: "", name: it.id };
+					if (!name || name === it.id) return { id: it.id, name: "" };
+					return { id: it.id, name };
+				}
+				const itemHtml = (it) => {
+					const p = itemParts(it);
+					return `${p.id ? idTag(p.id) : ""}${esc(p.name)}`;
+				};
 				const row = (h, sw, name, v = "", extra = "", cls = "") => `<a class="item ${cls}" href="${h}">${sw}<span class="nm">${name}</span><span class="v">${v}</span>${extra}</a>`;
 				const bar = (v, max) => `<span class="bar" style="width:${Math.max(2, (v / max) * 100)}%"></span>`;
 				const sec = (title, n, body, action = "") => `<section class="sec"><h3>${esc(title)}${n != null ? `<span class="n">${fmt(n)}</span>` : ""}${action}</h3>${body}</section>`;
 				const riskRow = (r, why = "") => row(hrefOf.risk(r), swRisk(r), esc(r.name), esc(r.paper.ref), why ? `<span class="why">${why}</span>` : "");
-				const ctlRow = (c, v = "", extra = "", cls = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, v, extra, cls);
+				const ctlRow = (c, v = "", extra = "", cls = "") => row(hrefOf.control(c), swCtl, `${idTag(c.id)}${esc(c.name)}`, v, extra, cls);
 				const subRow = (s, v = "", extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), v, extra);
-				const itemRow = (it, v = "", extra = "") => row(hrefOf.item(it), swFw, esc(itemName(it)), v, extra);
+				const itemRow = (it, v = "", extra = "") => row(hrefOf.item(it), swFw, itemHtml(it), v, extra);
 				function fwBlock(its) {
 					return FW_ORDER.map((fw) => {
 						const list = its.filter((it) => it.fw === fw);
@@ -657,15 +679,15 @@
 				};
 				const head = {
 					risk: (r) => `<h2>${swRisk(r)}<span>${esc(r.name)}</span></h2>
-						<div class="meta"><a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.entity)}</span><span>${esc(r.intent)}</span><span>${esc(r.timing)}</span></div>
+						<div class="meta">${idTag(r.id)}<a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.entity)}</span><span>${esc(r.intent)}</span><span>${esc(r.timing)}</span></div>
 						${r.description ? `<p>${esc(r.description)}</p>` : ""}
 						${r.controlText ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(r.controlText)}</div>` : ""}`,
 					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
 						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.risks.length)} risks</span></div>`,
-					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
+					control: (c) => `<h2>${idTag(c.id)}<span>${esc(c.name)}</span></h2>
 						<p>${esc(c.objective)}</p>
 						${c.text ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(c.text)}</div>` : ""}`,
-					item: (it) => `<h2>${swFw}<span>${esc(itemName(it))}</span></h2>
+					item: (it) => `<h2>${itemParts(it).name ? `${itemParts(it).id ? idTag(itemParts(it).id) : ""}<span>${esc(itemParts(it).name)}</span>` : `<span>${esc(itemParts(it).id)}</span>`}</h2>
 						<div class="meta"><a href="${esc(catalog.frameworks[it.fw].url)}" target="_blank" rel="noopener">${esc(FW_LABEL[it.fw])}</a><span>${fmt(it.controls.length)} controls</span><span>${fmt(risksOfItem(it).length)} risks</span></div>`,
 					paper: (p) => `<h2><span>${esc(p.ref)}</span></h2>
 						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} risks</span></div>
