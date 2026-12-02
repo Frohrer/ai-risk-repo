@@ -44,14 +44,15 @@ function causal(v) {
 	return (v || "").replace(/^\d+\s*-\s*/, "").trim() || "Not coded";
 }
 
-const DATA_VERSION = "4.0-2";
+const DATA_VERSION = "4.0-3";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
 		d3.csv(`../csv.csv?v=${DATA_VERSION}`),
 		d3.json(`../data/controls.json?v=${DATA_VERSION}`),
 		d3.json(`../data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
-	]).then(([rows, catalog, mapping]) => {
+		d3.json(`../data/control-text.json?v=${DATA_VERSION}`).catch(() => ({ texts: {} })),
+	]).then(([rows, catalog, mapping, ctext]) => {
 		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [] }]));
 		const papers = new Map();
 		for (const r of rows) {
@@ -91,6 +92,7 @@ function loadData() {
 				domain,
 				sub,
 				controls: (mapping.mappings[uid] || []).map((id) => controlMap.get(id)).filter(Boolean),
+				controlText: ctext.texts[uid]?.text || "",
 			};
 			risk.controls.forEach((c) => c.risks.push(risk));
 			risk.family = risk.controls[0]?.family || "none";
@@ -175,6 +177,7 @@ const drawer = (() => {
 				<div class="meta"><span>${esc(r.paper.ref)}</span><span>${esc(r.level)}</span><span>${esc(r.subLabel)}</span></div>
 				${r.description ? `<p>${esc(r.description)}</p>` : ""}
 				<div class="chips"><span class="chip">${esc(r.entity)}</span><span class="chip">${esc(r.intent)}</span><span class="chip">${esc(r.timing)}</span></div>
+				${r.controlText ? `<details><summary>Technical control</summary><div>${esc(r.controlText)}</div></details>` : ""}
 				${r.controls.length ? `<div class="ctrls">${r.controls.map((c, i) => `<a class="ctrl${i ? "" : " primary"}" href="navigator.html#control/${c.id}" title="${esc(c.objective)}"><b>${c.id}</b> ${esc(c.name)}</a>`).join("")}</div>` : ""}
 			</article>`
 				)

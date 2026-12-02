@@ -4,6 +4,7 @@ let globalDomains = {};
 let globalSubDomains = {};
 let globalControls = new Map();
 let globalMapping = {};
+let globalText = {};
 
 function parseCSV(str, delimiter = ",") {
 	const rows = [];
@@ -106,7 +107,9 @@ function formatChildRow(d) {
         <dl>
             <dt>Description:</dt>
             <dd>${d[10] || "N/A"}</dd>
-			<dt>Technical controls:</dt>
+			<dt>Technical control:</dt>
+            <dd>${escapeHtml(globalText[d.uid]?.text) || "N/A"}</dd>
+			<dt>Mapped controls:</dt>
             <dd>${formatControls(d.uid)}</dd>
             <dt>Additional Evidence:</dt>
             <dd>${d[11] || "N/A"}</dd>
@@ -305,13 +308,17 @@ function updateSubDomainFilter(api, selectedDomain) {
 
 function loadCSV() {
 	Promise.all([
-		fetch("csv.csv?v=4.0-1").then((r) => r.text()),
-		fetch("data/controls.json?v=4.0-1").then((r) => r.json()),
-		fetch("data/risk-controls.json?v=4.0-1")
+		fetch("csv.csv?v=4.0-3").then((r) => r.text()),
+		fetch("data/controls.json?v=4.0-3").then((r) => r.json()),
+		fetch("data/risk-controls.json?v=4.0-3")
 			.then((r) => r.json())
 			.catch(() => ({ mappings: {} })),
+		fetch("data/control-text.json?v=4.0-3")
+			.then((r) => r.json())
+			.catch(() => ({ texts: {} })),
 	])
-		.then(([contents, catalog, mapping]) => {
+		.then(([contents, catalog, mapping, ctext]) => {
+			globalText = ctext.texts;
 			globalControls = new Map(catalog.controls.map((c) => [c.id, c]));
 			globalMapping = mapping.mappings;
 			const data = parseCSV(contents, ",");

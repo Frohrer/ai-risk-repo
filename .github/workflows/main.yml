@@ -47,4 +47,5 @@ jobs:
             scripts/**
             data/raw/**
             data/mapping-cache/**
+            data/control-text-cache/**
             LICENSE

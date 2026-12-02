@@ -1,0 +1,175 @@
+"""Write a technical-control paragraph for every coded risk in csv.csv.
+
+Risks that existed in the 2024 data keep the "Technical Control" text written then (recovered from git).
+The rest are written by an LLM via opencode, in the same style, using the risk and its mapped catalog controls.
+
+Runs on the host (opencode is a host CLI). Stdlib only:
+    python3 -I scripts/control_text.py [--model google/gemini-4-carbon] [--workers 6] [--batch 15]
+
+Generated batches are cached in data/control-text-cache/ so reruns only fill gaps.
+Writes data/control-text.json: {"model", "generated", "texts": {uid: {"text", "source": "2024" | "llm"}}}.
+"""
+
+import argparse
+import concurrent.futures as cf
+import csv
+import datetime
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(ROOT, "data", "control-text-cache")
+OLD_COMMIT = "5aedd8e"  # last commit whose csv.csv carried the 2024 "Technical Control" column
+
+PROMPT = """You are an AI security and governance engineer writing control requirements for an AI risk register.
+
+For each risk below, write one technical control: a single paragraph of 70 to 120 words that a security or ML platform team could implement and audit.
+
+Style rules:
+- Match the style of the examples: normative ("shall", "must"), concrete mechanisms, owners, frequencies, thresholds, logging and review.
+- Address the risk's actual mechanism. Draw on the listed catalog controls where they fit, but write prose, not ids.
+- Plain text only. No headings, bullets, markdown, quotes or ids. Do not restate the risk name.
+- Do not use any tools. Output a single JSON object and nothing else, mapping each risk id to its paragraph.
+
+EXAMPLES
+{examples}
+
+RISKS
+{risks}
+
+Output format: {{"<risk id>": "<paragraph>", ...}}"""
+
+norm = lambda s: re.sub(r"\W+", " ", (s or "").lower()).strip()
+
+
+def uid_rows(rows):
+    seen = {}
+    for r in rows:
+        if r["Category level"] not in ("Risk Category", "Risk Sub-Category"):
+            continue
+        n = seen[r["Ev_ID"]] = seen.get(r["Ev_ID"], 0) + 1
+        yield (r["Ev_ID"] if n == 1 else f'{r["Ev_ID"]}#{n}'), r
+
+
+def key(r):
+    return norm(r["QuickRef"]), norm(r["Risk category"]), norm(r["Risk subcategory"])
+
+
+def old_texts():
+    raw = subprocess.run(["git", "show", f"{OLD_COMMIT}:csv.csv"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = {}
+    for r in csv.DictReader(io.StringIO(raw)):
+        t = (r.get("Technical Control") or "").strip()
+        if t and r["Category level"] in ("Risk Category", "Risk Sub-Category"):
+            out.setdefault(key(r), re.sub(r"\s+", " ", t))
+    return out
+
+
+def extract_json(s):
+    s = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", s)
+    start, end = s.find("{"), s.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object in output")
+    return json.loads(s[start : end + 1])
+
+
+def run_batch(model, prompt, want, path, tries=3):
+    last = None
+    for attempt in range(tries):
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                p = subprocess.run(["opencode", "run", "-m", model, prompt], cwd=tmp, capture_output=True, text=True, timeout=900)
+                data = extract_json(p.stdout)
+            except Exception as e:  # noqa: BLE001
+                last = e
+                continue
+        got = {k: re.sub(r"\s+", " ", v).strip() for k, v in data.items() if k in want and isinstance(v, str) and len(v.split()) >= 30}
+        missing = want - got.keys()
+        if not missing or attempt == tries - 1:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(got, f, ensure_ascii=False)
+            return len(got), len(missing)
+        last = f"{len(missing)} missing"
+    raise RuntimeError(f"{os.path.basename(path)}: {last}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="google/gemini-4-carbon")
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--batch", type=int, default=15)
+    args = ap.parse_args()
+    os.makedirs(CACHE, exist_ok=True)
+
+    with open(os.path.join(ROOT, "csv.csv"), encoding="utf-8") as f:
+        risks = list(uid_rows(csv.DictReader(f)))
+    with open(os.path.join(ROOT, "data", "controls.json"), encoding="utf-8") as f:
+        ctl = {c["id"]: c for c in json.load(f)["controls"]}
+    with open(os.path.join(ROOT, "data", "risk-controls.json"), encoding="utf-8") as f:
+        mapping = json.load(f)["mappings"]
+
+    old = old_texts()
+    texts = {}
+    todo = []
+    for uid, r in risks:
+        t = old.get(key(r))
+        if t:
+            texts[uid] = {"text": t, "source": "2024"}
+        else:
+            todo.append((uid, r))
+    print(f"{len(risks)} risks, {len(texts)} restored from 2024, {len(todo)} to write", flush=True)
+
+    examples = "\n\n".join(v["text"] for v in list(texts.values())[100:400:100])
+    def line(uid, r):
+        name = r["Risk subcategory"] if r["Risk subcategory"] not in ("", "-") else r["Risk category"]
+        desc = re.sub(r"\s+", " ", r["Description"]).strip()[:600]
+        cs = "; ".join(f'{c} {ctl[c]["name"]}' for c in mapping.get(uid, []) if c in ctl)
+        return f"{uid} | {name} | {desc} | catalog controls: {cs or 'none'}"
+
+    jobs, paths = [], []
+    for i in range(0, len(todo), args.batch):
+        b = todo[i : i + args.batch]
+        body = "\n".join(line(u, r) for u, r in b)
+        prompt = PROMPT.format(examples=examples, risks=body)
+        h = hashlib.sha1((args.model + prompt).encode()).hexdigest()[:12]
+        path = os.path.join(CACHE, f"{h}.json")
+        paths.append(path)
+        if not os.path.exists(path):
+            jobs.append((prompt, {u for u, _ in b}, path))
+    print(f"{len(paths)} batches, {len(jobs)} to run", flush=True)
+
+    failed = 0
+    with cf.ThreadPoolExecutor(args.workers) as ex:
+        futs = [ex.submit(run_batch, args.model, p, w, path) for p, w, path in jobs]
+        for i, fut in enumerate(cf.as_completed(futs), 1):
+            try:
+                ok, miss = fut.result()
+                print(f"[{i}/{len(jobs)}] {ok} written, {miss} missing", flush=True)
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                print(f"[{i}/{len(jobs)}] FAILED {e}", flush=True)
+
+    for path in paths:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                for uid, t in json.load(f).items():
+                    texts.setdefault(uid, {"text": t, "source": "llm"})
+    order = {u: i for i, (u, _) in enumerate(risks)}
+    out = {
+        "model": args.model,
+        "generated": datetime.date.today().isoformat(),
+        "texts": dict(sorted(texts.items(), key=lambda kv: order.get(kv[0], 1e9))),
+    }
+    with open(os.path.join(ROOT, "data", "control-text.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=0, ensure_ascii=False)
+    print(f"{len(texts)}/{len(risks)} risks have text; {failed} batches failed", flush=True)
+    raise SystemExit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
