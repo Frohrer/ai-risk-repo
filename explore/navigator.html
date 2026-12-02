@@ -79,7 +79,6 @@
 			}
 			.page {
 				padding: 8px 24px 48px;
-				max-width: 1500px;
 			}
 
 			/* start */
@@ -87,7 +86,7 @@
 				display: grid;
 				grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
 				gap: 16px;
-				max-width: 1000px;
+				max-width: 1200px;
 				padding-top: 16px;
 			}
 			.pick {
@@ -262,9 +261,27 @@
 				margin: 0 0 12px;
 				max-width: 80ch;
 			}
-			@media (min-width: 1800px) {
-				.page {
-					max-width: 1800px;
+			/* centered content column; the header bar stays full-bleed but its contents line up with it */
+			:root {
+				--wrap: 1840px;
+			}
+			.page,
+			.crumbs,
+			#controls {
+				max-width: var(--wrap);
+				margin-inline: auto;
+			}
+			.top {
+				padding-inline: max(24px, calc((100% - var(--wrap)) / 2 + 24px));
+			}
+			/* wide screens: a detail page has 3-4 sections, so stretch them across one row instead of balancing columns */
+			@media (min-width: 1280px) {
+				.below {
+					columns: auto;
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+					column-gap: 36px;
+					align-items: start;
 				}
 			}
 			@media (max-width: 640px) {
