@@ -24,7 +24,7 @@ function causal(v) {
 // site root, from this script's own URL (it lives in /explore/)
 const ROOT = new URL("../", document.currentScript.src).href;
 
-const DATA_VERSION = "4.0-4";
+const DATA_VERSION = "4.0-5";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
@@ -33,7 +33,7 @@ function loadData() {
 		d3.json(`${ROOT}data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
 		d3.json(`${ROOT}data/control-text.json?v=${DATA_VERSION}`).catch(() => ({ texts: {} })),
 	]).then(([rows, catalog, mapping, ctext]) => {
-		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], text: ctext.controls?.[c.id] || "" }]));
+		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], text: ctext.controls?.[c.id] || "", spec: ctext.control_specs?.[c.id] || null }]));
 		const papers = new Map();
 		for (const r of rows) {
 			if (r["Category level"] !== "Paper") continue;

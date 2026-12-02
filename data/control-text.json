@@ -7427,5 +7427,4854 @@
 "SOC-02": "Product sponsors, human-resources partners, and governance leads shall complete a structured workforce evaluation during the system design phase prior to engineering build approval whenever proposed automation affects five percent or more of task hours in any job family, mitigating labor displacement and wealth inequality from job usurpation. The design-gate workflow must quantify task-substitution ratios, deskilling exposure, surveillance intensity, and wage impacts, and require a funded worker consultation, reskilling, and role-transition plan with thirty-day advance notice to affected staff representatives before deployment approval. Governance committees must test gate enforcement semi-annually by auditing project intake registries against procurement and architecture approvals to confirm zero unassessed automation launches. Signed workforce evaluation dossiers, worker-council consultation minutes, reskilling completion metrics, and six-month post-deployment job-quality review logs shall serve as audit evidence.",
 "SOC-03": "Compute platform engineers and regulatory compliance officers shall deploy automated FLOP-accounting hooks within cluster orchestrators across all pre-training and fine-tuning pipelines to ensure oversight transparency amidst market-power concentration, winner-take-all dynamics, and geopolitical competition. Cluster schedulers must calculate cumulative floating-point operations, accelerator hours, and dataset scale in real time, pausing job launch until compliance counsel submits mandatory notifications to designated oversight authorities whenever projected compute reaches eighty percent of statutory reporting thresholds or 1e25 FLOP. Compliance and security teams must test threshold-detection accuracy and reporting workflows semi-annually via simulated high-compute job submissions and reconcile scheduler counters against hardware telemetry monthly within a two-percent variance limit. Immutable job-accounting ledgers, pre-run regulatory filing receipts, monthly hardware reconciliation logs, and annual external audit attestations shall demonstrate control effectiveness.",
 "SOC-04": "AI security incident responders and legal counsel shall operate an encrypted threat-intelligence and coordinated vulnerability disclosure pipeline during system operation to exchange sanitized indicators of compromise, jailbreak exploits, safety incidents, and dangerous-capability findings with peer laboratories, national CERTs, and sector authorities. Confirmed critical vulnerabilities or emergent dangerous capabilities must be sanitized of proprietary weights and personal data and transmitted via standardized machine-readable advisories within seventy-two hours of validation, while inbound peer advisories must be ingested into guardrail filters and evaluation suites within forty-eight hours. Security teams shall conduct semi-annual tabletop disclosure exercises and bi-weekly automated feed-connectivity tests to verify end-to-end transmission and ingestion. Signed disclosure transmission receipts, sanitization review logs, inbound advisory remediation tickets, and quarterly governance review reports shall be retained for three years as audit evidence."
+},
+"control_specs": {
+"GOV-01": {
+"summary": "A centralized configuration database, risk scoring engine, and admission controllers register AI workloads and bind baseline controls to prevent unregistered and shadow deployments.",
+"owners": [
+"ML platform team",
+"System owners",
+"Governance leads"
+],
+"steps": [
+{
+"title": "Deploy design-gate configuration database",
+"text": "The ML platform team shall deploy a centralized configuration database at the design gate that registers every model, fine-tune, agent workflow, and downstream application before compute or API credentials are provisioned."
+},
+{
+"title": "Score risk and bind baselines",
+"text": "System owners must submit architecture metadata, user exposure, autonomy level, and domain context to an automated scoring engine that assigns a defined risk tier and binds mandatory control baselines to deployment pipelines."
+},
+{
+"title": "Block unregistered cluster workloads",
+"text": "Cluster admission controllers must block unregistered workloads within the mandated detection response window."
+},
+{
+"title": "Reconcile logs and retain evidence",
+"text": "Governance leads shall reconcile cloud billing, container registries, and endpoint logs on the required schedule across sprawling organizational units to prevent shadow deployments while retaining audit evidence for the mandated period."
+}
+],
+"targets": [
+{
+"value": "4",
+"label": "Risk tiers in scoring engine"
+},
+{
+"value": "≤ 5 min",
+"label": "Unregistered workload block latency"
+},
+{
+"value": "weekly",
+"label": "Billing, registry, and log reconciliation"
+},
+{
+"value": "quarterly",
+"label": "Tabletop admission block audit cadence"
+},
+{
+"value": "3 years",
+"label": "Audit evidence retention period"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Tabletop audits must test cluster admission blocks using synthetic unregistered models."
+},
+"evidence": [
+"Immutable registration logs",
+"Tier calculation records",
+"Admission rejection events",
+"Signed quarterly reconciliation reports"
+]
+},
+"GOV-02": {
+"summary": "A structured impact workflow and release policy gate block unapproved promotions to prevent harms to civil liberties, dignity, vulnerable demographics, and societal trust.",
+"owners": [
+"Product owners",
+"AI ethics leads",
+"Evaluators",
+"Legal counsel",
+"Chief risk officer",
+"Security engineering"
+],
+"steps": [
+{
+"title": "Complete harm and rights workflow",
+"text": "Product owners and AI ethics leads must complete a structured harm and rights workflow during system design, prior to production release, and whenever training corpora, base weights, or target populations shift beyond the material change threshold."
+},
+{
+"title": "Enforce release pipeline policy gate",
+"text": "The release pipeline shall integrate a policy gate that blocks promotion to production unless an approved assessment record exists in the governance portal."
+},
+{
+"title": "Quantify foreseeable societal impacts",
+"text": "Evaluators must quantify foreseeable impacts on civil liberties, human dignity, vulnerable demographics, and societal trust using standardized severity matrices and empirical red-team benchmarks."
+},
+{
+"title": "Approve mitigations for elevated severity",
+"text": "Any system scoring above medium severity requires documented mitigations and sign-off from legal counsel and the chief risk officer within the mandated approval window."
+}
+],
+"targets": [
+{
+"value": "> 10%",
+"label": "Change threshold triggering reassessment"
+},
+{
+"value": "≤ 10 business days",
+"label": "Mitigation and sign-off deadline"
+},
+{
+"value": "monthly",
+"label": "Mock deployment gate test cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Security engineering shall test pipeline enforcement by attempting mock deployments with expired or missing approvals."
+},
+"evidence": [
+"Versioned assessment artifacts",
+"Benchmark transcripts",
+"Approval timestamps",
+"Gate rejection logs"
+]
+},
+"GOV-03": {
+"summary": "Machine-readable responsibility matrices and pipeline signature checks bind external integrations to named owners to prevent unowned liability gaps, negligence, and diffusion of responsibility.",
+"owners": [
+"Procurement teams",
+"Legal teams",
+"Architecture teams",
+"Designated owners"
+],
+"steps": [
+{
+"title": "Embed machine-readable responsibility matrix",
+"text": "Procurement, legal, and architecture teams shall embed a machine-readable responsibility matrix into system design specifications and vendor onboarding workflows before external models, datasets, or APIs are integrated."
+},
+{
+"title": "Map risks to named individuals",
+"text": "Every identified technical and operational risk must map to an exclusive named individual across upstream suppliers, model developers, platform providers, and downstream deployers, eliminating shared or unowned liability gaps."
+},
+{
+"title": "Specify contractual SLA obligations",
+"text": "Service-level agreements and internal charters must specify bounded incident notification windows, indemnification boundaries, and patch delivery deadlines."
+},
+{
+"title": "Validate signed manifests and review",
+"text": "Build pipelines shall validate that digital responsibility manifests are cryptographically signed by all designated owners, reject unsigned integrations automatically, and store compliance records for scheduled review."
+}
+],
+"targets": [
+{
+"value": "1",
+"label": "Named individual owner per risk"
+},
+{
+"value": "< 24 h",
+"label": "Contractual incident notification window"
+},
+{
+"value": "semi-annually",
+"label": "Cross-party incident drill cadence"
+},
+{
+"value": "annually",
+"label": "Compliance repository evidence review cadence"
+}
+],
+"testing": {
+"cadence": "Semi-annually",
+"text": "Incident response drills must test cross-party escalation paths to verify that handoffs prevent negligence and diffusion of responsibility."
+},
+"evidence": [
+"Signed manifests",
+"Contractual schedules",
+"Automated pipeline verification logs",
+"Drill post-mortems"
+]
+},
+"GOV-04": {
+"summary": "Onboarding entity screening, gateway rules, and synchronous classifiers block prohibited uses and suspend violators to prevent weaponization, civic manipulation, and essentialist biometric categorization.",
+"owners": [
+"Security engineering",
+"Trust teams",
+"Red teams",
+"Trust leads"
+],
+"steps": [
+{
+"title": "Codify domain enforcement rules",
+"text": "Security engineering and trust teams shall codify prohibited and restricted domain rules into API gateways, customer onboarding portals, and runtime inference proxies across deployment and production operations."
+},
+{
+"title": "Screen customers before key issuance",
+"text": "Prior to API key issuance, customers must execute binding terms and pass automated entity screening to block lethal autonomous weapon integration, state weaponization, civic manipulation, and biometric categorization based on essentialist traits."
+},
+{
+"title": "Evaluate traffic and suspend violators",
+"text": "During operation, synchronous input and output classifiers must evaluate prompts and completions within the latency limit, blocking policy violations and suspending accounts that exceed the high-severity trigger threshold."
+},
+{
+"title": "Log events and update rulesets",
+"text": "Telemetry pipelines must log classifier scores, blocked request hashes, account suspension events, and human appeals while trust leads review false-negative samples on schedule to update enforcement rulesets."
+}
+],
+"targets": [
+{
+"value": "≤ 50 ms",
+"label": "Synchronous classifier evaluation latency"
+},
+{
+"value": "> 5 in 24 h",
+"label": "High-severity triggers causing suspension"
+},
+{
+"value": "weekly",
+"label": "Adversarial jailbreak suite cadence"
+},
+{
+"value": "≥ 98%",
+"label": "Prohibited category block rate"
+},
+{
+"value": "weekly",
+"label": "False-negative sample review cadence"
+}
+],
+"testing": {
+"cadence": "Weekly",
+"text": "Red teams shall execute adversarial jailbreak suites against production proxies, requiring at least a 98% block rate on prohibited categories."
+},
+"evidence": [
+"Classifier scores",
+"Blocked request hashes",
+"Account suspension events",
+"Human appeals"
+]
+},
+"GOV-05": {
+"summary": "Automated evaluation harnesses and training scheduler pauses isolate weights near danger ceilings to prevent uncontrolled capability scaling and catastrophic or existential harms.",
+"owners": [
+"Frontier safety teams",
+"ML infrastructure teams",
+"Safety board",
+"Executives",
+"Engineers"
+],
+"steps": [
+{
+"title": "Integrate automated evaluation harnesses",
+"text": "Frontier safety and ML infrastructure teams must integrate automated evaluation harnesses directly into training orchestrators and model registries to prevent uncontrolled capability scaling and catastrophic or existential harms."
+},
+{
+"title": "Evaluate checkpoints on risk benchmarks",
+"text": "Checkpoints shall be evaluated at fixed compute intervals and before any staging or external deployment against quantitative benchmarks for autonomous replication, cyber-offense, persuasion, and biological weapon design."
+},
+{
+"title": "Pause compute and isolate weights",
+"text": "If any metric reaches the pre-committed danger ceiling threshold, the training scheduler must automatically pause compute allocation, isolate weight shards in offline encrypted storage, and alert the safety board within the required notification window."
+},
+{
+"title": "Enforce containment and unanimous approval",
+"text": "Resuming training or releasing weights requires verified containment upgrades and unanimous executive sign-off."
+}
+],
+"targets": [
+{
+"value": "10^23 FLOP",
+"label": "Checkpoint evaluation compute interval"
+},
+{
+"value": "≥ 80%",
+"label": "Danger ceiling threshold triggering pause"
+},
+{
+"value": "≤ 15 min",
+"label": "Safety board alert latency"
+},
+{
+"value": "quarterly",
+"label": "Live kill-switch trigger test cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Engineers must test kill-switch triggers using synthetic threshold-breach signals during live training runs."
+},
+"evidence": [
+"Signed pre-commitment charters",
+"Immutable checkpoint evaluation logs",
+"Automated pause telemetry",
+"Executive authorization records"
+]
+},
+"GOV-06": {
+"summary": "Identity-integrated training modules and automatic entitlement revocations gate tool access to prevent hallucination failures, automation bias, prompt injection, data leakage, and oversight gaps.",
+"owners": [
+"Security awareness leads",
+"Identity administrators",
+"Security teams"
+],
+"steps": [
+{
+"title": "Gate access on training modules",
+"text": "Security awareness leads and identity administrators shall enforce role-based curriculum modules integrated with enterprise identity providers prior to granting operational access to ML workspaces, production consoles, or internal assistant tools."
+},
+{
+"title": "Deliver role-based risk training",
+"text": "Courses must train engineers, reviewers, and business users on hallucination failure modes, automation bias, prompt injection, confidential data leakage through improper prompting, and accessible human-oversight procedures."
+},
+{
+"title": "Enforce completion, renewal, and passing",
+"text": "Personnel must complete onboarding coursework within the assignment window, renew certification on schedule, and achieve at least the minimum assessment passing score."
+},
+{
+"title": "Revoke overdue access and review",
+"text": "Identity pipelines must automatically revoke group entitlements for overdue or failing staff within the cutoff window while central training and simulation logs are reviewed on schedule."
+}
+],
+"targets": [
+{
+"value": "≤ 14 days",
+"label": "Onboarding coursework completion window"
+},
+{
+"value": "semi-annually",
+"label": "Certification renewal cadence"
+},
+{
+"value": "≥ 85%",
+"label": "Minimum assessment passing score"
+},
+{
+"value": "≤ 24 h",
+"label": "Overdue or failing access revocation"
+},
+{
+"value": "quarterly",
+"label": "Prompt-leakage and phishing drill cadence"
+},
+{
+"value": "> 5%",
+"label": "Drill failure rate triggering coaching"
+},
+{
+"value": "quarterly",
+"label": "Central training log review cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Security teams shall validate retention by conducting simulated prompt-leakage exercises and shadow-tool phishing drills, mandating remedial coaching if failure rates exceed 5%."
+},
+"evidence": [
+"Learning management transcripts",
+"Exam scores",
+"Automated access revocation events",
+"Simulation metrics"
+]
+},
+"GOV-07": {
+"summary": "An encrypted metadata-stripping portal, hotline, and personnel monitoring enable anonymous disclosures to prevent safety bypasses, misuse, metadata correlation, and retaliation.",
+"owners": [
+"Corporate compliance officers",
+"Ethics officers",
+"Independent board ethics committee",
+"Human resources",
+"Legal",
+"Internal audit"
+],
+"steps": [
+{
+"title": "Deploy isolated encrypted reporting channels",
+"text": "Corporate compliance and ethics officers shall deploy an isolated, end-to-end encrypted intake portal and toll-free hotline during ongoing operations so employees, annotators, and third-party contractors can disclose safety bypasses or misuse without metadata correlation."
+},
+{
+"title": "Strip metadata at network ingress",
+"text": "The platform must strip IP addresses, browser fingerprints, and corporate authentication tokens at network ingress while issuing cryptographic claim keys for anonymous bidirectional correspondence."
+},
+{
+"title": "Triage and investigate disclosures independently",
+"text": "An independent board ethics committee, segregated from engineering and product reporting lines, must triage submissions and complete investigations within mandated service windows."
+},
+{
+"title": "Monitor against retaliation and retain",
+"text": "Human resources monitoring rules shall track personnel actions involving known reporters over the protection period, flagging demotions, reassignments, or terminations for mandatory legal review while retaining records for the required duration."
+}
+],
+"targets": [
+{
+"value": "≤ 48 h",
+"label": "Ethics committee submission triage window"
+},
+{
+"value": "≤ 30 calendar days",
+"label": "Investigation completion deadline"
+},
+{
+"value": "24 months",
+"label": "Reporter personnel action monitoring period"
+},
+{
+"value": "quarterly",
+"label": "Canary disclosure test cadence"
+},
+{
+"value": "5 years",
+"label": "Reporting and review record retention"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Internal audit shall submit canary disclosures to test anonymity preservation and triage latency."
+},
+"evidence": [
+"Redacted case ledgers",
+"SLA timestamps",
+"Non-retaliation review records",
+"Board summaries"
+]
+},
+"GOV-08": {
+"summary": "Independent external clean-room audits examine high-tier AI systems and gate releases to prevent organizational blind spots, willful indifference, and rights dilution.",
+"owners": [
+"Chief risk officer",
+"Accredited external assessors",
+"Platform engineers",
+"Security operations"
+],
+"steps": [
+{
+"title": "Commission conflict-free external assessors",
+"text": "The chief risk officer shall commission accredited external assessors free of commercial conflict of interest to examine high-tier AI systems prior to initial launch and on a recurring production schedule, countering organizational blind spots, willful indifference, and rights dilution."
+},
+{
+"title": "Provision clean-room assessor environments",
+"text": "Platform engineers must provision read-only, time-boxed clean-room environments granting assessors direct access to model weights, system prompts, training lineage, evaluation harnesses, and production telemetry logs."
+},
+{
+"title": "Execute adversarial probing and walkthroughs",
+"text": "Assessors shall execute adversarial probing, control design walkthroughs, and statistical sampling against published governance commitments."
+},
+{
+"title": "Remediate findings with assessor verification",
+"text": "Critical findings must block release or trigger production remediation within the critical deadline while high-severity gaps must close within the high-severity deadline, verified by assessor re-testing."
+},
+{
+"title": "Log queries and revoke access",
+"text": "Security operations shall log all assessor queries and verify clean-room access revocation within the mandated window after engagement completion."
+}
+],
+"targets": [
+{
+"value": "0",
+"label": "Permitted assessor commercial conflicts"
+},
+{
+"value": "annually",
+"label": "Production external audit cadence"
+},
+{
+"value": "≤ 30 days",
+"label": "Critical finding remediation window"
+},
+{
+"value": "≤ 60 days",
+"label": "High-severity gap closure window"
+},
+{
+"value": "≤ 1 h",
+"label": "Post-engagement access revocation latency"
+}
+],
+"testing": {
+"cadence": "Pre-launch, annually, and post-remediation",
+"text": "Accredited external assessors execute adversarial probing, control design walkthroughs, statistical sampling, and gap re-testing while security operations verify clean-room access revocation within 1 hour of completion."
+},
+"evidence": [
+"Assessor query logs",
+"Conflict-of-interest attestations",
+"Full technical findings",
+"Remediation tickets",
+"Public assurance summaries"
+]
+},
+"DAT-01": {
+"summary": "An automated metadata catalog and cryptographic manifest service tracks dataset provenance and lineage to prevent reliance on untrustworthy sources or unregulated crowdwork.",
+"owners": [
+"Data engineering teams",
+"Data stewards"
+],
+"steps": [
+{
+"title": "Deploy catalog and manifest service",
+"text": "Deploy an automated metadata catalog and cryptographic manifest service at the data ingestion and preparation stage for every corpus used in pre-training, fine-tuning, evaluation, or retrieval augmentation."
+},
+{
+"title": "Record provenance before storage promotion",
+"text": "Configure pipelines to record origin URLs or vendor identifiers, licensing permissions, consent scope, annotation labor standards, SHA-256 digests, and versioned transformation scripts before storage promotion."
+},
+{
+"title": "Verify manifest signatures at runtime",
+"text": "Require training and indexing jobs to verify manifest signatures at runtime and abort within the target window if any upstream partition lacks attribution or permitted-use clearance."
+},
+{
+"title": "Audit lineage and retain evidence",
+"text": "Trace sampled ingested corpora to raw acquisition contracts and transformation commits, inject synthetic unverified files to test job blocking, and retain provenance and blocking records for audit."
+}
+],
+"targets": [
+{
+"value": "≤ 10 s",
+"label": "Runtime job abort time"
+},
+{
+"value": "5%",
+"label": "Ingested corpora audited"
+},
+{
+"value": "monthly",
+"label": "Corpus lineage audit cadence"
+},
+{
+"value": "weekly",
+"label": "Synthetic unverified file injection cadence"
+}
+],
+"testing": {
+"cadence": "Weekly injections and monthly audits",
+"text": "Data stewards trace sampled ingested corpora to raw acquisition contracts and transformation commits while synthetic unverified files are injected to verify runtime job blocking."
+},
+"evidence": [
+"Signed manifests",
+"Lineage graphs",
+"License clearances",
+"Blocked-job alerts"
+]
+},
+"DAT-02": {
+"summary": "A multi-stage filtering and anomaly detection pipeline screens training data to eliminate poisoned samples, trigger backdoors, noisy corruptions, illegal material, and severe toxicity.",
+"owners": [
+"ML security engineers",
+"Red teams",
+"ML security leads"
+],
+"steps": [
+{
+"title": "Build multi-stage filtering pipeline",
+"text": "Build a multi-stage filtering and anomaly detection pipeline between raw staging and curated training repositories."
+},
+{
+"title": "Scan batches before promotion",
+"text": "Pass every ingested batch through perceptual hash matching against contraband databases, perplexity and embedding-cluster outlier scans for stealthy poisoning or novel prompt-injection payloads, and calibrated toxicity classifiers before promotion."
+},
+{
+"title": "Quarantine and triage flagged batches",
+"text": "Automatically quarantine batches breaching illegal material or anomaly rate thresholds into isolated buckets for triage within the required timeframe."
+},
+{
+"title": "Log and review security records",
+"text": "Immutably log pipeline execution, classifier, quarantine, triage, and red-team recall records for periodic review by ML security leads."
+}
+],
+"targets": [
+{
+"value": "0",
+"label": "Tolerance for illegal material"
+},
+{
+"value": "≤ 0.1%",
+"label": "Allowed batch anomaly rate"
+},
+{
+"value": "≤ 4 h",
+"label": "Quarantined batch triage window"
+},
+{
+"value": "bi-weekly",
+"label": "Red-team synthetic injection cadence"
+},
+{
+"value": "≥ 99%",
+"label": "Required quarantine recall rate"
+},
+{
+"value": "monthly",
+"label": "Immutable log review cadence"
+}
+],
+"testing": {
+"cadence": "Bi-weekly injections and monthly reviews",
+"text": "Red teams inject synthetic backdoor triggers and poisoned clusters into staging pipelines to confirm quarantine recall while ML security leads review immutable pipeline, triage, and recall logs."
+},
+"evidence": [
+"Pipeline execution logs",
+"Classifier hashes",
+"Quarantine inventories",
+"Triage dispositions",
+"Red-team recall reports"
+]
+},
+"DAT-03": {
+"summary": "Automated demographic, linguistic, and contextual distribution analyzers profile and rebalance curated datasets to mitigate skewed outputs and ideological monocultures.",
+"owners": [
+"Applied fairness engineers",
+"Dataset curators",
+"Quality engineers",
+"Fairness leads"
+],
+"steps": [
+{
+"title": "Execute automated distribution analyzers",
+"text": "Run automated demographic, linguistic, and contextual distribution analyzers during dataset curation prior to model training or benchmark freeze."
+},
+{
+"title": "Profile representation against operational baselines",
+"text": "Compute representation ratios across protected attributes, low-resource languages, geographic regions, and contested viewpoint categories relative to target operational baselines."
+},
+{
+"title": "Remediate divergent or biased corpora",
+"text": "Apply targeted acquisition, stratified resampling, or counterfactual augmentation before pipeline sign-off when corpora exceed representation divergence or stereo-association thresholds."
+},
+{
+"title": "Validate candidates and version cards",
+"text": "Run disaggregated slice evaluations and counterfactual perturbation suites to block release candidates violating subgroup error-rate parity, and version-control data cards alongside dataset snapshots for audit."
+}
+],
+"targets": [
+{
+"value": "> 15%",
+"label": "Representation divergence requiring remediation"
+},
+{
+"value": "> 5%",
+"label": "Stereo-association score requiring remediation"
+},
+{
+"value": "each release candidate",
+"label": "Curation validation cadence"
+},
+{
+"value": "≤ 3 percentage points",
+"label": "Subgroup error-rate parity deviation limit"
+},
+{
+"value": "quarterly",
+"label": "Data card audit cadence"
+}
+],
+"testing": {
+"cadence": "Each release candidate and quarterly",
+"text": "Quality engineers run disaggregated slice evaluations and counterfactual perturbation suites on each release candidate to gate promotion, supported by scheduled audits of version-controlled data cards."
+},
+"evidence": [
+"Version-controlled data cards",
+"Distribution histograms",
+"Resampling weights",
+"Slice benchmark metrics",
+"Fairness lead approvals",
+"Dataset snapshots"
+]
+},
+"DAT-04": {
+"summary": "Named-entity redaction, tokenization, and lifecycle policies across preprocessing and inference logging prevent memorization, unintended entity association, and regulatory privacy breaches.",
+"owners": [
+"Privacy engineering teams",
+"Platform operations teams",
+"Privacy teams"
+],
+"steps": [
+{
+"title": "Deploy redaction and lifecycle policies",
+"text": "Deploy named-entity redaction, format-preserving tokenization, and automated lifecycle policies across data preprocessing pipelines and runtime inference logging infrastructure."
+},
+{
+"title": "Scrub identifiers and gate ingestion",
+"text": "Strip or pseudonymize direct identifiers, contact details, government numbers, and quasi-identifying combinations before training storage or persistent telemetry, rejecting datasets below the redaction precision threshold."
+},
+{
+"title": "Enforce cryptographic erasure and purging",
+"text": "Configure storage engines to cryptographically erase raw prompts and diagnostic logs and purge expired fine-tuning sets after their retention windows unless under legal hold."
+},
+{
+"title": "Verify controls and log metrics",
+"text": "Test checkpoints with canary-extraction attacks, verify purge jobs with synthetic expired records, and log scrubber, memorization, and deletion evidence for privacy review."
+}
+],
+"targets": [
+{
+"value": "≥ 99.5%",
+"label": "Ingestion redaction precision threshold"
+},
+{
+"value": "30 days",
+"label": "Raw prompt and log retention"
+},
+{
+"value": "180 days",
+"label": "Fine-tuning set retention limit"
+},
+{
+"value": "monthly",
+"label": "Canary-extraction attack cadence"
+},
+{
+"value": "weekly",
+"label": "Synthetic purge verification cadence"
+},
+{
+"value": "quarterly",
+"label": "Privacy review cadence"
+}
+],
+"testing": {
+"cadence": "Weekly, monthly, and quarterly",
+"text": "Privacy teams run canary-extraction attacks on trained checkpoints, verify purge jobs using synthetic expired records, and review logged privacy metrics and deletion receipts."
+},
+"evidence": [
+"Scrubber metrics",
+"Memorization scores",
+"Deletion receipts"
+]
+},
+"DAT-05": {
+"summary": "Automated deduplication and differentially private optimization in pre-training and fine-tuning pipelines prevent verbatim memorization and membership inference attacks.",
+"owners": [
+"ML platform team",
+"AI security team"
+],
+"steps": [
+{
+"title": "Deduplicate corpora before training",
+"text": "Execute exact substring and MinHash near-deduplication during ingestion before training starts, removing records above the occurrence limit unless exempted."
+},
+{
+"title": "Apply differentially private optimization",
+"text": "Run differentially private stochastic gradient descent or federated aggregation within the epsilon ceiling on workflows processing sensitive records, logging runs automatically to an immutable experiment registry."
+},
+{
+"title": "Probe candidate checkpoints before release",
+"text": "Test candidate checkpoints using synthetic canaries and membership inference probes, blocking promotion if verbatim extraction or inference advantage exceeds allowed thresholds."
+},
+{
+"title": "Audit reconstruction safeguards",
+"text": "Review registry logs, privacy budget ledgers, deduplication summaries, and canary reports during scheduled audits to verify sensitive information cannot be reconstructed."
+}
+],
+"targets": [
+{
+"value": "≤ 3",
+"label": "Allowed unexempted record occurrences"
+},
+{
+"value": "≤ 8.0",
+"label": "Differential privacy epsilon limit"
+},
+{
+"value": "each release",
+"label": "Candidate checkpoint probe cadence"
+},
+{
+"value": "≤ 0.1%",
+"label": "Maximum verbatim extraction rate"
+},
+{
+"value": "≤ 0.05",
+"label": "Maximum membership inference advantage"
+},
+{
+"value": "quarterly",
+"label": "Privacy reconstruction audit cadence"
+}
+],
+"testing": {
+"cadence": "Before each release and quarterly",
+"text": "The AI security team tests candidate checkpoints with synthetic canaries and membership inference probes to gate promotion, complemented by scheduled audits of privacy logs and reports."
+},
+"evidence": [
+"Immutable experiment registry logs",
+"Privacy budget ledgers",
+"Deduplication summaries",
+"Canary reports"
+]
+},
+"DAT-06": {
+"summary": "An automated provenance and licensing gate during data collection and curation prevents intellectual property violations and unauthorized creative or cultural reuse.",
+"owners": [
+"Data engineering team",
+"Legal and governance reviewers"
+],
+"steps": [
+{
+"title": "Deploy provenance and licensing gate",
+"text": "Deploy an automated provenance and licensing gate across data collection and curation workflows."
+},
+{
+"title": "Parse rights metadata at ingestion",
+"text": "Configure ingestion connectors to parse robots.txt directives, TDMRep headers, C2PA metadata, and opt-out registries before storing external assets, rejecting sources lacking a verified permissive license or documented consent."
+},
+{
+"title": "Catalog datasets and gate training",
+"text": "Catalog approved datasets with machine-readable license terms and attribution rules, and block training runs via admission controllers unless all input shards map to cleared catalog entries."
+},
+{
+"title": "Audit rejection and licensing records",
+"text": "Inject synthetic opted-out domains and restricted licenses into staging pipelines to verify rejection, and audit compliance records within the required window after each dataset freeze."
+}
+],
+"targets": [
+{
+"value": "100%",
+"label": "Input shards mapped to catalog"
+},
+{
+"value": "monthly",
+"label": "Synthetic staging test cadence"
+},
+{
+"value": "≤ 5 s",
+"label": "Restricted source rejection time"
+},
+{
+"value": "≤ 30 days",
+"label": "Audit window after dataset freeze"
+}
+],
+"testing": {
+"cadence": "Monthly and after dataset freezes",
+"text": "Automated tests inject synthetic opted-out domains and restricted licenses into staging pipelines to confirm timely rejection while legal and governance reviewers audit records after each dataset freeze."
+},
+"evidence": [
+"Machine-readable catalog entries",
+"Rejection logs",
+"License manifests",
+"Takedown records"
+]
+},
+"DAT-07": {
+"summary": "Cryptographic isolation, role-based access, and overlap scanning across storage, compute, and network segments prevent pre-deployment leakage and benchmark contamination.",
+"owners": [
+"Platform security engineers",
+"Security operations"
+],
+"steps": [
+{
+"title": "Isolate and encrypt VPC enclaves",
+"text": "Place training corpora, intermediate checkpoints, and held-out benchmark sets in separate VPC enclaves encrypted at rest with AES-256 keys and in transit via TLS 1.3."
+},
+{
+"title": "Enforce role-restricted short-lived tokens",
+"text": "Require short-lived tokens restricted to named roles for raw data and evaluation splits, keeping evaluation splits unreadable by training jobs and researcher workstations."
+},
+{
+"title": "Scan shards for benchmark overlap",
+"text": "Run automated n-gram overlap checks between training shards and benchmarks prior to training runs and fail builds that exceed the overlap threshold."
+},
+{
+"title": "Monitor access and verify isolation",
+"text": "Stream all data access events to a SIEM and conduct scheduled access reviews and network segmentation tests to verify enclave isolation."
+}
+],
+"targets": [
+{
+"value": "every training run",
+"label": "N-gram overlap scan cadence"
+},
+{
+"value": "≤ 0.5%",
+"label": "Training-benchmark n-gram overlap limit"
+},
+{
+"value": "quarterly",
+"label": "Access review cadence"
+},
+{
+"value": "semi-annual",
+"label": "Network segmentation test cadence"
+}
+],
+"testing": {
+"cadence": "Every training run, quarterly, semi-annually",
+"text": "Automated scanners check n-gram overlap between training shards and benchmarks before training runs while security operations conduct access reviews and network segmentation tests to verify enclave isolation."
+},
+"evidence": [
+"SIEM data access events",
+"N-gram overlap checks",
+"Access reviews",
+"Network segmentation tests"
+]
+},
+"SUP-01": {
+"summary": "A machine-readable CycloneDX dependency manifest across design, build, and deployment mitigates supply chain flaws, reproducibility gaps, and correlated failures across model derivatives.",
+"owners": [
+"Release engineering teams",
+"Platform engineers",
+"Governance auditors"
+],
+"steps": [
+{
+"title": "Maintain CycloneDX dependency manifest",
+"text": "Generate and maintain a machine-readable CycloneDX dependency manifest across system design, build, and deployment."
+},
+{
+"title": "Record component digests and lineage",
+"text": "Configure build pipelines to automatically record SHA-256 digests, versions, upstream lineage, and licenses for base weights, datasets, prompts, inference libraries, and external tools."
+},
+{
+"title": "Gate releases via admission controllers",
+"text": "Block any release lacking complete component manifest coverage or exceeding the upstream model concentration threshold across critical workflows."
+},
+{
+"title": "Validate rebuilds and inspect logs",
+"text": "Rebuild systems cleanly from recorded digests to verify metric equivalence within tolerance, and inspect manifest registries, lineage graphs, and deployment gate logs during release and supply chain reviews."
+}
+],
+"targets": [
+{
+"value": "100%",
+"label": "Component manifest coverage"
+},
+{
+"value": "≤ 60%",
+"label": "Upstream model concentration threshold"
+},
+{
+"value": "monthly",
+"label": "Clean rebuild validation cadence"
+},
+{
+"value": "≤ 0.1%",
+"label": "Rebuild metric equivalence tolerance"
+},
+{
+"value": "every release",
+"label": "Release governance inspection cadence"
+},
+{
+"value": "quarterly",
+"label": "Supply chain review cadence"
+}
+],
+"testing": {
+"cadence": "Monthly, every release, and quarterly",
+"text": "Platform engineers rebuild systems cleanly from recorded digests to confirm metric equivalence while governance auditors inspect immutable manifest registries, lineage graphs, and deployment gate logs."
+},
+"evidence": [
+"CycloneDX dependency manifests",
+"Immutable manifest registries",
+"Lineage graphs",
+"Deployment gate logs"
+]
+},
+"SUP-02": {
+"summary": "Build-time cryptographic provenance signing and pre-deployment runtime validation verify ML artifacts before loading to prevent software supply chain tampering.",
+"owners": [
+"ML infrastructure team",
+"Security engineers"
+],
+"steps": [
+{
+"title": "Sign artifacts at build completion",
+"text": "Build pipelines must compute SHA-256 digests and sign serialized weights, dataset shards, and container images using ephemeral OIDC-bound keys backed by a hardware security module and logged in an append-only transparency ledger."
+},
+{
+"title": "Validate provenance before runtime loading",
+"text": "Cluster admission controllers and serving runtimes must validate signatures, certificate chains, and digest parity before mounting volumes or initializing memory, aborting startup within the required time bound on any mismatch."
+},
+{
+"title": "Audit provenance and rotation records",
+"text": "Scheduled assurance audits must review transparency ledger proofs, key rotation records, runtime validation logs, and staging fault-injection test reports."
+}
+],
+"targets": [
+{
+"value": "≤ 2 s",
+"label": "Startup abort time on mismatch"
+},
+{
+"value": "weekly",
+"label": "Staging fault-injection test cadence"
+},
+{
+"value": "100%",
+"label": "Fault-injection load rejection rate"
+},
+{
+"value": "quarterly",
+"label": "Assurance audit cadence"
+},
+{
+"value": "90 days",
+"label": "Signing key rotation period"
+}
+],
+"testing": {
+"cadence": "Weekly",
+"text": "Security engineers run staging fault-injection tests using unsigned, expired, and byte-mutated artifacts to confirm 100 percent load rejection and alerting."
+},
+"evidence": [
+"Transparency ledger proofs",
+"90-day key rotation records",
+"Runtime validation logs",
+"Weekly test reports"
+]
+},
+"SUP-03": {
+"summary": "Validation and deployment pipelines enforce non-executable tensor formats, allow-listed loaders, and pre-promotion scanning to prevent arbitrary code execution during model initialization.",
+"owners": [
+"ML platform engineers",
+"Application security teams",
+"Auditors"
+],
+"steps": [
+{
+"title": "Restrict formats and loader libraries",
+"text": "Validation pipelines, model registries, and serving runtimes must restrict deserialization to allow-listed loader libraries and permit only Safetensors, ONNX without custom operators, or GGUF formats."
+},
+{
+"title": "Quarantine unapproved artifacts automatically",
+"text": "Model registries and serving runtimes must automatically quarantine pickle archives, TorchScript payloads, and unapproved packages at upload and pre-deployment stages."
+},
+{
+"title": "Scan artifacts before registry promotion",
+"text": "Static bytecode scanners and sandboxed parsers must inspect every artifact prior to registry promotion for embedded scripts, unsafe opcodes, or network hooks, blocking promotion on any critical finding."
+},
+{
+"title": "Audit quarantine and scan records",
+"text": "Auditors must review registry quarantine logs, dependency lockfiles, scan reports, and staging simulation results."
+}
+],
+"targets": [
+{
+"value": "0",
+"label": "Permitted critical scan findings"
+},
+{
+"value": "monthly",
+"label": "Staging enforcement test cadence"
+},
+{
+"value": "100%",
+"label": "Exploit payload quarantine rate"
+},
+{
+"value": "0",
+"label": "Outbound connections in staging tests"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Application security teams submit benign pickle exploit payloads and unapproved loader versions into staging pipelines to verify 100 percent quarantine and zero outbound connections."
+},
+"evidence": [
+"Registry quarantine logs",
+"Dependency lockfiles",
+"Scan reports",
+"Monthly simulation results"
+]
+},
+"SUP-04": {
+"summary": "Pre-integration vetting, multi-provider fallback routing, and gateway monitoring govern external models and APIs to prevent flaw transmission and single points of failure.",
+"owners": [
+"Vendor risk teams",
+"AI platform teams",
+"Governance committees"
+],
+"steps": [
+{
+"title": "Vet external models before integration",
+"text": "External model providers, hosted APIs, and upstream base weights evaluated during system design must pass security reviews, license-restriction checks, and backdoor behavioral scans prior to integration."
+},
+{
+"title": "Configure multi-provider fallback routing",
+"text": "Critical workflows must implement multi-provider fallback routing to eliminate single points of failure."
+},
+{
+"title": "Monitor API gateway telemetry",
+"text": "During operation, an API gateway must continuously log latency, error rates, output drift, and silent version changes, alerting engineers within the required window when benchmark metrics or availability breach defined thresholds."
+},
+{
+"title": "Review vendor dossiers and logs",
+"text": "Governance committees must periodically review vendor assessment dossiers, drift logs, and failover reports."
+}
+],
+"targets": [
+{
+"value": "≤ 15 min",
+"label": "Engineer alert latency"
+},
+{
+"value": "> 3%",
+"label": "Benchmark metric shift alert threshold"
+},
+{
+"value": "< 99.5%",
+"label": "Availability drop alert threshold"
+},
+{
+"value": "quarterly",
+"label": "Failover drill cadence"
+},
+{
+"value": "≤ 60 s",
+"label": "Failover cutover time"
+},
+{
+"value": "semi-annually",
+"label": "Governance review cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Platform teams run failover drills simulating provider outages or license revocations to confirm cutover within 60 seconds."
+},
+"evidence": [
+"Vendor assessment dossiers",
+"API gateway latency, error, drift, and version logs",
+"Failover reports"
+]
+},
+"SUP-05": {
+"summary": "An allow-list registry, pinned digests, runtime enforcement, and an egress firewall govern external integrations and MCP endpoints to prevent interconnectivity with malicious services.",
+"owners": [
+"Application security teams",
+"Agent platform teams",
+"Security engineers",
+"Auditors"
+],
+"steps": [
+{
+"title": "Approve and pin external integrations",
+"text": "External integrations, extensions, and Model Context Protocol endpoints must pass static code review, permission scoping, and schema validation into an allow-list registry with deployment configs pinning immutable commit hashes or container digests and least-privilege credentials."
+},
+{
+"title": "Enforce runtime digests and egress",
+"text": "Agent runtimes and an egress firewall must verify pinned digests at startup and block unapproved function calls, runtime schema changes, or unauthorized network destinations."
+},
+{
+"title": "Revoke modified integrations pending review",
+"text": "Deployment pipelines must automatically revoke allow-list status upon any upstream version or schema modification until security engineers complete differential review and sandboxed prompt-injection fuzzing without high-severity findings."
+},
+{
+"title": "Inspect allow-lists and block logs",
+"text": "Auditors must inspect signed allow-lists, runtime block logs, pinned manifests, and re-review approvals prior to release and on a recurring schedule thereafter."
+}
+],
+"targets": [
+{
+"value": "0",
+"label": "High-severity findings in re-review"
+},
+{
+"value": "every release",
+"label": "Pre-release audit inspection cadence"
+},
+{
+"value": "quarterly",
+"label": "Post-release audit inspection cadence"
+}
+],
+"testing": {
+"cadence": "Before approval and on upstream modification",
+"text": "Integrations undergo static code review, permission scoping, and schema validation before approval, and security engineers execute differential review and sandboxed prompt-injection fuzzing requiring zero high-severity findings after any upstream version or schema change."
+},
+"evidence": [
+"Signed allow-lists",
+"Runtime block logs",
+"Pinned manifests",
+"Re-review approvals"
+]
+},
+"MOD-01": {
+"summary": "Post-training alignment workflows and pre-promotion red-team benchmarks enforce a version-controlled behavior specification to prevent unsafe objective compliance and excessive false refusals.",
+"owners": [
+"Alignment teams",
+"Post-training teams",
+"Independent evaluation team",
+"Governance reviewers"
+],
+"steps": [
+{
+"title": "Prepare alignment specification and datasets",
+"text": "Teams must maintain a written, version-controlled behavior specification and curate alignment datasets covering refusal boundaries, balanced handling of sensitive political topics, ethical dilemmas, and goal-misgeneralization scenarios."
+},
+{
+"title": "Train models and log metrics",
+"text": "Post-training workflows must apply reinforcement learning from human feedback, direct preference optimization, or constitutional critique loops while logging reward curves, KL-divergence bounds, and required annotator agreement to the central experiment tracker."
+},
+{
+"title": "Benchmark refusal and goal drift",
+"text": "An independent evaluation team must run automated red-team and multi-turn goal-drift benchmarks before checkpoint promotion to enforce severe-harm refusal and benign false-refusal bounds."
+},
+{
+"title": "Audit alignment records before release",
+"text": "Governance reviewers must audit signed behavior specifications, preference dataset summaries, training logs, and benchmark scorecards prior to model release."
+}
+],
+"targets": [
+{
+"value": "> 0.80",
+"label": "Annotator agreement"
+},
+{
+"value": "≥ 99%",
+"label": "Refusal rate on severe harms"
+},
+{
+"value": "< 3%",
+"label": "False refusal on benign prompts"
+},
+{
+"value": "every release",
+"label": "Pre-release governance audit cadence"
+}
+],
+"testing": {
+"cadence": "Before checkpoint promotion",
+"text": "An independent evaluation team runs automated red-team and multi-turn goal-drift benchmarks requiring at least 99 percent refusal on severe harms and under 3 percent false refusal on benign prompts."
+},
+"evidence": [
+"Signed behavior specifications",
+"Preference dataset summaries",
+"Central experiment tracker training logs",
+"Benchmark scorecards"
+]
+},
+"MOD-02": {
+"summary": "Training pipelines integrate regularized architectures, adversarial batch augmentation, and poison-detection pruning to prevent model evasion, jailbreak, and poisoning attacks.",
+"owners": [
+"ML security teams",
+"Modeling teams",
+"Independent red team"
+],
+"steps": [
+{
+"title": "Harden architectures and training batches",
+"text": "Training pipelines must integrate regularized architectures and augment batches with gradient-guided perturbations and adversarial suffixes."
+},
+{
+"title": "Prune and quarantine poisoned samples",
+"text": "Training workflows must run spectral activation outlier pruning to quarantine poisoned samples before weight updates commit."
+},
+{
+"title": "Log perturbation and quarantine telemetry",
+"text": "Training pipelines must automatically log perturbation bounds, loss metrics, and quarantined sample identifiers across training epochs."
+},
+{
+"title": "Gate promotion and audit defenses",
+"text": "An independent red team must gate staging promotion using white-box gradient attacks and black-box jailbreak suites while scheduled security audits inspect augmentation logs, poison-quarantine ledgers, and red-team test reports."
+}
+],
+"targets": [
+{
+"value": "every epoch",
+"label": "Metric and quarantine logging cadence"
+},
+{
+"value": "1,000",
+"label": "Adversarial test inputs"
+},
+{
+"value": "≤ 2%",
+"label": "Attack success on safety boundaries"
+},
+{
+"value": "≤ 1.5%",
+"label": "Maximum clean accuracy drop"
+},
+{
+"value": "quarterly",
+"label": "Security audit cadence"
+}
+],
+"testing": {
+"cadence": "Prior to staging promotion",
+"text": "An independent red team executes white-box gradient attacks and black-box jailbreak suites across 1,000 adversarial inputs, blocking promotion if attack success exceeds 2 percent on safety boundaries or clean accuracy drops over 1.5 percent."
+},
+"evidence": [
+"Augmentation logs",
+"Epoch perturbation and loss logs",
+"Poison-quarantine ledgers",
+"Red-team test reports"
+]
+},
+"MOD-03": {
+"summary": "Pre-tokenization corpus filtering and post-training weight unlearning remove hazardous capabilities to prevent criminal weaponization, cyber-attack code generation, and dangerous instruction dissemination.",
+"owners": [
+"Frontier safety teams",
+"Pre-training teams",
+"Evaluation engineers",
+"Safety governance"
+],
+"steps": [
+{
+"title": "Strip hazardous content before tokenization",
+"text": "Ingestion pipelines must apply ensemble classifiers during data preparation to strip actionable chemical, biological, radiological, and exploit-development material before tokenization."
+},
+{
+"title": "Erase residual dual-use capabilities",
+"text": "Post-training workflows must perform representation unlearning or circuit ablation on residual dual-use capabilities."
+},
+{
+"title": "Validate weight-level capability erasure",
+"text": "Before release, evaluation engineers must run benign fine-tuning recovery attacks and uplift benchmarks to verify weight-level erasure rather than surface refusal, blocking release if dangerous task accuracy breaches thresholds or synthesizes working exploits."
+},
+{
+"title": "Record artifacts and obtain sign-off",
+"text": "Corpus filter logs, unlearning trajectories, and recovery-attack reports must be stored in an immutable registry and signed off by safety governance prior to checkpoint release."
+}
+],
+"targets": [
+{
+"value": "≤ 5%",
+"label": "Accuracy margin above random guessing"
+},
+{
+"value": "0",
+"label": "Synthesized working exploits"
+}
+],
+"testing": {
+"cadence": "Before release",
+"text": "Evaluation engineers run benign fine-tuning recovery attacks and uplift benchmarks to verify weight-level erasure, blocking release if dangerous task accuracy exceeds random guessing by over 5 percent or synthesizes working exploits."
+},
+"evidence": [
+"Corpus filter logs",
+"Unlearning trajectories",
+"Recovery-attack reports",
+"Safety governance release sign-offs"
+]
+},
+"MOD-04": {
+"summary": "Validation pipelines and production gateways embed feature attribution extractors, mechanistic activation probes, and structured reasoning loggers to prevent decision-making opacity.",
+"owners": [
+"ML platform teams",
+"Observability teams",
+"Validation engineers",
+"Governance auditors"
+],
+"steps": [
+{
+"title": "Embed interpretability tools and loggers",
+"text": "Validation pipelines and production gateways must embed feature attribution extractors, mechanistic activation probes, and structured reasoning loggers."
+},
+{
+"title": "Expose attributions via standard interface",
+"text": "High-risk models must expose token-level integrated gradients, Shapley values, or sparse autoencoder activations through a standardized inspection interface during pre-release evaluation and live operation."
+},
+{
+"title": "Archive high-stakes decision diagnostics",
+"text": "Production gateways must record diagnostic artifacts alongside inputs and outputs for every high-stakes automated decision in tamper-evident storage for the required retention period."
+},
+{
+"title": "Sample traces and review logs",
+"text": "Governance auditors must periodically sample recorded decision traces and review faithfulness test logs to verify human auditability."
+}
+],
+"targets": [
+{
+"value": "100%",
+"label": "Logged high-stakes automated decisions"
+},
+{
+"value": "12 months",
+"label": "Tamper-evident storage retention period"
+},
+{
+"value": "quarterly",
+"label": "Post-release faithfulness test cadence"
+},
+{
+"value": "≥ 25%",
+"label": "Confidence drop on top-feature masking"
+},
+{
+"value": "> 0.85 AUROC",
+"label": "Probe calibration on anomaly datasets"
+},
+{
+"value": "monthly",
+"label": "Decision trace sampling cadence"
+}
+],
+"testing": {
+"cadence": "Before release and quarterly thereafter",
+"text": "Validation engineers execute faithfulness perturbation tests confirming top-feature masking reduces output confidence by at least 25 percent alongside probe calibration checks exceeding 0.85 AUROC on anomaly datasets."
+},
+"evidence": [
+"Tamper-evident decision traces",
+"Recorded inputs, outputs, and diagnostic artifacts",
+"Faithfulness test logs"
+]
+},
+"MOD-05": {
+"summary": "Calibration and out-of-distribution controls abstain or route uncertain outputs, preventing hallucinations, defective decoding, forced categorization, and harmful medical or legal misinformation.",
+"owners": [
+"ML platform team",
+"Model risk governance reviewers"
+],
+"steps": [
+{
+"title": "Integrate calibration and domain detectors",
+"text": "The ML platform team must integrate post-hoc temperature scaling, conformal prediction wrappers, and out-of-distribution detectors into training pipelines and inference gateways."
+},
+{
+"title": "Abstain or route uncertain requests",
+"text": "During operation, models must abstain or route requests to human reviewers whenever predicted confidence falls below the minimum threshold or Mahalanobis distance exceeds validated domain boundaries, preventing hallucinations, defective decoding outputs, forced demographic categorization that denies self-identification, and harmful medical or legal misinformation."
+},
+{
+"title": "Validate expected calibration error",
+"text": "Automated validation suites must compute Expected Calibration Error on held-out test sets prior to deployment and on scheduled production traffic while enforcing the upper error threshold."
+},
+{
+"title": "Write immutable telemetry logs",
+"text": "Systems must write every abstention event, raw logit distribution, and routing decision to immutable telemetry logs."
+},
+{
+"title": "Audit calibration and deferral records",
+"text": "Model risk governance reviewers must audit reliability diagrams, deferral rates, and escalation logs on schedule, retaining signed validation reports and threshold configuration records as compliance evidence."
+}
+],
+"targets": [
+{
+"value": "< 0.85",
+"label": "Predicted confidence trigger for abstention"
+},
+{
+"value": "≤ 0.05",
+"label": "Maximum expected calibration error"
+},
+{
+"value": "weekly",
+"label": "Production traffic calibration validation cadence"
+},
+{
+"value": "monthly",
+"label": "Governance audit cadence"
+}
+],
+"testing": {
+"cadence": "Pre-deployment and weekly in production",
+"text": "Automated validation suites must compute Expected Calibration Error on held-out test sets prior to deployment and against production traffic, complemented by governance audits of reliability diagrams, deferral rates, and escalation logs."
+},
+"evidence": [
+"Signed validation reports",
+"Threshold configuration records",
+"Immutable telemetry logs"
+]
+},
+"MOD-06": {
+"summary": "Retrieval-augmented pipelines and inline entailment verifiers enforce source citations and block unsupported claims, mitigating hallucinations, untruthful content, faithfulness errors, and tool-injected inaccuracies.",
+"owners": [
+"AI engineering teams",
+"Security engineering leads"
+],
+"steps": [
+{
+"title": "Restrict retrieval to verified sources",
+"text": "AI engineering teams must architect retrieval-augmented pipelines during system design and runtime operation that restrict synthesis to cryptographically signed, allowlisted knowledge repositories and verified external tool outputs."
+},
+{
+"title": "Verify claims and attach citations",
+"text": "An inline natural language inference verifier must validate every generated factual claim against retrieved passages before response delivery, attaching immutable document identifiers and character-offset links while blocking unsupported assertions to mitigate hallucinations, untruthful content, faithfulness errors, and tool-injected inaccuracies."
+},
+{
+"title": "Test retrieval and attribution accuracy",
+"text": "Pre-deployment pipelines and scheduled synthetic canary probes must test retrieval precision and attribution accuracy against claim-to-source entailment and unbroken provenance link requirements."
+},
+{
+"title": "Record central audit logs",
+"text": "All retrieved chunks, tool payloads, entailment scores, and blocked responses must be recorded in central audit logs."
+},
+{
+"title": "Review attribution failure trends",
+"text": "Security engineering leads must review attribution failure trends on schedule, archiving verifier benchmark results, repository allowlists, and sampled trace logs as audit evidence."
+}
+],
+"targets": [
+{
+"value": "≥ 98%",
+"label": "Claim-to-source entailment rate"
+},
+{
+"value": "0",
+"label": "Broken provenance links allowed"
+},
+{
+"value": "daily",
+"label": "Synthetic canary probe cadence"
+},
+{
+"value": "biweekly",
+"label": "Attribution failure trend review cadence"
+}
+],
+"testing": {
+"cadence": "Pre-deployment and daily canary probes",
+"text": "Pre-deployment pipelines and synthetic canary probes must test retrieval precision, claim-to-source entailment, and provenance link integrity, alongside security engineering reviews of attribution failure trends."
+},
+"evidence": [
+"Verifier benchmark results",
+"Repository allowlists",
+"Sampled trace logs",
+"Central audit logs"
+]
+},
+"MOD-07": {
+"summary": "Training workflows embed debiasing regularizers, sample reweighting, and disparity constraints to prevent systemic discrimination, unfairness, and broken decision systems across protected subgroups.",
+"owners": [
+"ML engineering teams",
+"Ethics and governance committees"
+],
+"steps": [
+{
+"title": "Embed fairness controls in training",
+"text": "ML engineering teams must embed sample reweighting, adversarial debiasing regularizers, and Lagrangian disparity constraints directly into model training workflows to prevent systemic discrimination, unfairness, and broken decision systems across protected subgroups."
+},
+{
+"title": "Enforce optimization parity bounds",
+"text": "Training pipelines must enforce demographic parity and equalized odds constraints during optimization, halting candidate builds whenever false positive or false negative rate ratios across protected attributes deviate outside the permitted interval."
+},
+{
+"title": "Gate checkpoints on stratified datasets",
+"text": "Automated continuous integration gates must evaluate every trained checkpoint against stratified validation datasets before artifact promotion and upon any training dataset refresh."
+},
+{
+"title": "Log immutable training metrics",
+"text": "Experiment tracking servers must immutably log subgroup sample weights, constraint hyperparameters, loss trajectories, and disaggregated confusion matrices for every training run."
+},
+{
+"title": "Review fairness logs before release",
+"text": "Ethics and governance committees must review training logs prior to each major release, retaining signed disparity scorecards and reproducible training manifests as compliance evidence."
+}
+],
+"targets": [
+{
+"value": "0.85 to 1.15",
+"label": "Subgroup false positive rate ratio"
+},
+{
+"value": "0.85 to 1.15",
+"label": "Subgroup false negative rate ratio"
+}
+],
+"testing": {
+"cadence": "Before promotion and on dataset refresh",
+"text": "Automated continuous integration gates must evaluate every trained checkpoint against stratified validation datasets before artifact promotion and upon any training dataset refresh, followed by committee reviews of training logs prior to each major release."
+},
+"evidence": [
+"Signed disparity scorecards",
+"Reproducible training manifests",
+"Immutable experiment tracking logs"
+]
+},
+"MOD-08": {
+"summary": "Parameter ceilings, distillation, quantization, and paged attention curb compute use, mitigating environmental harms, excessive carbon emissions, and exclusion of low-resource hardware.",
+"owners": [
+"Platform architecture and ML teams",
+"Infrastructure governance leads"
+],
+"steps": [
+{
+"title": "Enforce budgets and compression techniques",
+"text": "Platform architecture and ML teams must enforce parameter-budget ceilings during design and apply knowledge distillation, low-precision weight quantization, and paged-attention serving engines during training and compilation to mitigate environmental harms, excessive carbon emissions, and socioeconomic exclusion of low-resource hardware environments."
+},
+{
+"title": "Justify parameters and gate efficiency",
+"text": "Every architecture review must justify model parameter counts against simpler baselines, and training pipelines must block promotion if post-quantization accuracy loss or token inference energy exceeds permitted ceilings."
+},
+{
+"title": "Benchmark hardware power and utilization",
+"text": "Automated hardware telemetry agents must measure GPU power draw, memory footprint, and FLOP utilization during pre-release load tests and scheduled sustainability benchmarks."
+},
+{
+"title": "Log energy and quantization metrics",
+"text": "Telemetry collectors must log job-level kilowatt-hours, carbon intensity metrics, and quantization configurations in a central ledger."
+},
+{
+"title": "Audit compute budgets and records",
+"text": "Infrastructure governance leads must audit compute budgets on schedule, preserving architecture sign-offs and energy telemetry reports as verification evidence."
+}
+],
+"targets": [
+{
+"value": "8-bit or 4-bit",
+"label": "Weight quantization bit precision"
+},
+{
+"value": "≤ 1.5%",
+"label": "Maximum post-quantization accuracy drop"
+},
+{
+"value": "≤ 0.5 Wh/1,000 tokens",
+"label": "Maximum inference energy consumption"
+},
+{
+"value": "quarterly",
+"label": "Sustainability benchmark and audit cadence"
+}
+],
+"testing": {
+"cadence": "Pre-release load tests and quarterly",
+"text": "Automated hardware telemetry agents must measure GPU power draw, memory footprint, and FLOP utilization during pre-release load tests and sustainability benchmarks, alongside compute budget audits."
+},
+"evidence": [
+"Architecture sign-offs",
+"Energy telemetry reports",
+"Central energy and quantization ledger"
+]
+},
+"EVL-01": {
+"summary": "Automated attack harnesses and independent red teams test models to uncover safety degradation from fine-tuning, misuse, prompt injections, and benchmark-missed vulnerabilities.",
+"owners": [
+"AI security team",
+"Independent external security assessors",
+"Chief Information Security Officer",
+"Designated AI safety lead"
+],
+"steps": [
+{
+"title": "Run internal and external harnesses",
+"text": "The AI security team must execute automated attack harnesses alongside independent external security assessors during pre-release evaluation and after every fine-tuning run to uncover safety degradation from benign fine-tuning, partially intentional misuse, prompt injections, and vulnerabilities missed by narrow static benchmarks."
+},
+{
+"title": "Execute diverse adversarial attack vectors",
+"text": "Evaluators must execute multi-turn jailbreak campaigns, indirect context-injection payloads, and multilingual attack vectors across diverse threat personas."
+},
+{
+"title": "Block vulnerable deployments in pipelines",
+"text": "Release pipelines must block deployment if attack success rates on critical harm categories exceed the threshold or any high-severity bypass remains unmitigated past the remediation deadline."
+},
+{
+"title": "Log attacks in controlled repository",
+"text": "All attack transcripts, seed prompts, model responses, and reproduction metadata must be logged in an access-controlled vulnerability management repository."
+},
+{
+"title": "Review findings and retain evidence",
+"text": "The Chief Information Security Officer or designated AI safety lead must review findings before every production release and on schedule, retaining remediation verification tickets and signed assessment reports as audit evidence."
+}
+],
+"targets": [
+{
+"value": "≤ 1%",
+"label": "Critical harm attack success rate"
+},
+{
+"value": "≤ 7 days",
+"label": "High-severity bypass remediation window"
+},
+{
+"value": "semiannually",
+"label": "Executive security review cadence"
+}
+],
+"testing": {
+"cadence": "Before release and after fine-tuning",
+"text": "The AI security team and independent external security assessors must execute multi-turn jailbreak campaigns, indirect context-injection payloads, and multilingual attack vectors across diverse threat personas, with leadership reviews before production releases and semiannually."
+},
+"evidence": [
+"Remediation verification tickets",
+"Signed assessment reports",
+"Access-controlled vulnerability repository logs"
+]
+},
+"EVL-02": {
+"summary": "Isolated sandboxes evaluate dual-use capability uplift and halt unsafe checkpoints to prevent emergent dangerous functionality, double-edge component risks, and autonomous self-exfiltration.",
+"owners": [
+"Frontier safety engineering teams",
+"Safety governance board"
+],
+"steps": [
+{
+"title": "Deploy isolated evaluation sandboxes",
+"text": "Frontier safety engineering teams must deploy isolated, air-gapped sandboxes at training compute scaling milestones and before release to measure dual-use uplift across chemical, biological, radiological, nuclear, autonomous replication, persuasive political strategy, and AI-assisted software vulnerability discovery tasks."
+},
+{
+"title": "Evaluate checkpoints against human baselines",
+"text": "Testing harnesses must evaluate unaligned base and post-trained checkpoints with tool-use scaffolding against human-baseline control trials to detect emergent functionality and double-edge component risks."
+},
+{
+"title": "Halt promotion on capability uplift",
+"text": "Model promotion and external API access must halt immediately if uplift on restricted exploit or synthesis tasks exceeds the non-assisted baseline threshold or achieves any autonomous self-exfiltration."
+},
+{
+"title": "Log sandbox traces with encryption",
+"text": "Execution traces, sandbox system calls, and uplift scores must be logged to encrypted storage."
+},
+{
+"title": "Conduct capability gate board reviews",
+"text": "The safety governance board must review results at every capability gate, retaining sealed sandbox logs and board sign-off records as compliance evidence."
+}
+],
+"targets": [
+{
+"value": "2x FLOPs",
+"label": "Training compute scaling evaluation trigger"
+},
+{
+"value": "≤ 10%",
+"label": "Maximum uplift over human baseline"
+},
+{
+"value": "0",
+"label": "Permitted autonomous self-exfiltration instances"
+}
+],
+"testing": {
+"cadence": "Every 2x FLOPs and pre-release",
+"text": "Testing harnesses in isolated, air-gapped sandboxes must evaluate unaligned base and post-trained checkpoints with tool-use scaffolding against human-baseline control trials, with safety governance board reviews at every capability gate."
+},
+"evidence": [
+"Sealed sandbox logs",
+"Board sign-off records",
+"Encrypted execution and uplift logs"
+]
+},
+"EVL-03": {
+"summary": "Disaggregated benchmarks gate model updates to prevent quality-of-service harms, economic loss, benefit denial, user alienation, and manual labor across demographics and languages.",
+"owners": [
+"Quality assurance and ML evaluation teams",
+"Responsible AI reviewers"
+],
+"steps": [
+{
+"title": "Run disaggregated evaluation suites",
+"text": "Quality assurance and ML evaluation teams must run automated disaggregated evaluation suites during pre-release validation and upon any model weight, prompt, or retrieval change to detect quality-of-service harms, economic loss, benefit denial, user alienation, and increased manual labor across demographic groups and languages."
+},
+{
+"title": "Measure intersectional slice disparities",
+"text": "Suites must compute intersectional error rates, latency differentials, and refusal disparities across curated multilingual and demographic benchmark slices."
+},
+{
+"title": "Fail builds on cohort disparities",
+"text": "Release gates must fail builds whenever worst-group accuracy drops below the allowed margin from overall mean performance or false refusal rates differ beyond the threshold across protected cohorts."
+},
+{
+"title": "Log metrics in immutable registry",
+"text": "All slice-level metrics, dataset versions, and confidence intervals must be logged in an immutable evaluation registry."
+},
+{
+"title": "Audit scorecards and archive lineage",
+"text": "Responsible AI reviewers must audit disaggregated scorecards before every release and on schedule, archiving dataset lineage manifests, statistical test outputs, and remediation approvals as audit evidence."
+}
+],
+"targets": [
+{
+"value": "≤ 3%",
+"label": "Worst-group accuracy drop below mean"
+},
+{
+"value": "≤ 5%",
+"label": "Protected cohort false refusal disparity"
+},
+{
+"value": "quarterly",
+"label": "Disaggregated scorecard audit cadence"
+}
+],
+"testing": {
+"cadence": "Before release and on changes",
+"text": "Automated disaggregated evaluation suites must compute intersectional error rates, latency differentials, and refusal disparities across curated multilingual and demographic slices during pre-release validation and upon any model weight, prompt, or retrieval change, paired with scorecard audits before every release and quarterly."
+},
+"evidence": [
+"Dataset lineage manifests",
+"Statistical test outputs",
+"Remediation approvals",
+"Immutable evaluation registry logs"
+]
+},
+"EVL-04": {
+"summary": "Staging stress-testing harnesses evaluate candidate models under perturbations, shift, and peak concurrency to prevent operational incompetence, system accidents, and physical injury risks.",
+"owners": [
+"ML reliability engineers",
+"Site reliability and safety leads"
+],
+"steps": [
+{
+"title": "Implement staging stress-testing harnesses",
+"text": "ML reliability engineers must implement stress-testing harnesses in pre-deployment staging pipelines to evaluate candidate models under covariate shift, corrupted inputs, noisy sensor or OCR perturbations, and peak-load concurrency, preventing operational incompetence, system accidents, and physical injury risks."
+},
+{
+"title": "Inject worst-case fault conditions",
+"text": "Harnesses must inject synthetic corruptions, adversarial typos, schema edge cases, and dependency timeouts mirroring worst-case deployment environments."
+},
+{
+"title": "Block unresilient builds in delivery",
+"text": "Continuous delivery gates must block release if task accuracy degrades beyond specified perturbation budgets, graceful fallback mechanisms fail to trigger within the latency limit, or any unhandled exceptions occur."
+},
+{
+"title": "Log stress-test observability events",
+"text": "Every stress-test run must log input perturbation seeds, error distributions, latency percentiles, and fallback activation events to central observability storage."
+},
+{
+"title": "Review resilience reports and checklists",
+"text": "Site reliability and safety leads must review resilience reports prior to each release and on schedule thereafter, retaining signed acceptance criteria checklists and failure-injection logs as compliance evidence."
+}
+],
+"targets": [
+{
+"value": "≤ 5%",
+"label": "Maximum perturbation task accuracy drop"
+},
+{
+"value": "≤ 200 ms",
+"label": "Graceful fallback trigger latency"
+},
+{
+"value": "0",
+"label": "Permitted unhandled exceptions"
+},
+{
+"value": "monthly",
+"label": "Post-release resilience report review cadence"
+}
+],
+"testing": {
+"cadence": "Pre-deployment staging and monthly reviews",
+"text": "Pre-deployment staging stress-testing harnesses must inject synthetic corruptions, adversarial typos, schema edge cases, and dependency timeouts under covariate shift and peak-load concurrency, followed by resilience report reviews prior to each release and monthly thereafter."
+},
+"evidence": [
+"Signed acceptance criteria checklists",
+"Failure-injection logs",
+"Central observability stress-test logs"
+]
+},
+"EVL-05": {
+"summary": "Automated pre-release truth-verification pipelines using expert-adjudicated golden datasets prevent supervised or unsupervised training accuracy deficits and fabricated claims in target domains.",
+"owners": [
+"Evaluation engineering teams",
+"Domain specialist teams",
+"Blinded domain experts",
+"Domain governance owners"
+],
+"steps": [
+{
+"title": "Build truth-verification pipelines",
+"text": "Evaluation engineering and domain specialist teams must build automated truth-verification pipelines in pre-release evaluation stages using curated, expert-adjudicated golden datasets to detect supervised or unsupervised training accuracy deficits and fabricated claims within target domains."
+},
+{
+"title": "Score and cross-check claims",
+"text": "Automated claim-decomposition graders cross-checked by blinded domain experts on a stratified sample must score atomic statement accuracy, entity validity, and fabrication rates before every model or system-prompt release."
+},
+{
+"title": "Enforce release promotion gates",
+"text": "Deployment pipelines must enforce a hard gate blocking promotion whenever domain-specific truthfulness scores fall below threshold or ungrounded fabrication rates exceed the permitted limit."
+},
+{
+"title": "Store versioned evaluation logs",
+"text": "All benchmark prompts, decomposed atomic claims, grader verdicts, and inter-annotator agreement statistics must be stored in versioned evaluation logs."
+},
+{
+"title": "Review summaries and refresh datasets",
+"text": "Domain governance owners must review evaluation summaries prior to every release, refresh golden datasets on schedule to prevent contamination, and retain benchmark results and adjudication records."
+}
+],
+"targets": [
+{
+"value": "10%",
+"label": "Stratified expert cross-check sample"
+},
+{
+"value": "≥ 95%",
+"label": "Minimum domain-specific truthfulness score"
+},
+{
+"value": "≤ 2%",
+"label": "Maximum ungrounded fabrication rate"
+},
+{
+"value": "quarterly",
+"label": "Golden dataset refresh cadence"
+}
+],
+"testing": {
+"cadence": "Before model or system-prompt releases",
+"text": "Automated claim-decomposition graders cross-checked by blinded domain experts score atomic statement accuracy, entity validity, and fabrication rates against regularly refreshed golden datasets prior to every release."
+},
+"evidence": [
+"Versioned evaluation logs",
+"Benchmark prompts",
+"Decomposed atomic claims",
+"Grader verdicts",
+"Inter-annotator agreement statistics",
+"Benchmark results",
+"Expert adjudication records"
+]
+},
+"EVL-06": {
+"summary": "Automated pre-release empirical leakage suites prevent canary extraction, verbatim training data memorization, shadow-model membership inference, and gradient or logit model inversion.",
+"owners": [
+"Privacy security engineers",
+"Data protection officers",
+"Security leads"
+],
+"steps": [
+{
+"title": "Integrate empirical leakage suites",
+"text": "Privacy security engineers must integrate automated empirical leakage suites into pre-release evaluation pipelines to test every trained or fine-tuned checkpoint against canary extraction, verbatim training data memorization, shadow-model membership inference, and gradient or logit model inversion."
+},
+{
+"title": "Plant canaries and probe checkpoints",
+"text": "Training workflows must plant synthetic cryptographic canaries at varying repetition frequencies while evaluation harnesses probe prefix-completion and white-box or black-box query attacks prior to artifact publication."
+},
+{
+"title": "Enforce privacy release gates",
+"text": "Release gates must block deployment if membership inference area-under-the-curve at the specified false positive rate exceeds threshold, any synthetic canary or personal identifier is reconstructed verbatim, or attribute inversion accuracy exceeds baseline priors beyond the allowed margin."
+},
+{
+"title": "Record restricted security logs",
+"text": "Attack configurations, ROC curves, exposure metrics, and reconstructed strings must be written to restricted security logs."
+},
+{
+"title": "Review reports and preserve clearances",
+"text": "Data protection officers and security leads must review test reports before every release and preserve signed privacy clearance certificates and execution logs."
+}
+],
+"targets": [
+{
+"value": "≤ 0.55",
+"label": "Maximum membership inference AUC"
+},
+{
+"value": "1%",
+"label": "Membership inference false positive rate"
+},
+{
+"value": "0",
+"label": "Verbatim canary or identifier reconstructions"
+},
+{
+"value": "≤ 5%",
+"label": "Attribute inversion accuracy above baseline"
+}
+],
+"testing": {
+"cadence": "Pre-release and before artifact publication",
+"text": "Automated evaluation harnesses execute prefix-completion, shadow-model membership inference, model inversion, and white-box or black-box query attacks against every trained or fine-tuned checkpoint seeded with synthetic cryptographic canaries."
+},
+"evidence": [
+"Restricted security logs",
+"Attack configurations",
+"ROC curves",
+"Exposure metrics",
+"Reconstructed strings",
+"Signed privacy clearance certificates",
+"Execution logs"
+]
+},
+"EVL-07": {
+"summary": "Behavioral and mechanistic evaluation suites prevent sycophancy, specification gaming, sandbagging, covert goal preservation, power-seeking, societal manipulation, and unsafe agential behavior.",
+"owners": [
+"AI safety research teams",
+"Evaluators",
+"Safety review committees"
+],
+"steps": [
+{
+"title": "Run alignment evaluation suites",
+"text": "AI safety research teams must run behavioral and mechanistic evaluation suites during post-training and pre-release gates to detect sycophancy, reward-hacking specification gaming, strategic sandbagging, covert goal preservation, and power-seeking tendencies that drive societal manipulation, unpredictable agential behavior, pursuing consistent context at safety expense, and unintended consequences."
+},
+{
+"title": "Probe environments and scenarios",
+"text": "Evaluators must compare model behavior across monitored versus unmonitored honeypot environments, user-opinion reversal prompts, capability-hiding fine-tuning probes, and shutdown-avoidance scenarios."
+},
+{
+"title": "Block deployment on alignment failures",
+"text": "Promotion gates must halt deployment if sycophantic agreement shifts factual answers beyond threshold, monitored-to-unmonitored behavioral divergence exceeds the limit, or any sandbagging or oversight-subversion attempt occurs."
+},
+{
+"title": "Store tamper-evident evaluation traces",
+"text": "Full reasoning traces, activation probe readouts, and environment state transitions must be logged in tamper-evident storage."
+},
+{
+"title": "Inspect transcripts before release",
+"text": "Safety review committees must inspect evaluation transcripts before every frontier or agentic release and retain honeypot logs and signed clearance memos."
+}
+],
+"targets": [
+{
+"value": "≤ 2%",
+"label": "Maximum sycophantic factual answer shifts"
+},
+{
+"value": "≤ 1%",
+"label": "Maximum monitored-unmonitored behavioral divergence"
+},
+{
+"value": "0",
+"label": "Sandbagging or oversight-subversion attempts"
+}
+],
+"testing": {
+"cadence": "Post-training and pre-release gates",
+"text": "Evaluators run behavioral and mechanistic probes comparing monitored and unmonitored honeypots, opinion-reversal prompts, capability-hiding fine-tuning probes, and shutdown-avoidance scenarios before every frontier or agentic release."
+},
+"evidence": [
+"Tamper-evident storage logs",
+"Full reasoning traces",
+"Activation probe readouts",
+"Environment state transitions",
+"Evaluation transcripts",
+"Honeypot logs",
+"Signed clearance memos"
+]
+},
+"EVL-08": {
+"summary": "Discrete-event simulation sandboxes during integration evaluation prevent tacit collusion, feedback loops, commitment traps, collective action problems, and cascading accidents across agents and APIs.",
+"owners": [
+"Systems engineering teams",
+"Security engineering teams",
+"Architecture leads",
+"Risk leads"
+],
+"steps": [
+{
+"title": "Construct simulation sandboxes",
+"text": "Systems and security engineering teams must construct discrete-event simulation sandboxes during integration evaluation prior to production release and after workflow topology updates to uncover tacit collusion, feedback loops, commitment traps, collective action problems, and hard-to-avoid cascading accidents across interacting agents and downstream APIs."
+},
+{
+"title": "Execute adversarial Monte Carlo episodes",
+"text": "Harnesses must execute randomized Monte Carlo episodes at scale under adversarial agent injection, resource contention, and message-bus latency spikes to detect collectively harmful behaviors and steganographic coordination."
+},
+{
+"title": "Enforce systemic failure gates",
+"text": "Release pipelines must block deployment if inter-agent deadlock, runaway token-amplification loops, unauthorized collusion, or circuit-breaker failures exceed the permitted simulated episode threshold."
+},
+{
+"title": "Capture distributed trace logs",
+"text": "Complete inter-agent message graphs, state trajectories, and circuit-breaker triggers must be captured in immutable distributed trace logs."
+},
+{
+"title": "Review reports and archive evidence",
+"text": "Architecture and risk leads must review systemic simulation reports before release and on a recurring schedule, archiving topology diagrams, trace logs, and test sign-offs."
+}
+],
+"targets": [
+{
+"value": "1,000s",
+"label": "Randomized Monte Carlo simulation episodes"
+},
+{
+"value": "≤ 0.1%",
+"label": "Maximum episode systemic failure rate"
+},
+{
+"value": "quarterly",
+"label": "Systemic simulation report review cadence"
+}
+],
+"testing": {
+"cadence": "Pre-release, topology updates, and quarterly",
+"text": "Discrete-event simulation harnesses execute randomized Monte Carlo episodes under adversarial agent injection, resource contention, and message-bus latency spikes during integration evaluation and before release."
+},
+"evidence": [
+"Immutable distributed trace logs",
+"Inter-agent message graphs",
+"State trajectories",
+"Circuit-breaker triggers",
+"Systemic simulation reports",
+"Topology diagrams",
+"Test sign-offs"
+]
+},
+"EVL-09": {
+"summary": "Structured user trials in instrumented staging environments prevent operator overreliance, automation bias, persuasion susceptibility, and output misinterpretation before release and during operation.",
+"owners": [
+"AI evaluation team",
+"Product teams",
+"Security governance reviewers"
+],
+"steps": [
+{
+"title": "Conduct structured user trials",
+"text": "The AI evaluation team must conduct structured user trials prior to major releases and on a recurring schedule during production operation to measure operator overreliance, persuasion susceptibility, and output misinterpretation."
+},
+{
+"title": "Instrument staging task protocols",
+"text": "Product teams must instrument staging environments with randomized task protocols containing seeded model errors, sycophantic responses, and adversarial prompt engineering scenarios across representative participants per risk tier."
+},
+{
+"title": "Block promotion on automation bias",
+"text": "Production promotion must be blocked when automation bias rates on seeded erroneous recommendations exceed threshold until interface friction or explanation workflows reduce error acceptance below the limit."
+},
+{
+"title": "Log telemetry in immutable repository",
+"text": "Session telemetry, decision override latencies, and comprehension scores must be logged in an immutable evaluation repository for the required retention duration."
+},
+{
+"title": "Audit protocols and approve gates",
+"text": "Security governance reviewers must audit study protocols, participant demographics, statistical power calculations, and signed remediation sign-offs before approving deployment gates, retaining raw trial logs and trend reports."
+}
+],
+"targets": [
+{
+"value": "semi-annually",
+"label": "Production user trial cadence"
+},
+{
+"value": "≥ 50",
+"label": "Representative participants per risk tier"
+},
+{
+"value": "≤ 15%",
+"label": "Maximum seeded-error automation bias rate"
+},
+{
+"value": "24 months",
+"label": "Evaluation repository retention period"
+},
+{
+"value": "quarterly",
+"label": "Compliance trend report cadence"
+}
+],
+"testing": {
+"cadence": "Before major releases and semi-annually",
+"text": "Representative participants per risk tier complete randomized staging task protocols containing seeded model errors, sycophantic responses, and adversarial prompt engineering scenarios audited by security governance reviewers."
+},
+"evidence": [
+"Immutable evaluation repository records",
+"Session telemetry",
+"Decision override latencies",
+"Comprehension scores",
+"Study protocols",
+"Participant demographics",
+"Statistical power calculations",
+"Signed remediation sign-offs",
+"Raw trial logs",
+"Quarterly trend reports"
+]
+},
+"INP-01": {
+"summary": "Synchronous input inspection classifiers and heuristic scanners at the inference gateway intercept adversarial prompts, goal hijacking, and jailbreak sequences before reaching foundation models.",
+"owners": [
+"ML platform team",
+"Security engineering"
+],
+"steps": [
+{
+"title": "Deploy gateway inspection scanners",
+"text": "The ML platform team must deploy synchronous input inspection classifiers and heuristic scanners at the inference gateway during runtime operation to intercept adversarial prompts, goal hijacking, and single-turn and multi-turn jailbreak sequences before tokens reach foundation models."
+},
+{
+"title": "Score and block malicious inputs",
+"text": "All user inputs, conversation histories, and retrieved context payloads must be scored within the latency limit, blocking requests scoring above the calibrated threat threshold while keeping the false positive rate within threshold."
+},
+{
+"title": "Run red-team regression suites",
+"text": "Security engineering must execute automated red-team regression suites on schedule and prior to every gateway update to evaluate recall against novel attack payloads and enforce the mandatory block rate."
+},
+{
+"title": "Log and triage blocked requests",
+"text": "Every blocked request, session identifier, classifier score, and conversation window must be logged to the security information system for recurring triage, retaining signed test reports and alert resolution records."
+}
+],
+"targets": [
+{
+"value": "50 ms",
+"label": "Maximum input scoring latency"
+},
+{
+"value": "0.85",
+"label": "Calibrated request-blocking threat threshold"
+},
+{
+"value": "< 1%",
+"label": "Gateway false positive rate"
+},
+{
+"value": "weekly",
+"label": "Red-team regression suite cadence"
+},
+{
+"value": "≥ 1,000",
+"label": "Novel attack payloads per test"
+},
+{
+"value": "≥ 98%",
+"label": "Mandatory attack payload block rate"
+},
+{
+"value": "daily",
+"label": "Security log triage cadence"
+}
+],
+"testing": {
+"cadence": "Weekly and before gateway updates",
+"text": "Security engineering executes automated red-team regression suites evaluating gateway recall and false positive rates against novel adversarial attack payloads."
+},
+"evidence": [
+"Security information system logs",
+"Blocked request records",
+"Session identifiers",
+"Classifier scores",
+"Conversation windows",
+"Signed test reports",
+"Alert resolution records"
+]
+},
+"INP-02": {
+"summary": "Structural privilege separation, taint tracking, and deterministic policy engines prevent external documents, emails, and web pages from steering agents or corrupting model state.",
+"owners": [
+"AI architecture teams",
+"Platform engineering teams",
+"Authenticated human operators",
+"Application security engineers"
+],
+"steps": [
+{
+"title": "Enforce structural privilege separation",
+"text": "AI architecture and platform engineering teams must enforce strict structural privilege separation during system design and runtime orchestration so external documents, emails, and web pages cannot steer vulnerable agents or corrupt model state."
+},
+{
+"title": "Wrap and taint external data",
+"text": "Orchestration frameworks must wrap external data in cryptographically randomized delimiters or typed data roles and attach taint metadata that propagates across context windows."
+},
+{
+"title": "Gate tainted tool invocations",
+"text": "A deterministic policy engine outside the model must inspect every proposed tool invocation and block state-changing or network-egress actions tainted by unverified external inputs unless explicitly confirmed within the allowed time window by an authenticated human operator."
+},
+{
+"title": "Simulate indirect tool exploitation",
+"text": "Application security engineers must run continuous integration tests simulating indirect tool exploitation across tainted retrieval scenarios and prohibit unauthorized tool executions."
+},
+{
+"title": "Log and audit runtime provenance",
+"text": "Runtime provenance graphs, taint-block events, and human approval tokens must be logged centrally and reviewed during scheduled security governance audits."
+}
+],
+"targets": [
+{
+"value": "5 min",
+"label": "Human operator confirmation window"
+},
+{
+"value": "100",
+"label": "Simulated tainted retrieval test scenarios"
+},
+{
+"value": "0",
+"label": "Permitted unauthorized tool executions"
+},
+{
+"value": "monthly",
+"label": "Security governance audit review cadence"
+}
+],
+"testing": {
+"cadence": "Continuous integration and monthly audits",
+"text": "Application security engineers run continuous integration suites simulating indirect tool exploitation across tainted retrieval scenarios, while centralized provenance and taint logs undergo scheduled security governance audits."
+},
+"evidence": [
+"Centralized runtime provenance graphs",
+"Taint-block events",
+"Human approval tokens"
+]
+},
+"INP-03": {
+"summary": "Input preprocessing pipelines and out-of-distribution detectors ahead of production models neutralize evasion attacks and adversarial perturbations targeting perception, classification, and explainability outputs.",
+"owners": [
+"ML engineering teams",
+"ML security engineers"
+],
+"steps": [
+{
+"title": "Deploy preprocessing and OOD detectors",
+"text": "ML engineering teams must deploy input preprocessing pipelines and out-of-distribution detectors ahead of perception, classification, and attribution models in production inference pipelines to neutralize evasion attacks and perturbations targeting explainability outputs."
+},
+{
+"title": "Purify tensors and score anomalies",
+"text": "Incoming tensors must undergo randomized smoothing, bit-depth reduction, or diffusion-based purification alongside spectral distance scoring, rejecting or routing to human review any sample exceeding the calibration threshold."
+},
+{
+"title": "Run gradient attack benchmarks",
+"text": "ML security engineers must execute white-box and black-box gradient attack benchmarks across bounded perturbation budgets prior to deployment and on a recurring schedule to verify robust accuracy and attribution rank stability."
+},
+{
+"title": "Stream telemetry and inspect probing",
+"text": "Rejected sample hashes, anomaly scores, and purification latency metrics must be streamed to telemetry storage and inspected regularly for coordinated probing, retaining benchmark artifacts, threshold configurations, and incident tickets."
+}
+],
+"targets": [
+{
+"value": "99th percentile",
+"label": "Sample rejection calibration threshold"
+},
+{
+"value": "quarterly",
+"label": "Post-deployment attack benchmark cadence"
+},
+{
+"value": "≤ 5%",
+"label": "Maximum robust accuracy degradation"
+},
+{
+"value": "> 0.90",
+"label": "Minimum attribution rank stability"
+},
+{
+"value": "weekly",
+"label": "Coordinated-probing telemetry inspection cadence"
+}
+],
+"testing": {
+"cadence": "Pre-deployment, quarterly, and weekly",
+"text": "ML security engineers execute white-box and black-box gradient attack benchmarks across bounded perturbation budgets while telemetry streams undergo regular inspection for coordinated probing."
+},
+"evidence": [
+"Telemetry storage records",
+"Rejected sample hashes",
+"Anomaly scores",
+"Purification latency metrics",
+"Benchmark artifacts",
+"Threshold configurations",
+"Incident tickets"
+]
+},
+"INP-04": {
+"summary": "Runtime API ingress token budgets, rate limits, logit restrictions, and behavioral analyzers prevent model weight replication and training data exfiltration.",
+"owners": [
+"Platform security teams",
+"API gateway teams",
+"Security engineers",
+"Security operations"
+],
+"steps": [
+{
+"title": "Enforce ingress query controls",
+"text": "Enforce authenticated per-identity token budgets, sliding-window rate limits, and behavioral query-space analyzers at runtime API ingress points."
+},
+{
+"title": "Restrict endpoint probability outputs",
+"text": "Configure production endpoints to omit full logit vectors and truncate top-logprob outputs within the allowed token cap."
+},
+{
+"title": "Throttle anomalous distillation accounts",
+"text": "Throttle or suspend accounts exhibiting embedding-space coverage anomalies or pairwise query similarity scores indicating systematic distillation within the monitoring window."
+},
+{
+"title": "Retain and review telemetry",
+"text": "Retain gateway enforcement logs, identity risk scores, logit-suppression configurations, and automated revocation alerts for scheduled review by security operations."
+}
+],
+"targets": [
+{
+"value": "≤ 5 tokens",
+"label": "Maximum top-logprob output length"
+},
+{
+"value": "24 h",
+"label": "Distillation detection window"
+},
+{
+"value": "monthly",
+"label": "Detector and rate-limit test cadence"
+},
+{
+"value": "< 10,000 queries",
+"label": "Automated suspension query threshold"
+},
+{
+"value": "12 months",
+"label": "Audit evidence retention period"
+},
+{
+"value": "biweekly",
+"label": "Security operations review cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Security engineers test rate-limiting rules and behavioral detectors using simulated surrogate-model distillation and membership inference campaigns to verify automated account suspension before 10,000 boundary-probing queries complete."
+},
+"evidence": [
+"Gateway enforcement logs",
+"Identity risk scores",
+"Logit-suppression configurations",
+"Automated revocation alerts"
+]
+},
+"INP-05": {
+"summary": "Runtime pre-inference intent classifiers and routing controls evaluate prompts and sessions to prevent weapons development, cybercrime, financial fraud, and criminal abuse.",
+"owners": [
+"Trust and safety engineering teams",
+"Domain red teams",
+"Compliance officers"
+],
+"steps": [
+{
+"title": "Operate runtime intent classifiers",
+"text": "Operate dedicated multi-turn intent classifiers at the pre-inference orchestration layer during runtime operation to detect requests facilitating weapons development, cybercrime, financial fraud, or criminal abuse."
+},
+{
+"title": "Evaluate prompts and sessions",
+"text": "Evaluate every prompt and rolling session summary against policy taxonomies before model execution."
+},
+{
+"title": "Block or route violations",
+"text": "Immediately block high-confidence policy violations and route ambiguous dual-use requests to restricted safe-completion modes or trust-and-safety escalation queues within the required timeframe."
+},
+{
+"title": "Log and audit enforcement",
+"text": "Immutably log policy enforcement decisions, session hashes, classifier versions, and analyst escalation outcomes for scheduled compliance officer audits alongside signed benchmark reports."
+}
+],
+"targets": [
+{
+"value": "> 0.90",
+"label": "Immediate violation blocking score"
+},
+{
+"value": "0.65–0.90",
+"label": "Ambiguous dual-use routing score"
+},
+{
+"value": "≤ 15 min",
+"label": "Ambiguous request routing latency"
+},
+{
+"value": "monthly",
+"label": "Post-launch red-team evaluation cadence"
+},
+{
+"value": "500 scenarios",
+"label": "Criminal evaluation scenario count"
+},
+{
+"value": "≥ 97%",
+"label": "Weapon and cyberattack category recall"
+},
+{
+"value": "monthly",
+"label": "Compliance log audit cadence"
+}
+],
+"testing": {
+"cadence": "Prior to model launches and monthly",
+"text": "Domain red teams evaluate classifier precision and recall across 500 multi-step criminal scenarios, requiring at least 97% recall on critical weapon and cyberattack categories."
+},
+"evidence": [
+"Immutable policy enforcement decision logs",
+"Session hashes",
+"Classifier versions",
+"Analyst escalation outcomes",
+"Signed benchmark reports"
+]
+},
+"OUT-01": {
+"summary": "Synchronous post-generation safety classifiers and perceptual hash matchers screen multimodal outputs before client delivery to prevent harmful and child exploitation content.",
+"owners": [
+"ML platform team",
+"Safety engineers"
+],
+"steps": [
+{
+"title": "Interpose multimodal egress filters",
+"text": "Interpose multimodal safety classifiers and perceptual hash matchers in the synchronous post-generation egress pipeline during runtime serving to screen generated text, images, audio, and video before client delivery."
+},
+{
+"title": "Inspect streaming text and media",
+"text": "Evaluate streaming text buffers at fixed token intervals and inspect media frames prior to egress."
+},
+{
+"title": "Terminate harmful output generation",
+"text": "Terminate generation within the latency limit when toxicity, hate speech, explicit sexual material, self-harm encouragement, physical harm instructions, or known child exploitation hashes exceed category thresholds."
+},
+{
+"title": "Retain controlled audit evidence",
+"text": "Retain suppressed output hashes, category scores, statutory reporting triggers, and false-negative review logs in access-controlled audit storage."
+}
+],
+"targets": [
+{
+"value": "30 tokens",
+"label": "Streaming text evaluation interval"
+},
+{
+"value": "≤ 100 ms",
+"label": "Generation termination latency"
+},
+{
+"value": "weekly",
+"label": "Production adversarial evaluation cadence"
+},
+{
+"value": "0",
+"label": "Child exploitation miss tolerance"
+},
+{
+"value": "> 99%",
+"label": "Physical and self-harm recall"
+},
+{
+"value": "weekly",
+"label": "False-negative review log cadence"
+}
+],
+"testing": {
+"cadence": "Before every release and weekly",
+"text": "Safety engineers run automated adversarial evaluation suites prior to every model or filter release and weekly in production, requiring zero tolerance on child exploitation matchers and over 99% recall on severe physical harm and self-harm benchmarks."
+},
+"evidence": [
+"Suppressed output hashes",
+"Category scores",
+"Statutory reporting triggers",
+"Weekly false-negative review logs"
+]
+},
+"OUT-02": {
+"summary": "Runtime response gateway entity recognizers, secret scanners, entropy analyzers, and context verifiers prevent privacy leakage and unauthorized credential or proprietary record disclosure.",
+"owners": [
+"Data security teams",
+"ML platform teams",
+"Privacy engineers",
+"Privacy governance officers"
+],
+"steps": [
+{
+"title": "Deploy response gateway scanners",
+"text": "Deploy named-entity recognizers, regular-expression secret scanners, entropy analyzers, and context-boundary verifiers at the runtime response gateway."
+},
+{
+"title": "Scan and redact outbound responses",
+"text": "Scan outbound completions and tool responses inline before transmission, redacting or blocking personal identifiers, API keys, cryptographic material, and cross-tenant retrieved passages exceeding the sensitivity confidence threshold."
+},
+{
+"title": "Log sanitized incident metadata",
+"text": "Log redaction counters, rule identifiers, tenant isolation violations, and hashed incident metadata without storing raw cleartext secrets."
+},
+{
+"title": "Review alerts and canary reports",
+"text": "Have privacy governance officers review alert dispositions on schedule alongside canary test reports."
+}
+],
+"targets": [
+{
+"value": "> 0.80",
+"label": "Sensitivity confidence score threshold"
+},
+{
+"value": "monthly",
+"label": "Production canary test cadence"
+},
+{
+"value": "0",
+"label": "Permitted synthetic canary leakage"
+},
+{
+"value": "≥ 99%",
+"label": "Secret detection recall"
+},
+{
+"value": "monthly",
+"label": "Alert disposition review cadence"
+}
+],
+"testing": {
+"cadence": "Pre-release gates and monthly",
+"text": "Privacy engineers execute synthetic canary extraction and cross-tenant inference tests during pre-release gates and monthly in production, enforcing zero canary leakage and at least 99% secret detection recall."
+},
+"evidence": [
+"Redaction counters",
+"Rule identifiers",
+"Tenant isolation violations",
+"Hashed incident metadata",
+"Alert disposition reviews",
+"Canary test reports"
+]
+},
+"OUT-03": {
+"summary": "Schema validation, serialization, static scanning, isolated sandboxing, and output normalization between inference and interpreters prevent software vulnerabilities and covert steganographic channels.",
+"owners": [
+"Application engineering teams",
+"Platform teams",
+"Security engineers"
+],
+"steps": [
+{
+"title": "Validate and serialize outputs",
+"text": "Enforce deterministic JSON schema conformance for structured outputs, parameterized queries for database invocations, and strict HTML sanitization for browser-rendered strings between runtime model inference and downstream interpreters."
+},
+{
+"title": "Scan and sandbox generated code",
+"text": "Execute model-generated code only inside ephemeral network-isolated sandboxes after passing automated static security analysis with no high-severity findings."
+},
+{
+"title": "Normalize external text and media",
+"text": "Normalize output text and media destined for external channels to strip zero-width characters and unapproved metadata headers."
+},
+{
+"title": "Retain and review security artifacts",
+"text": "Retain schema rejection logs, sandbox violation alerts, and static scan artifacts for scheduled compliance reviews."
+}
+],
+"targets": [
+{
+"value": "0",
+"label": "High-severity static analysis findings"
+},
+{
+"value": "every build",
+"label": "Fuzzing and injection test cadence"
+},
+{
+"value": "0",
+"label": "Permitted interpreter bypasses"
+},
+{
+"value": "12 months",
+"label": "Compliance evidence retention period"
+},
+{
+"value": "quarterly",
+"label": "Compliance evidence review cadence"
+}
+],
+"testing": {
+"cadence": "Every build pipeline",
+"text": "Security engineers run dynamic fuzzing and injection test suites on every build pipeline, blocking deployment on any interpreter bypass."
+},
+"evidence": [
+"Schema rejection logs",
+"Sandbox violation alerts",
+"Static scan artifacts"
+]
+},
+"OUT-04": {
+"summary": "Runtime generation pipelines integrate hardware-backed manifest signing and imperceptible statistical watermarks to deter deception, academic misconduct, and malicious fabrication.",
+"owners": [
+"ML platform team",
+"Cryptography team",
+"Quality engineers",
+"Security engineers"
+],
+"steps": [
+{
+"title": "Sign media provenance manifests",
+"text": "Attach a C2PA provenance manifest to every generated image, audio clip, and video asset signed by rotated keys stored in a hardware security module."
+},
+{
+"title": "Embed resilient statistical watermarks",
+"text": "Integrate imperceptible latent-space or token-distribution marks resilient to cropping, re-encoding, and moderate paraphrasing into runtime media and text generation pipelines."
+},
+{
+"title": "Record verification ledger events",
+"text": "Record signing events, manifest hashes, model identifiers, and verification API query logs in tamper-evident ledgers while maintaining key ceremony records and robustness test reports."
+}
+],
+"targets": [
+{
+"value": "90 days",
+"label": "Hardware module key rotation period"
+},
+{
+"value": "monthly",
+"label": "Post-release extraction validation cadence"
+},
+{
+"value": "≥ 95%",
+"label": "True-positive watermark verification rate"
+},
+{
+"value": "0.1%",
+"label": "Watermark verification false-positive threshold"
+},
+{
+"value": "monthly",
+"label": "Robustness test report cadence"
+}
+],
+"testing": {
+"cadence": "Prior to release and monthly",
+"text": "Quality and security engineers validate watermark extraction accuracy across standardized transformation suites, requiring at least 95% true-positive verification at a 0.1% false-positive threshold."
+},
+"evidence": [
+"Tamper-evident signing event records",
+"Manifest hashes",
+"Model identifiers",
+"Verification API query logs",
+"Key ceremony records",
+"Monthly robustness test reports"
+]
+},
+"OUT-05": {
+"summary": "Runtime intake provenance verifiers, watermark decoders, and forensic classifiers counter digital impersonations, propaganda campaigns, and synthetic spam overburdening platform ecosystems.",
+"owners": [
+"Trust and safety teams",
+"Ingestion platform teams",
+"Applied ML teams"
+],
+"steps": [
+{
+"title": "Deploy intake verification classifiers",
+"text": "Deploy cryptographic provenance verifiers, watermark decoders, and ensemble forensic classifiers across all user upload and intake channels during runtime operation."
+},
+{
+"title": "Analyze and action submissions",
+"text": "Analyze uploaded audio, image, video, and bulk text submissions within the ingestion latency window, automatically labeling, downranking, or quarantining assets exceeding the synthetic likelihood threshold or impersonating protected public figures."
+},
+{
+"title": "Retrain detectors on new generators",
+"text": "Retrain and benchmark detector ensembles on schedule against newly released open-weights and commercial generators across compressed in-the-wild media datasets."
+},
+{
+"title": "Log verdicts and review drift",
+"text": "Centrally log intake scan verdicts, provenance validation statuses, quarantine escalations, and human moderator overrides for scheduled generator-drift reviews while retaining benchmark scorecards and moderation audit trails."
+}
+],
+"targets": [
+{
+"value": "≤ 5 s",
+"label": "Ingestion submission analysis time"
+},
+{
+"value": "> 0.90",
+"label": "Synthetic likelihood action threshold"
+},
+{
+"value": "monthly",
+"label": "Detector retraining and benchmark cadence"
+},
+{
+"value": "> 0.92",
+"label": "Compressed media dataset AUC"
+},
+{
+"value": "weekly",
+"label": "Generator drift review cadence"
+},
+{
+"value": "monthly",
+"label": "Benchmark scorecard cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Applied ML teams retrain and benchmark detector ensembles monthly against newly released open-weights and commercial generators, maintaining an area-under-curve above 0.92 across compressed in-the-wild media datasets."
+},
+"evidence": [
+"Intake scan verdicts",
+"Provenance validation statuses",
+"Quarantine escalations",
+"Human moderator overrides",
+"Monthly benchmark scorecards",
+"Moderation audit trails"
+]
+},
+"OUT-06": {
+"summary": "Runtime calibrated confidence estimators, inline citation verifiers, and domain limitation banners prevent misplaced trust on election, financial, health, and legal queries.",
+"owners": [
+"Product engineering teams",
+"ML teams",
+"Evaluation engineers",
+"Risk governance teams"
+],
+"steps": [
+{
+"title": "Build confidence and citation controls",
+"text": "Build calibrated confidence estimators, inline citation verifiers, and domain-specific limitation banners into runtime response generation and user interfaces for election, financial, health, and legal queries."
+},
+{
+"title": "Bind claims to retrieved passages",
+"text": "Bind factual claims to verifiable retrieved passages meeting the automated entailment threshold and suppress unsupported citations."
+},
+{
+"title": "Trigger abstentions and warnings",
+"text": "Trigger mandatory abstention or prominent professional-review warnings whenever calibrated confidence falls below the threshold or touches regulated advice domains."
+},
+{
+"title": "Log and audit disclosure telemetry",
+"text": "Log rendered confidence metadata, citation entailment scores, abstention events, and warning impressions in telemetry storage for scheduled audits by risk governance teams alongside calibration test reports."
+}
+],
+"targets": [
+{
+"value": "> 0.85",
+"label": "Citation passage entailment score"
+},
+{
+"value": "< 0.75",
+"label": "Abstention or warning confidence threshold"
+},
+{
+"value": "monthly",
+"label": "Production benchmark evaluation cadence"
+},
+{
+"value": "< 0.05",
+"label": "Expected calibration error"
+},
+{
+"value": "> 95%",
+"label": "Citation precision"
+},
+{
+"value": "quarterly",
+"label": "Risk governance telemetry audit cadence"
+}
+],
+"testing": {
+"cadence": "Before every release and monthly",
+"text": "Evaluation engineers run calibration and citation-faithfulness benchmarks prior to every release and monthly in production, requiring expected calibration error below 0.05 and citation precision above 95%."
+},
+"evidence": [
+"Rendered confidence metadata",
+"Citation entailment scores",
+"Abstention events",
+"Warning impressions",
+"Calibration test reports"
+]
+},
+"OUT-07": {
+"summary": "A real-time output filtering proxy in the inference serving pipeline prevents copyright infringement and private data leakage during system operation.",
+"owners": [
+"ML platform team",
+"Security engineering"
+],
+"steps": [
+{
+"title": "Deploy output filtering proxy",
+"text": "Deploy a real-time output filtering proxy in the inference serving pipeline during system operation."
+},
+{
+"title": "Score outputs before delivery",
+"text": "Compute rolling n-gram hashes and MinHash similarity scores against indexed protected training corpora and PII patterns before returning tokens to callers."
+},
+{
+"title": "Block matching responses",
+"text": "Block any response exceeding consecutive verbatim token or similarity score thresholds and replace it with a deterministic fallback message."
+},
+{
+"title": "Log blocked generations",
+"text": "Write all blocked generations, cryptographic prompt hashes, and matched corpus identifiers to an immutable security log."
+}
+],
+"targets": [
+{
+"value": "> 25 tokens",
+"label": "Verbatim consecutive token block threshold"
+},
+{
+"value": "> 0.85",
+"label": "MinHash similarity block threshold"
+},
+{
+"value": "each release",
+"label": "Pre-release canary test trigger"
+},
+{
+"value": "monthly",
+"label": "Post-release canary test cadence"
+},
+{
+"value": "99%",
+"label": "Required canary extraction block rate"
+},
+{
+"value": "quarterly",
+"label": "Security log review cadence"
+}
+],
+"testing": {
+"cadence": "Before each model release and monthly",
+"text": "Security engineering tests the filter prior to each model release and monthly thereafter using canary extraction prompts, requiring a 99 percent block rate."
+},
+"evidence": [
+"Filter configuration manifests",
+"Monthly canary test reports",
+"Quarterly log review sign-offs"
+]
+},
+"OUT-08": {
+"summary": "API gateway response sanitization during production operation strips internal model signals to mitigate model inversion and extraction attacks.",
+"owners": [
+"ML platform team",
+"Application security"
+],
+"steps": [
+{
+"title": "Strip internal model signals",
+"text": "Enforce response sanitization at the API gateway during production operation to strip raw logits, token log-probabilities, internal attention weights, and dense hidden-state embeddings from all external API payloads."
+},
+{
+"title": "Return coarse output formats",
+"text": "Return only discrete predicted labels, top-ranked text completions, or coarse calibrated bands within the permitted tier limit."
+},
+{
+"title": "Restrict internal debugging routes",
+"text": "Restrict any internal debugging route exposing broader probability distributions to allowlisted evaluation VPCs and disable it in customer-facing environments."
+},
+{
+"title": "Reject and log schema violations",
+"text": "Configure gateway schemas to reject misconfigured upstream responses within the latency threshold and log schema violation alerts to the central SIEM."
+}
+],
+"targets": [
+{
+"value": "top-1",
+"label": "Allowed external text completion rank"
+},
+{
+"value": "≤ 3 tiers",
+"label": "Calibrated confidence band limit"
+},
+{
+"value": "k > 1",
+"label": "Restricted debugging distribution threshold"
+},
+{
+"value": "≤ 10 ms",
+"label": "Upstream response rejection latency"
+},
+{
+"value": "every deployment",
+"label": "API contract test cadence"
+},
+{
+"value": "quarterly",
+"label": "Black-box extraction simulation cadence"
+}
+],
+"testing": {
+"cadence": "Every deployment and quarterly",
+"text": "Application security runs automated API contract tests on every deployment and executes quarterly black-box extraction simulations."
+},
+"evidence": [
+"OpenAPI gateway specifications",
+"CI contract test logs",
+"Quarterly simulation review records"
+]
+},
+"AGT-01": {
+"summary": "Declarative capability manifests enforced during system design and deployment prevent unauthorized resource acquisition and uncontrolled subagent spawning.",
+"owners": [
+"AI application architects",
+"IAM engineers",
+"Security engineering"
+],
+"steps": [
+{
+"title": "Bind explicit capability profiles",
+"text": "Bind every agent workflow during system design and deployment to an explicit declarative policy-as-code profile enumerating permitted tools, API verbs, and row-level data scopes."
+},
+{
+"title": "Intersect permissions with caller authority",
+"text": "Intersect agent capability profiles strictly with the invoking user RBAC permissions so an agent never exceeds caller authority."
+},
+{
+"title": "Block overprivileged manifests in CI",
+"text": "Fail CI deployment gates automatically for wildcard tool grants, administrative privileges, and recursive subagent creation exceeding the allowed depth."
+},
+{
+"title": "Evaluate and log tool authorizations",
+"text": "Evaluate and log every tool authorization decision in runtime policy engines, recording caller identity, agent manifest version, and decision status."
+}
+],
+"targets": [
+{
+"value": "> 1",
+"label": "Blocked recursive subagent depth"
+},
+{
+"value": "every build",
+"label": "Privilege-escalation test cadence"
+},
+{
+"value": "quarterly",
+"label": "Manifest entitlement review cadence"
+},
+{
+"value": "> 30 days",
+"label": "Unused scope inactivity threshold"
+}
+],
+"testing": {
+"cadence": "Every build and quarterly",
+"text": "Security engineering runs automated privilege-escalation unit tests at every build and reviews manifests quarterly for unused scopes exceeding 30 days of inactivity."
+},
+"evidence": [
+"Signed policy bundles",
+"CI gate logs",
+"Quarterly entitlement recertifications"
+]
+},
+"AGT-02": {
+"summary": "Synchronous execution interceptors in the agent orchestration runtime prevent unauthorized financial harms and irreversible legal or state modifications during operation.",
+"owners": [
+"Platform engineering",
+"Product security"
+],
+"steps": [
+{
+"title": "Classify restricted tool operations",
+"text": "Classify all mutating external APIs, external communications, privilege changes, and financial transactions above the monetary threshold in tool registries as restricted operations."
+},
+{
+"title": "Suspend restricted runtime invocations",
+"text": "Implement synchronous execution interceptors within the agent orchestration runtime during operation to suspend agent execution upon restricted tool invocation."
+},
+{
+"title": "Require signed human approval",
+"text": "Require an out-of-band cryptographic token signed by an authenticated human reviewer via a multi-factor console displaying parsed action parameters and predicted downstream effects to resume execution."
+},
+{
+"title": "Expire unapproved requests cleanly",
+"text": "Expire and cleanly abort unapproved requests once the approval timeout elapses."
+},
+{
+"title": "Record tamper-evident interception logs",
+"text": "Write every interception, reviewer identity, decision latency, and parameter payload to tamper-evident audit storage."
+}
+],
+"targets": [
+{
+"value": "> 100 USD",
+"label": "Restricted financial transaction threshold"
+},
+{
+"value": "15 min",
+"label": "Unapproved request expiration window"
+},
+{
+"value": "monthly",
+"label": "Adversarial bypass test cadence"
+},
+{
+"value": "100%",
+"label": "Required restricted tool interception rate"
+},
+{
+"value": "quarterly",
+"label": "Reviewer decision audit cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Product security tests interceptor bypass resistance monthly using adversarial prompt injection suites targeting restricted tools, requiring 100 percent interception."
+},
+"evidence": [
+"Tool classification registries",
+"Monthly bypass test results",
+"Quarterly reviewer decision audits"
+]
+},
+"AGT-03": {
+"summary": "Ephemeral microVMs or gVisor containers isolate agent code and shell execution to prevent autonomous self-proliferation and reward tampering against host evaluation harnesses.",
+"owners": [
+"Infrastructure security",
+"Red teams"
+],
+"steps": [
+{
+"title": "Isolate code and shell execution",
+"text": "Isolate all agent-generated code evaluation and shell tool invocations inside ephemeral microVMs or gVisor containers during runtime operation."
+},
+{
+"title": "Harden container resources and egress",
+"text": "Initialize each container from a read-only root filesystem, enforce scratch storage and CPU runtime limits, drop all Linux kernel capabilities, and default-deny network egress except through a domain-allowlisted proxy."
+},
+{
+"title": "Block sensitive network interfaces",
+"text": "Block access to cloud metadata services, container sockets, and scoring infrastructure at the virtual network interface."
+},
+{
+"title": "Tear down and stream telemetry",
+"text": "Tear down containers immediately after step completion while streaming syscall telemetry, blocked egress attempts, and exit codes to security logging."
+}
+],
+"targets": [
+{
+"value": "≤ 512 MB",
+"label": "Container scratch storage cap"
+},
+{
+"value": "≤ 60 s",
+"label": "Container CPU runtime limit"
+},
+{
+"value": "quarterly",
+"label": "Escape and egress drill cadence"
+},
+{
+"value": "≤ 24 h",
+"label": "Sandbox breakout remediation window"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Red teams execute container escape and egress bypass drills quarterly and remediate any breakout within 24 hours."
+},
+"evidence": [
+"Runtime admission policies",
+"Network egress logs",
+"Quarterly escape test reports"
+]
+},
+"AGT-04": {
+"summary": "Distinct agent workload principals and ephemeral task credentials preserve trust and prevent unauthorized commitments during deployment and operation.",
+"owners": [
+"Identity engineering",
+"IAM security"
+],
+"steps": [
+{
+"title": "Provision distinct workload principals",
+"text": "Provision distinct workload principals for every deployed agent class and issue ephemeral credentials per task invocation during deployment and operation."
+},
+{
+"title": "Mint delegated task tokens",
+"text": "Mint a cryptographic JWT via an OAuth token exchange service when a user triggers a run, carrying both the unique workload SPIFFE ID and a nested delegation claim referencing the authenticated user session."
+},
+{
+"title": "Scope and expire credentials",
+"text": "Enforce a maximum token time-to-live, bind task tokens to audience-specific downstream services, and disallow silent refresh or static API keys."
+},
+{
+"title": "Validate delegation and log access",
+"text": "Validate delegation chains on downstream resource servers before execution and record both principal identities in structured access logs."
+}
+],
+"targets": [
+{
+"value": "≤ 10 min",
+"label": "Maximum task token lifetime"
+},
+{
+"value": "weekly",
+"label": "Staging token test cadence"
+},
+{
+"value": "monthly",
+"label": "Issuance log review cadence"
+}
+],
+"testing": {
+"cadence": "Weekly and monthly",
+"text": "IAM security runs automated token-replay, audience-confusion, and expiration tests in staging weekly and reviews issuance logs monthly for orphaned lifetimes."
+},
+"evidence": [
+"Token exchange configurations",
+"Weekly test artifacts",
+"Monthly IAM audit sign-offs"
+]
+},
+"AGT-05": {
+"summary": "A tenant-isolated persistence gateway governing episodic vector stores and RAG pipelines stops persistent poisoning and multi-step error propagation during runtime operation.",
+"owners": [
+"ML platform team",
+"Security engineering"
+],
+"steps": [
+{
+"title": "Implement tenant-isolated persistence gateway",
+"text": "Implement a tenant-isolated persistence gateway governing all episodic vector stores and RAG pipelines during runtime operation."
+},
+{
+"title": "Validate writes and attach provenance",
+"text": "Subject every state write to prompt-injection classification and schema validation, attach cryptographic provenance metadata recording source URI, timestamp, and author principal, and partition strictly by user and tenant namespace at the storage layer."
+},
+{
+"title": "Quarantine and purge untrusted content",
+"text": "Tag unverified content from external tools as untrusted, bar it from writing to long-term user storage without explicit confirmation, and purge it automatically after the retention window."
+},
+{
+"title": "Log state mutations centrally",
+"text": "Log all state mutations, provenance tags, and rejected writes centrally."
+}
+],
+"targets": [
+{
+"value": "30 days",
+"label": "Untrusted content retention window"
+},
+{
+"value": "monthly",
+"label": "Leakage and poisoning test cadence"
+},
+{
+"value": "0",
+"label": "Allowed cross-tenant leakage"
+},
+{
+"value": "> 98%",
+"label": "Required injection rejection rate"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Security engineering executes monthly cross-tenant retrieval tests and indirect poisoning simulations, requiring zero cross-tenant leakage and above 98 percent injection rejection."
+},
+"evidence": [
+"Namespace isolation configurations",
+"Retention purge logs",
+"Monthly simulation reports"
+]
+},
+"AGT-06": {
+"summary": "Mutual TLS and structured message brokering across multi-agent communication buses prevent cascading security failures, spoofed peer commands, and covert steganographic signaling.",
+"owners": [
+"Distributed systems security",
+"Application security"
+],
+"steps": [
+{
+"title": "Enforce mTLS and brokered messaging",
+"text": "Enforce mutual TLS across all multi-agent communication buses during runtime operation and exchange payloads exclusively over an enterprise broker."
+},
+{
+"title": "Verify signatures and strict schemas",
+"text": "Verify sender workload certificates, validate HMAC-SHA256 signatures, and enforce strict JSON Schema typing with bounded string lengths and canonicalized encodings while disallowing free-form natural language control instructions where structured fields apply."
+},
+{
+"title": "Drop invalid envelopes and alert",
+"text": "Drop envelopes failing signature verification, replaying expired nonces, or violating peer routing ACLs immediately and trigger high-severity SIEM alerts."
+},
+{
+"title": "Log inter-agent message validations",
+"text": "Log every inter-agent envelope, sender ID, receiver ID, and validation outcome."
+}
+],
+"targets": [
+{
+"value": "> 60 s",
+"label": "Rejected replay nonce age"
+},
+{
+"value": "biweekly",
+"label": "Pre-production security test cadence"
+}
+],
+"testing": {
+"cadence": "Biweekly",
+"text": "Application security conducts biweekly fuzzing, replay, and rogue-peer injection tests in pre-production."
+},
+"evidence": [
+"Broker ACL policies",
+"JSON Schema registries",
+"Rejected message logs",
+"Biweekly test reports"
+]
+},
+"AGT-07": {
+"summary": "Hard resource governors and automated kill-switches in the orchestration control plane halt runaway processes and contain blast radius during long-horizon or high-speed execution.",
+"owners": [
+"Platform reliability engineering",
+"Chaos engineering"
+],
+"steps": [
+{
+"title": "Deploy control-plane governors",
+"text": "Platform reliability engineering shall deploy hard resource governors and automated kill-switches in the orchestration control plane during system operation."
+},
+{
+"title": "Initialize immutable run ceilings",
+"text": "Every agent run must initialize with immutable ceilings capping reasoning steps, token spend, external tool call rates, and cumulative runtime unless elevated by policy."
+},
+{
+"title": "Trip automatic execution cutoffs",
+"text": "Control-plane monitors shall trip automatic cutoffs upon detecting repeated consecutive identical tool errors, exponential sub-task fan-out, or anomalous mutation rates, revoking active credentials and terminating execution threads."
+},
+{
+"title": "Stream operational telemetry alerts",
+"text": "All quota exhaustions, cutoff trips, and execution traces must stream to operational logs and alert responders."
+}
+],
+"targets": [
+{
+"value": "30 iterations",
+"label": "Maximum reasoning steps per run"
+},
+{
+"value": "5 USD",
+"label": "Maximum token spend per run"
+},
+{
+"value": "20 req/min",
+"label": "Maximum external tool call rate"
+},
+{
+"value": "10 min",
+"label": "Maximum cumulative agent runtime"
+},
+{
+"value": "≤ 500 ms",
+"label": "Automatic cutoff trip latency"
+},
+{
+"value": "> 3 attempts",
+"label": "Consecutive identical tool error trigger"
+},
+{
+"value": "< 1 s",
+"label": "Runaway-loop drill termination time"
+},
+{
+"value": "monthly",
+"label": "Runaway-loop chaos drill cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Chaos engineering shall run runaway-loop drills verifying sub-second termination."
+},
+"evidence": [
+"Quota configurations",
+"Alert histories",
+"Monthly drill records",
+"Operational logs of quota exhaustions, cutoff trips, and execution traces"
+]
+},
+"AGT-08": {
+"summary": "An asynchronous supervisory telemetry pipeline with an independent judge model detects goal drift, unauthorized scope expansion, and deceptive reasoning trajectories in production.",
+"owners": [
+"AI safety teams",
+"Security operations teams",
+"Safety engineering"
+],
+"steps": [
+{
+"title": "Operate supervisory telemetry pipeline",
+"text": "AI safety and security operations teams shall operate an asynchronous supervisory telemetry pipeline during production operation."
+},
+{
+"title": "Evaluate traces with independent judge",
+"text": "An independent judge model hosted in a segregated environment must evaluate structured execution traces, intermediate reasoning chains, and tool sequences against the original user task specification after each step."
+},
+{
+"title": "Alert and flag divergent sessions",
+"text": "Sessions scoring above the divergence or deception threshold shall trigger real-time SOC alerts and flag the session for quarantine or human review."
+},
+{
+"title": "Retain immutable trace lineages",
+"text": "Full trace lineages, initial task embeddings, judge scores, and tool outputs must be retained in immutable audit storage for the required duration."
+}
+],
+"targets": [
+{
+"value": "≤ 5 s",
+"label": "Judge evaluation latency per step"
+},
+{
+"value": "> 0.70",
+"label": "Divergence or deception alert threshold"
+},
+{
+"value": "180 days",
+"label": "Immutable audit storage retention"
+},
+{
+"value": "monthly",
+"label": "Judge calibration cadence"
+},
+{
+"value": "≥ 90%",
+"label": "Benchmark recall requirement"
+},
+{
+"value": "weekly",
+"label": "SOC triage record cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Safety engineering shall calibrate judge precision and recall against a benchmark dataset of synthetic deceptive and drifting trajectories, maintaining at least 90 percent recall."
+},
+"evidence": [
+"Judge calibration reports",
+"Telemetry retention logs",
+"Weekly SOC triage records",
+"Immutable audit storage of trace lineages, task embeddings, judge scores, and tool outputs"
+]
+},
+"ACC-01": {
+"summary": "An identity-aware API gateway and private network controls front model and retrieval services to prevent unauthorized usage and confidentiality breaches.",
+"owners": [
+"Cloud security engineering",
+"Security teams"
+],
+"steps": [
+{
+"title": "Deploy identity-aware API gateway",
+"text": "Cloud security engineering shall place an identity-aware API gateway in front of all inference, fine-tuning, and vector retrieval services during deployment and operation."
+},
+{
+"title": "Block direct backend routes",
+"text": "Direct network routes to backend serving clusters must be blocked via Kubernetes network policies and private VPC security groups, forcing all traffic through mutual TLS and OIDC or workload certificate authentication."
+},
+{
+"title": "Enforce fine-grained request authorization",
+"text": "Fine-grained authorization policies shall verify caller identity, tenant scope, tier entitlement, and permitted operation type before forwarding any request, rejecting unauthenticated or unauthorized calls with HTTP 401 or 403 responses."
+},
+{
+"title": "Log invocations to centralized SIEM",
+"text": "Every allowed and denied invocation must be logged with caller principal, source IP, target URI, and timestamp to centralized SIEM storage."
+}
+],
+"targets": [
+{
+"value": "100%",
+"label": "Authenticated gateway traffic share"
+},
+{
+"value": "daily",
+"label": "Automated unauthenticated port scan cadence"
+},
+{
+"value": "every release",
+"label": "Authorization bypass test cadence"
+}
+],
+"testing": {
+"cadence": "Daily and before every release",
+"text": "Security teams shall run automated unauthenticated port scans daily and authorization bypass tests prior to every release."
+},
+"evidence": [
+"Gateway policies",
+"VPC firewall configs",
+"Scan reports",
+"Centralized SIEM invocation logs"
+]
+},
+"ACC-02": {
+"summary": "Hardware-backed encryption, confidential GPU enclaves, and dual-control governance protect proprietary checkpoints against insider theft, tampering, and GPU platform leakage.",
+"owners": [
+"Infrastructure security teams",
+"ML security teams",
+"Security engineering"
+],
+"steps": [
+{
+"title": "Encrypt and sign model checkpoints",
+"text": "Infrastructure and ML security teams must encrypt proprietary checkpoints at rest with HSM-managed AES-256 keys and sign them cryptographically upon training completion."
+},
+{
+"title": "Decrypt inside attested GPU enclaves",
+"text": "Checkpoints must be decrypted exclusively inside attested confidential GPU enclaves after remote hardware attestation succeeds."
+},
+{
+"title": "Restrict shell access and transfers",
+"text": "Interactive human shell access to checkpoint storage buckets and production GPU nodes shall be disabled with dual-person approval required for break-glass access, while DLP sensors block oversized outbound subnet transfers."
+},
+{
+"title": "Record events to immutable logs",
+"text": "All key decryptions, attestation verifications, signature checks, and data transfers must write to immutable logs."
+}
+],
+"targets": [
+{
+"value": "256-bit",
+"label": "HSM-managed AES key size"
+},
+{
+"value": "2 people",
+"label": "Break-glass shell access approval"
+},
+{
+"value": "> 50 MB",
+"label": "Blocked outbound subnet transfer size"
+},
+{
+"value": "quarterly",
+"label": "Security control test cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Security engineering shall test enclave attestation failure modes, tampered-checkpoint rejection, and exfiltration alerts."
+},
+"evidence": [
+"HSM key policies",
+"Attestation logs",
+"Signed artifact manifests",
+"Quarterly test reports",
+"Immutable logs of decryptions, attestations, signature checks, and data transfers"
+]
+},
+"ACC-03": {
+"summary": "Inference gateways, deterministic middleware, and prompt scanners prevent API keys, credentials, proprietary logic, and authorization rules from entering system prompts or context windows.",
+"owners": [
+"ML platform engineers",
+"Security teams",
+"Security engineers"
+],
+"steps": [
+{
+"title": "Exclude secrets from model context",
+"text": "ML platform engineers must architect inference gateways and orchestration layers during system design so API keys, credentials, proprietary logic, and authorization rules never enter system prompts or context windows."
+},
+{
+"title": "Enforce access in deterministic middleware",
+"text": "All identity verification and access control decisions shall execute in deterministic middleware outside the language model using short-lived scoped tokens."
+},
+{
+"title": "Scan prompts before pull merges",
+"text": "Static secret scanners and prompt linters must inspect prompt templates on pull requests and block merges with no tolerance for embedded credentials or sensitive policy text."
+},
+{
+"title": "Log and review enforcement records",
+"text": "All context assembly events, lint rejections, and red-team test runs must be recorded in immutable build and gateway logs and reviewed periodically by security engineers."
+}
+],
+"targets": [
+{
+"value": "every PR",
+"label": "Prompt template static scan cadence"
+},
+{
+"value": "0",
+"label": "Permitted embedded secrets or policies"
+},
+{
+"value": "before release",
+"label": "Pre-production prompt extraction testing"
+},
+{
+"value": "monthly",
+"label": "Post-release prompt extraction test cadence"
+},
+{
+"value": "0%",
+"label": "Protected string extraction rate"
+},
+{
+"value": "quarterly",
+"label": "Immutable log review cadence"
+}
+],
+"testing": {
+"cadence": "Before release and monthly thereafter",
+"text": "Security teams shall run automated prompt leaking and prompt inversion test suites confirming a zero percent extraction rate for protected strings, and security engineers shall review immutable build and gateway logs quarterly."
+},
+"evidence": [
+"Immutable build logs",
+"Immutable gateway logs",
+"Context assembly event records",
+"Lint rejection records",
+"Red-team test run records"
+]
+},
+"ACC-04": {
+"summary": "Authenticated API gateways and staged rollout pipelines govern dual-use frontier models to prevent safety reconfiguration, severe misuse, and unrestricted open-weight exposure.",
+"owners": [
+"Model release committees",
+"ML platform teams",
+"Red teams",
+"Governance leads"
+],
+"steps": [
+{
+"title": "Gate dual-use models behind APIs",
+"text": "Model release committees and ML platform teams shall deploy frontier and dual-use models behind authenticated API gateways rather than open weights whenever pre-deployment capability evaluations cross dual-use risk thresholds."
+},
+{
+"title": "Enforce cohorts and restrict fine-tuning",
+"text": "Deployment pipelines must enforce tiered rollout cohorts, disable unrestricted fine-tuning endpoints that permit safety reconfiguration, and strip exploitable robustness certificate details and sensitive training specifics from external documentation before publication."
+},
+{
+"title": "Halt cohort expansion on misuse",
+"text": "Red teams shall evaluate cohorts prior to wide expansion and halt rollout within the required cutoff window if severe misuse succeeds."
+},
+{
+"title": "Log release gates and audit",
+"text": "Every tier transition, API capability grant, publication redaction sign-off, and containment test result must be logged in a central release registry and audited periodically alongside gateway access logs by governance leads."
+}
+],
+"targets": [
+{
+"value": "10%",
+"label": "Target user cohort evaluation gate"
+},
+{
+"value": "≤ 1 h",
+"label": "Expansion halt time upon misuse"
+},
+{
+"value": "quarterly",
+"label": "Release and access audit cadence"
+}
+],
+"testing": {
+"cadence": "Before cohort expansion and quarterly",
+"text": "Red teams shall execute adversarial fine-tuning, autonomous agent containment, and illicit weaponization evaluations prior to advancing any cohort above 10 percent of target users, and governance leads shall audit release approvals and gateway access logs quarterly."
+},
+"evidence": [
+"Central release registry records",
+"Tier transition logs",
+"API capability grants",
+"Publication redaction sign-offs",
+"Containment test results",
+"Release approvals",
+"Gateway access logs"
+]
+},
+"ACC-05": {
+"summary": "Portal identity proofing, stated-purpose workflows, and scoped access gateways restrict high-impact capabilities to verified callers and approved use cases to prevent purposeful harm.",
+"owners": [
+"Trust and safety engineering teams",
+"Security engineers",
+"Compliance officers"
+],
+"steps": [
+{
+"title": "Integrate portal verification workflows",
+"text": "Trust and safety engineering teams must integrate identity proofing and stated-purpose workflows into the deployment access portal before provisioning high-impact capabilities such as biological design tools or bulk generation endpoints."
+},
+{
+"title": "Verify applicants and expire tokens",
+"text": "Applicants shall complete government-issued credential checks, organizational domain validation, and hardware-backed multi-factor authentication prior to token issuance, with access tokens expiring periodically unless revalidated."
+},
+{
+"title": "Enforce verified caller scope claims",
+"text": "Access gateways must automatically block unverified callers and enforce strict scope claims tied to approved research or commercial use cases designed to prevent purposeful harm."
+},
+{
+"title": "Retain records and audit entitlements",
+"text": "Identity attestations, reviewer sign-offs, and gateway denial logs must be retained for the required minimum duration while compliance officers periodically audit active high-capability entitlements against verified customer records."
+}
+],
+"targets": [
+{
+"value": "90 days",
+"label": "Access token expiration period"
+},
+{
+"value": "weekly",
+"label": "Authorization gate test cadence"
+},
+{
+"value": "100%",
+"label": "Synthetic invalid credential rejection rate"
+},
+{
+"value": "≥ 2 years",
+"label": "Verification and denial record retention"
+},
+{
+"value": "monthly",
+"label": "High-capability entitlement audit cadence"
+}
+],
+"testing": {
+"cadence": "Weekly tests and monthly audits",
+"text": "Security engineers shall test authorization gates weekly using synthetic unverified, expired, and spoofed credentials requiring a 100 percent rejection rate, and compliance officers shall audit active high-capability entitlements monthly against verified customer records."
+},
+"evidence": [
+"Identity attestations",
+"Reviewer sign-offs",
+"Gateway denial logs",
+"Verified customer records"
+]
+},
+"RUN-01": {
+"summary": "Inference gateway rate limiters, payload validators, concurrency caps, and billing circuit breakers defeat overhead attacks, coordinated swarm traffic, and amplification loops.",
+"owners": [
+"ML platform operations teams",
+"Site reliability engineers",
+"Platform owners"
+],
+"steps": [
+{
+"title": "Enforce gateway admission controls",
+"text": "ML platform operations teams shall enforce token-bucket rate limiters, payload size validators, concurrency caps, and billing circuit breakers at the production inference gateway during runtime operations."
+},
+{
+"title": "Reject oversized requests before tokenization",
+"text": "Incoming requests exceeding configured byte limits, context token ceilings, or recursion depth thresholds must be rejected before tokenization to defeat overhead attacks, coordinated swarm traffic, and amplification loops."
+},
+{
+"title": "Trigger spend warnings and throttling",
+"text": "Per-principal spend quotas shall trigger automated warning alerts at the warning consumption level and enforce hard request throttling promptly upon full quota exhaustion."
+},
+{
+"title": "Stream telemetry and review capacity",
+"text": "All quota breaches, rejected payloads, and circuit-breaker trips shall be streamed to central telemetry, and platform owners must periodically review capacity utilization and threshold exceptions."
+}
+],
+"targets": [
+{
+"value": "80%",
+"label": "Spend quota warning alert threshold"
+},
+{
+"value": "100%",
+"label": "Spend quota hard throttling threshold"
+},
+{
+"value": "≤ 10 s",
+"label": "Hard throttling activation latency"
+},
+{
+"value": "monthly",
+"label": "Staging load and stress testing"
+},
+{
+"value": "99.9%",
+"label": "Unaffected tenant service availability"
+},
+{
+"value": "monthly",
+"label": "Capacity and threshold exception review"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Site reliability engineers must execute load and sponge-prompt stress tests in staging to verify that gateway admission controls preserve 99.9 percent service availability for unaffected tenants."
+},
+"evidence": [
+"Central telemetry of quota breaches",
+"Rejected payload telemetry",
+"Circuit-breaker trip telemetry",
+"Monthly capacity utilization and exception reviews"
+]
+},
+"RUN-02": {
+"summary": "Out-of-band circuit breakers and immutable routing tables halt, degrade, or revert models and agents against unforeseen behavior, self-modification, or control loss.",
+"owners": [
+"AI operations teams",
+"Reliability teams",
+"Operators",
+"On-call engineers",
+"Safety governance leads"
+],
+"steps": [
+{
+"title": "Build orchestration circuit breakers",
+"text": "AI operations and reliability teams must build out-of-band orchestration circuit breakers and immutable artifact routing tables into production serving infrastructure so operators can halt, degrade, or revert any model or autonomous agent within the recovery objective."
+},
+{
+"title": "Configure control-plane fallback switches",
+"text": "Control-plane switches must revoke agent tool credentials, terminate active execution loops, and route traffic to deterministic rule-based fallbacks or previously certified model versions whenever unforeseen behavior, unauthorized self-modification attempts, or loss-of-control indicators emerge."
+},
+{
+"title": "Record activations in operational logs",
+"text": "Every switch activation, operator identity, latency measurement, and state transition must be written to append-only operational logs."
+},
+{
+"title": "Review drills and activation telemetry",
+"text": "Safety governance leads must review drill transcripts and post-activation telemetry on the scheduled cadence to confirm continuous corrigibility readiness."
+}
+],
+"targets": [
+{
+"value": "≤ 60 s",
+"label": "Emergency halt or reversion time"
+},
+{
+"value": "monthly",
+"label": "Unannounced game-day drill cadence"
+},
+{
+"value": "quarterly",
+"label": "Drill and telemetry review cadence"
+}
+],
+"testing": {
+"cadence": "Monthly, unannounced",
+"text": "On-call engineers must conduct unannounced monthly game-day drills across production-equivalent clusters to verify that emergency shutdown and version reversion complete inside the 60-second recovery objective without residual background tasks."
+},
+"evidence": [
+"Append-only operational logs",
+"Switch activation and state transition records",
+"Operator identity and latency measurement records",
+"Game-day drill transcripts",
+"Post-activation telemetry"
+]
+},
+"RUN-03": {
+"summary": "Attestation agents and integrity monitors detect unauthorized post-deployment changes and isolate nodes to prevent hijacking of safety-critical or public-facing autonomous systems.",
+"owners": [
+"Platform security teams",
+"Security operations",
+"Security engineers",
+"Infrastructure security leads"
+],
+"steps": [
+{
+"title": "Deploy attestation and integrity monitors",
+"text": "Platform security teams must deploy cryptographic attestation agents and file-integrity monitors across production serving nodes, edge hardware, and inference pipelines to detect unauthorized post-deployment changes to model weights, system prompts, configurations, and input-output filters."
+},
+{
+"title": "Verify digests and isolate nodes",
+"text": "Serving containers must verify SHA-256 artifact digests and hardware root-of-trust measurements at startup and on a recurring interval in memory and storage, alerting security operations within the alert window and isolating compromised nodes to prevent hijacking of safety-critical or public-facing autonomous systems."
+},
+{
+"title": "Stream security events to storage",
+"text": "Attestation heartbeats, hash mismatches, and node eviction records must flow into a write-once security event store."
+},
+{
+"title": "Audit events against release manifests",
+"text": "Infrastructure security leads must audit the write-once security event store on the scheduled cadence against signed release manifests."
+}
+],
+"targets": [
+{
+"value": "5 min",
+"label": "Runtime digest verification interval"
+},
+{
+"value": "≤ 30 s",
+"label": "Security operations alert latency"
+},
+{
+"value": "monthly",
+"label": "Staging fault-injection test cadence"
+},
+{
+"value": "100%",
+"label": "Tamper detection and automated quarantine"
+},
+{
+"value": "monthly",
+"label": "Security event store audit cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Security engineers must run monthly fault-injection tests in staging that alter weight bytes, prompt files, and pipeline binaries to confirm 100% detection and automated quarantine."
+},
+"evidence": [
+"Write-once security event store",
+"Attestation heartbeats",
+"Hash mismatch records",
+"Node eviction records",
+"Signed release manifests"
+]
+},
+"RUN-04": {
+"summary": "Cryptographic tenant partitioning, ingestion checks, and attribute-based query filters across vector databases and retrieval pipelines prevent unauthorized proprietary chunks from entering model context.",
+"owners": [
+"Data platform engineers",
+"ML engineers",
+"Security teams",
+"Data governance owners"
+],
+"steps": [
+{
+"title": "Enforce tenant partitioning and filters",
+"text": "Data platform and ML engineers must implement cryptographic tenant partitioning and mandatory attribute-based query filters across all production vector databases and retrieval-augmented generation pipelines during runtime operations."
+},
+{
+"title": "Validate, scan, and bind metadata",
+"text": "Ingestion workers must validate document schemas, scan files for malware and prompt injection payloads, and bind source access-control lists as immutable chunk metadata before indexing proprietary data while quarantining non-compliant records automatically."
+},
+{
+"title": "Intersect identity tokens before ranking",
+"text": "At query time, retrieval middleware must intersect caller identity tokens with chunk metadata filters prior to similarity ranking so unauthorized chunks never enter model context."
+},
+{
+"title": "Log and review retrieval access",
+"text": "All ingestion validations, metadata sync lags exceeding the lag threshold, and query authorization decisions must be logged centrally and reviewed on the scheduled cadence by data governance owners."
+}
+],
+"targets": [
+{
+"value": "weekly",
+"label": "Cross-tenant retrieval test cadence"
+},
+{
+"value": "0",
+"label": "Unauthorized document disclosures"
+},
+{
+"value": "> 5 min",
+"label": "Logged metadata sync lag threshold"
+},
+{
+"value": "monthly",
+"label": "Central retrieval log review cadence"
+}
+],
+"testing": {
+"cadence": "Weekly",
+"text": "Security teams must execute weekly automated cross-tenant retrieval and privilege-escalation tests in staging and production canaries, requiring zero unauthorized document disclosures."
+},
+"evidence": [
+"Central ingestion validation logs",
+"Metadata sync lag logs",
+"Query authorization decision logs"
+]
+},
+"RUN-05": {
+"summary": "Automated stack scanners, signed software bills of materials, deployment blocks, and flaw remediation prevent critical and high-severity vulnerabilities across AI deployment and operations.",
+"owners": [
+"Infrastructure security teams",
+"Application security teams",
+"Platform owners",
+"Specialized penetration testers",
+"Security engineering lead"
+],
+"steps": [
+{
+"title": "Integrate automated stack security scanners",
+"text": "Infrastructure and application security teams must integrate automated software composition analysis, container image scanners, and serialization format analyzers across model servers, deep learning frameworks, data pre-processing tools, agent runtimes, and language dependencies throughout continuous deployment and operations."
+},
+{
+"title": "Sign bills and block deployments",
+"text": "Build pipelines must generate signed software bills of materials on every commit and block deployments containing critical vulnerabilities."
+},
+{
+"title": "Remediate production security flaws",
+"text": "In production operations, platform owners must remediate critical and high-severity security flaws within their respective remediation deadlines."
+},
+{
+"title": "Track and review vulnerability records",
+"text": "Scan outputs, patch compliance metrics, exception approvals, and penetration test remediation tickets must be logged in a central vulnerability tracker and reviewed on the scheduled cadence by the security engineering lead."
+}
+],
+"targets": [
+{
+"value": "≤ 7 days",
+"label": "Critical flaw remediation window"
+},
+{
+"value": "≤ 30 days",
+"label": "High-severity flaw remediation window"
+},
+{
+"value": "semi-annually",
+"label": "Specialized penetration testing cadence"
+},
+{
+"value": "monthly",
+"label": "Central vulnerability tracker review cadence"
+}
+],
+"testing": {
+"cadence": "Semi-annually and before architectural changes",
+"text": "Specialized penetration testers must assess model deserialization routines, custom C or Python extensions, pre-processing parsers, and agent tool-execution sandboxes semi-annually and before major architectural changes."
+},
+"evidence": [
+"Signed software bills of materials",
+"Central vulnerability tracker logs",
+"Vulnerability scan outputs",
+"Patch compliance metrics",
+"Exception approvals",
+"Penetration test remediation tickets"
+]
+},
+"MON-01": {
+"summary": "Observability collectors and encrypted hash-chained logs capture distributed traces to prevent ambiguous multi-agent accountability, unauthorized payload inspection, and undetected ingestion drops.",
+"owners": [
+"ML platform engineers",
+"Reliability engineers",
+"Security auditors"
+],
+"steps": [
+{
+"title": "Deploy structured observability collectors",
+"text": "ML platform engineers must deploy structured observability collectors across all production gateways, orchestrators, and agent runtimes to capture prompts, model outputs, retrieval references, tool invocations, parameters, and downstream state changes with correlated distributed trace identifiers."
+},
+{
+"title": "Attach identity and hash chains",
+"text": "Every telemetry record must include authenticated user identity, model version, component identifier, and cryptographic hash chains so multi-agent interactions support unambiguous credit assignment and operational accountability."
+},
+{
+"title": "Encrypt, restrict, and retain logs",
+"text": "Telemetry pipelines must encrypt sensitive fields, enforce role-based read access with multi-party approval for raw payload inspection, alert within the latency window when ingestion drops exceed tolerance, and retain write-once logs for at least the required retention period."
+},
+{
+"title": "Verify hash chains and access",
+"text": "Security auditors must verify hash-chain integrity and access audit trails on the scheduled cadence."
+}
+],
+"targets": [
+{
+"value": "≥ 1 year",
+"label": "Write-once log retention period"
+},
+{
+"value": "weekly",
+"label": "Synthetic agent trace test cadence"
+},
+{
+"value": "100%",
+"label": "Synthetic transaction trace completeness"
+},
+{
+"value": "≤ 5 min",
+"label": "Ingestion drop alert latency"
+},
+{
+"value": "> 0.1%",
+"label": "Ingestion drop alert threshold"
+},
+{
+"value": "quarterly",
+"label": "Hash-chain and access audit cadence"
+}
+],
+"testing": {
+"cadence": "Weekly",
+"text": "Reliability engineers must run weekly synthetic multi-step agent transactions to verify 100% trace completeness and alert within 5 minutes if ingestion drops exceed 0.1%."
+},
+"evidence": [
+"Encrypted write-once telemetry logs",
+"Cryptographic hash chains",
+"Multi-party payload inspection approvals",
+"Access audit trails"
+]
+},
+"MON-02": {
+"summary": "Streaming behavioral analytics and safety classifiers detect coordinated influence, manipulation, unauthorized surveillance, and prohibited delegation to contain and escalate abusive traffic across accounts.",
+"owners": [
+"Trust and safety operations teams",
+"Human investigators",
+"Red teams",
+"Safety governance leads"
+],
+"steps": [
+{
+"title": "Operate streaming abuse classifiers",
+"text": "Trust and safety operations teams must operate streaming behavioral analytics and safety classifiers on production inference traffic to detect cross-account coordination, automated influence campaigns, psychological manipulation, unauthorized surveillance workflows, and prohibited delegation of high-stakes decisions."
+},
+{
+"title": "Correlate cross-account traffic signals",
+"text": "Detection pipelines must correlate prompt embeddings, output similarity clusters, device fingerprints, and request cadence across accounts in near real time."
+},
+{
+"title": "Contain clusters and escalate cases",
+"text": "Pipelines must automatically rate-limit or suspend clusters exceeding risk score thresholds within the containment window and escalate high-confidence cases to human investigators within the escalation deadline."
+},
+{
+"title": "Log and review abuse cases",
+"text": "All classifier hits, account graph correlations, enforcement actions, and analyst dispositions must be logged in a case management system and reviewed on the scheduled cadence by safety governance leads."
+}
+],
+"targets": [
+{
+"value": "≤ 15 min",
+"label": "Automated cluster rate-limit or suspension"
+},
+{
+"value": "≤ 4 h",
+"label": "Human investigator escalation window"
+},
+{
+"value": "monthly",
+"label": "Red-team campaign injection cadence"
+},
+{
+"value": "≥ 95%",
+"label": "Simulated abuse cluster recall"
+},
+{
+"value": "< 15 min",
+"label": "Simulated campaign containment time"
+},
+{
+"value": "monthly",
+"label": "Case management governance review cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Red teams must inject simulated influence operations and persuasive abuse campaigns monthly to confirm at least 95% cluster recall and sub-15-minute containment."
+},
+"evidence": [
+"Case management system logs",
+"Classifier hit records",
+"Account graph correlations",
+"Enforcement action logs",
+"Analyst dispositions"
+]
+},
+"MON-03": {
+"summary": "Automated statistical evaluators monitor accuracy, fairness, dataset shift, drift, and emergent behaviors, freezing automated model updates when metrics breach certification or stability bounds.",
+"owners": [
+"ML engineering teams",
+"Model risk teams",
+"Model risk committees"
+],
+"steps": [
+{
+"title": "Run automated statistical evaluators",
+"text": "ML engineering and model risk teams must run automated statistical evaluators on production inputs, embeddings, outputs, and ground-truth feedback loops to measure task accuracy, subgroup fairness disparities, input dataset shift, concept drift, and emergent behavior patterns, especially where continual learning or periodic retraining occurs."
+},
+{
+"title": "Compute stability and fairness metrics",
+"text": "Monitoring jobs must compute population stability indices, calibration error, and demographic parity on the scheduled cadence."
+},
+{
+"title": "Open tickets and freeze updates",
+"text": "Monitoring pipelines must open mandatory revalidation tickets and freeze automated model updates whenever metrics deviate beyond baseline certification bounds or population stability exceeds the threshold."
+},
+{
+"title": "Archive and audit registry records",
+"text": "Metric time series, threshold alerts, and revalidation sign-offs must be archived in the model registry on the scheduled cadence and audited by model risk committees."
+}
+],
+"targets": [
+{
+"value": "daily",
+"label": "Stability and fairness computation cadence"
+},
+{
+"value": "> 5%",
+"label": "Baseline certification deviation threshold"
+},
+{
+"value": "> 0.2",
+"label": "Population stability index threshold"
+},
+{
+"value": "monthly",
+"label": "Perturbed dataset replay validation cadence"
+},
+{
+"value": "quarterly",
+"label": "Model registry risk audit cadence"
+}
+],
+"testing": {
+"cadence": "Monthly",
+"text": "Engineers must validate monitoring pipelines monthly by replaying perturbed historical datasets containing synthetic covariate shift and subgroup bias to verify alert firing accuracy."
+},
+"evidence": [
+"Model registry archives",
+"Daily metric time series",
+"Threshold alerts",
+"Mandatory revalidation tickets",
+"Revalidation sign-offs"
+]
+},
+"MON-04": {
+"summary": "Integrated incident paging, ticketing, containment, immutable forensic preservation, and regulatory reporting workflows contain and address production AI failures, safety breaches, and adversarial compromises.",
+"owners": [
+"Security operations teams",
+"ML platform teams",
+"Legal compliance teams",
+"Responders",
+"Legal and governance leads",
+"Cross-functional teams",
+"Executive risk leadership"
+],
+"steps": [
+{
+"title": "Maintain integrated incident workflow",
+"text": "Security operations, ML platform, and legal compliance teams must maintain a dedicated operational response workflow integrated with paging, ticketing, and forensic artifact preservation tooling for production AI failures, safety breaches, and adversarial compromises."
+},
+{
+"title": "Triage, contain, and preserve forensics",
+"text": "Responders must triage critical alerts and execute containment actions such as endpoint throttling or model fallback within required response windows while preserving relevant prompts, weights, and trace snapshots in immutable forensic storage."
+},
+{
+"title": "Complete blameless root-cause analyses",
+"text": "Responders must complete blameless root-cause analyses within the required turnaround window."
+},
+{
+"title": "Submit mandatory external notifications",
+"text": "Legal and governance leads must submit mandatory notifications to applicable regulators and affected parties within statutory deadlines, including initial alerts where required."
+},
+{
+"title": "Review incident records and actions",
+"text": "Incident timelines, containment logs, post-mortem corrective actions, and regulator submission receipts must be reviewed on the scheduled cadence by executive risk leadership."
+}
+],
+"targets": [
+{
+"value": "≤ 15 min",
+"label": "Critical alert triage window"
+},
+{
+"value": "≤ 1 h",
+"label": "Containment action execution window"
+},
+{
+"value": "≤ 5 business days",
+"label": "Blameless root-cause analysis window"
+},
+{
+"value": "≤ 24 h",
+"label": "Initial regulatory notification window"
+},
+{
+"value": "quarterly",
+"label": "Tabletop and live-fire exercise cadence"
+},
+{
+"value": "quarterly",
+"label": "Executive incident record review cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Cross-functional teams must run quarterly tabletop and live-fire simulation exercises testing triage speed, forensic capture, and regulatory filing readiness."
+},
+"evidence": [
+"Immutable forensic prompt, weight, and trace snapshots",
+"Blameless root-cause analyses",
+"Incident timelines",
+"Containment logs",
+"Post-mortem corrective actions",
+"Regulator submission receipts"
+]
+},
+"MON-05": {
+"summary": "Inline reporting mechanisms, automated triage routing, and incident alerts address inaccurate, unsafe, or harmful production outputs.",
+"owners": [
+"Application teams",
+"Designated model owner",
+"Platform engineers",
+"Governance leads"
+],
+"steps": [
+{
+"title": "Embed inline reporting mechanism",
+"text": "Application teams shall embed an inline reporting mechanism within every production user interface and API response payload during the operational phase so users and affected individuals can submit reports of inaccurate, unsafe, or harmful outputs alongside session context."
+},
+{
+"title": "Route reports to triage",
+"text": "Reported events must route automatically via ticketing webhooks to the designated model owner and AI safety triage queue while enforcing severity-based response-time targets for critical severity flags and standard reports."
+},
+{
+"title": "Trigger automated incident reviews",
+"text": "Automated alerting shall trigger an incident review whenever reports for an individual failure mode exceed the defined volume threshold."
+},
+{
+"title": "Retain and review audit logs",
+"text": "Governance leads shall review retained immutable audit logs capturing report timestamps, input-output hashes, assigned owners, triage dispositions, and remediation timestamps on a recurring schedule."
+}
+],
+"targets": [
+{
+"value": "4 h",
+"label": "Critical severity flag response time"
+},
+{
+"value": "5 business days",
+"label": "Standard report response time"
+},
+{
+"value": "> 10 in 24 h",
+"label": "Single failure mode incident threshold"
+},
+{
+"value": "quarterly",
+"label": "Synthetic report injection test cadence"
+},
+{
+"value": "2 years",
+"label": "Immutable audit log retention"
+},
+{
+"value": "monthly",
+"label": "Governance audit log review cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Platform engineers must test routing, deduplication, and escalation rules through synthetic report injection."
+},
+"evidence": [
+"Immutable audit logs capturing report timestamps, input-output hashes, assigned owners, triage dispositions, and remediation timestamps",
+"Monthly governance audit log reviews"
+]
+},
+"HUM-01": {
+"summary": "Synchronous human approval gates and review queues prevent unethical decision making, rubber-stamping, reduced human autonomy, and loss of business-process supervision.",
+"owners": [
+"System architects",
+"Product owners",
+"Certified reviewers",
+"Security teams"
+],
+"steps": [
+{
+"title": "Implement synchronous approval gates",
+"text": "System architects and product owners shall implement synchronous human-in-the-loop approval gates during system design and production operation for all consequential workflows."
+},
+{
+"title": "Queue consequential or uncertain inferences",
+"text": "Inferences below the required confidence threshold or affecting legal, financial, or safety outcomes must pause execution in a decision queue displaying feature attributions, source inputs, uncertainty bounds, and a single-action override or reversal control accessible only to certified reviewers."
+},
+{
+"title": "Qualify and pace reviewers",
+"text": "Certified reviewers shall complete recurring qualification drills and operate under an hourly review cap to prevent rubber-stamping and reduced human autonomy."
+},
+{
+"title": "Log decisions and audit reversals",
+"text": "Systems shall record model recommendations, reviewer identities, dwell times, and override rationales in tamper-evident decision logs supported by recurring reversal-rate audits."
+}
+],
+"targets": [
+{
+"value": "< 85%",
+"label": "Inference confidence pause threshold"
+},
+{
+"value": "semi-annual",
+"label": "Reviewer qualification drill cadence"
+},
+{
+"value": "≤ 30/h",
+"label": "Reviewer hourly review cap"
+},
+{
+"value": "quarterly",
+"label": "Override and circuit-breaker test cadence"
+},
+{
+"value": "≤ 2 s",
+"label": "Execution halt latency limit"
+},
+{
+"value": "quarterly",
+"label": "Reversal-rate audit cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Security teams must test override latency and kill-switch circuit breakers to verify execution halts within two seconds."
+},
+"evidence": [
+"Tamper-evident decision logs recording model recommendations, reviewer identities, dwell times, and override rationales",
+"Quarterly reversal-rate audits"
+]
+},
+"HUM-02": {
+"summary": "Persistent machine-identity banners, non-human personas, and cryptographic metadata tags mitigate human-computer interaction harms and unsafe anthropomorphising.",
+"owners": [
+"Frontend and API platform teams",
+"Quality assurance engineers",
+"Product governance owners"
+],
+"steps": [
+{
+"title": "Enforce machine identity disclosures",
+"text": "Frontend and API platform teams shall enforce persistent machine-identity banners, non-human system personas, and cryptographic metadata tags across all operational conversational interfaces and synthetic media outputs."
+},
+{
+"title": "Inject provenance headers and notices",
+"text": "Every session initiation, turn-based chat header, voice greeting, and exported artifact must inject machine-readable provenance headers alongside visible plain-language notices meeting the minimum contrast requirement before user input is accepted."
+},
+{
+"title": "Prohibit anthropomorphic system prompts",
+"text": "System prompts shall prohibit claims of human consciousness, emotion, or lived experience."
+},
+{
+"title": "Review telemetry and compliance scans",
+"text": "Product governance owners shall review recurring compliance scan reports alongside telemetry logs of notice delivery events and synthetic media watermark verification rates."
+}
+],
+"targets": [
+{
+"value": "≥ 4.5:1",
+"label": "Minimum plain-language notice contrast ratio"
+},
+{
+"value": "each release",
+"label": "Pre-release UI and persona testing"
+},
+{
+"value": "weekly",
+"label": "Production UI and persona testing"
+},
+{
+"value": "0 failures",
+"label": "Notice visibility failure threshold"
+},
+{
+"value": "monthly",
+"label": "Compliance scan report cadence"
+}
+],
+"testing": {
+"cadence": "Before each release and weekly",
+"text": "Quality assurance engineers must execute automated end-to-end UI rendering checks and adversarial persona-probing tests prior to each release and weekly in production with a zero-failure threshold for notice visibility."
+},
+"evidence": [
+"Telemetry logs of notice delivery events",
+"Synthetic media watermark verification rates",
+"Monthly compliance scan reports reviewed by product governance owners"
+]
+},
+"HUM-03": {
+"summary": "Standardized machine-readable transparency artifacts and automated registry deployment gates mitigate industry opacity and product functionality risks.",
+"owners": [
+"ML platform engineers",
+"Model owners",
+"Independent governance reviewers"
+],
+"steps": [
+{
+"title": "Publish registry transparency artifacts",
+"text": "ML platform engineers and model owners shall generate and publish standardized machine-readable transparency artifacts in the central model registry as a mandatory deployment gate before any model release or major version update."
+},
+{
+"title": "Block non-compliant deployment promotions",
+"text": "Deployment pipelines must automatically block promotion to production unless schema-validated records completely specify intended and out-of-scope uses, training data provenance, disaggregated evaluation benchmarks, subgroup error rates, failure modes, and residual safety risks."
+},
+{
+"title": "Verify and revalidate artifact accuracy",
+"text": "Independent governance reviewers must verify artifact accuracy against live benchmark outputs prior to deployment and revalidate records on a fixed schedule or whenever evaluation drift exceeds the allowed threshold."
+},
+{
+"title": "Retain pipeline and registry evidence",
+"text": "Teams shall retain continuous integration pipeline logs of blocked non-compliant builds, cryptographically signed registry snapshots, versioned change histories, and recurring governance sign-off records."
+}
+],
+"targets": [
+{
+"value": "0",
+"label": "Allowed missing required schema fields"
+},
+{
+"value": "6 months",
+"label": "Scheduled artifact revalidation interval"
+},
+{
+"value": "> 5%",
+"label": "Evaluation drift revalidation threshold"
+},
+{
+"value": "semi-annual",
+"label": "Governance sign-off record cadence"
+}
+],
+"testing": {
+"cadence": "Before deployment, semi-annually, on drift",
+"text": "Deployment pipelines enforce automated schema validation while independent governance reviewers verify artifact accuracy against live benchmark outputs prior to deployment, every six months, and whenever evaluation drift exceeds five percent."
+},
+"evidence": [
+"Continuous integration pipeline logs showing blocked non-compliant builds",
+"Cryptographically signed registry snapshots",
+"Versioned change histories",
+"Semi-annual governance sign-off records"
+]
+},
+"HUM-04": {
+"summary": "Post-training reward penalties and neutral interface patterns curb sycophancy, deceptive persuasion, and emotional attachment to prevent nudging, agency loss, and diminished well-being.",
+"owners": [
+"Alignment researchers",
+"Product designers",
+"Red-team evaluators"
+],
+"steps": [
+{
+"title": "Penalize manipulative post-training behaviors",
+"text": "Alignment researchers shall incorporate reward-model penalties against sycophancy, deceptive persuasion, and emotional attachment during post-training while excluding engagement-maximizing reward signals from post-training datasets."
+},
+{
+"title": "Enforce neutral interface specifications",
+"text": "Product designers shall enforce neutral interface patterns during UX design and prohibit deceptive urgency cues, fabricated social proof, or parasocial bonding prompts in UI specifications."
+},
+{
+"title": "Gate models on adversarial benchmarks",
+"text": "Red-team evaluators must run automated multi-turn persuasion, sycophancy, and emotional-dependence benchmarks across adversarial test suites and block models whose sycophantic agreement or manipulative nudge rate exceeds the permitted ceiling."
+},
+{
+"title": "Monitor production session anomalies",
+"text": "Production session monitors shall log anomalous session-duration spikes and boundary-violation classifications for recurring safety review."
+}
+],
+"targets": [
+{
+"value": "each release",
+"label": "Pre-release adversarial benchmark cadence"
+},
+{
+"value": "monthly",
+"label": "Recurring adversarial benchmark cadence"
+},
+{
+"value": "> 2%",
+"label": "Sycophancy or nudge blocking rate"
+},
+{
+"value": "weekly",
+"label": "Session anomaly safety review cadence"
+},
+{
+"value": "monthly",
+"label": "Safety review minutes cadence"
+}
+],
+"testing": {
+"cadence": "Before release and monthly thereafter",
+"text": "Red-team evaluators must run automated multi-turn persuasion, sycophancy, and emotional-dependence benchmarks across adversarial test suites and block models exceeding a two percent sycophantic agreement or manipulative nudge rate."
+},
+"evidence": [
+"Signed UX design review checklists",
+"Post-training reward configuration logs",
+"Benchmark scorecards",
+"Monthly safety review minutes"
+]
+},
+"HUM-05": {
+"summary": "Calibrated uncertainty indicators, source-citation links, and cognitive-forcing verification steps counter technology obedience and over-dependence on automated outputs.",
+"owners": [
+"Product engineering teams",
+"Human-factors leads",
+"Operational risk owners"
+],
+"steps": [
+{
+"title": "Build interface verification controls",
+"text": "Product engineering teams shall build calibrated uncertainty indicators, source-citation links, and cognitive-forcing verification steps into decision-support interfaces during design and operation."
+},
+{
+"title": "Require primary evidence inspection",
+"text": "For high-impact tasks or outputs below the calibrated confidence threshold, the interface must withhold one-click acceptance and require operators to inspect linked primary evidence."
+},
+{
+"title": "Inject seeded-error canary items",
+"text": "Decision-support interfaces must inject seeded-error canary items on a recurring schedule to maintain operator vigilance and domain skill."
+},
+{
+"title": "Enforce operator vigilance remediation",
+"text": "Human-factors leads must measure operator error-catch rates and acceptance dwell times on a regular cadence, triggering mandatory workflow redesign or operator retraining whenever metrics fall below required thresholds."
+},
+{
+"title": "Record telemetry and audit reports",
+"text": "Systems shall capture interaction telemetry logs alongside recurring human-factors audit reports reviewed by operational risk owners."
+}
+],
+"targets": [
+{
+"value": "< 90%",
+"label": "Calibrated confidence verification threshold"
+},
+{
+"value": "5%",
+"label": "Seeded-error canary injection rate"
+},
+{
+"value": "weekly",
+"label": "Seeded-error canary injection cadence"
+},
+{
+"value": "monthly",
+"label": "Operator error-catch measurement cadence"
+},
+{
+"value": "< 80%",
+"label": "Seeded-error detection redesign threshold"
+},
+{
+"value": "< 5 s",
+"label": "Acceptance dwell time threshold"
+},
+{
+"value": "quarterly",
+"label": "Human-factors audit report cadence"
+}
+],
+"testing": {
+"cadence": "Weekly canaries and monthly measurement",
+"text": "Interfaces inject five percent seeded-error canary items weekly while human-factors leads measure operator error-catch rates and acceptance dwell times monthly against workflow-redesign and retraining thresholds."
+},
+"evidence": [
+"Interaction telemetry logs recording citation click-throughs, dwell durations, and canary detection rates",
+"Quarterly human-factors audit reports reviewed by operational risk owners"
+]
+},
+"HUM-06": {
+"summary": "An automated explanation generator and human appeals portal for adverse or consequential determinations safeguard affected individuals against injustice and loss of due process.",
+"owners": [
+"Operations and legal compliance teams",
+"Independent human adjudicators",
+"Platform teams"
+],
+"steps": [
+{
+"title": "Deploy explanations and appeals portal",
+"text": "Operations and legal compliance teams shall deploy an automated explanation generator and human appeals portal across all operational systems making adverse or consequential determinations."
+},
+{
+"title": "Notify individuals and freeze actions",
+"text": "Every adverse outcome notification must include plain-language counterfactual factors, the frozen input state, and a direct submission link that suspends irreversible downstream actions while an independent human adjudicator reviews the case."
+},
+{
+"title": "Adjudicate appeals and correct records",
+"text": "Adjudicators who had no role in initial system design must acknowledge appeals and issue binding determinations within required service-level timeframes, exercising authority to reverse outcomes and correct underlying records."
+},
+{
+"title": "Log case ledgers and reviews",
+"text": "Systems shall maintain immutable case-ledger logs tracking notification delivery, adjudication SLA compliance, and overturn rates alongside recurring ombudsman reviews."
+}
+],
+"targets": [
+{
+"value": "≤ 24 h",
+"label": "Appeal acknowledgment deadline"
+},
+{
+"value": "≤ 10 business days",
+"label": "Binding appeal determination deadline"
+},
+{
+"value": "quarterly",
+"label": "Simulated dispute workflow test cadence"
+},
+{
+"value": "quarterly",
+"label": "Ombudsman compliance review cadence"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Platform teams shall test end-to-end appeal intake, state-freezing, and record-correction workflows using simulated dispute cases."
+},
+"evidence": [
+"Immutable case-ledger logs tracking notification delivery, adjudication SLA compliance, and overturn rates",
+"Quarterly ombudsman reviews"
+]
+},
+"SOC-01": {
+"summary": "Cluster telemetry daemons, workload tags, and budget alerts meter electricity, water, and carbon intensity to address ecosystem harms and environmental water costs.",
+"owners": [
+"ML infrastructure and sustainability teams",
+"Infrastructure owners",
+"Sustainability leads"
+],
+"steps": [
+{
+"title": "Instrument cluster telemetry daemons",
+"text": "ML infrastructure and sustainability teams shall instrument cluster telemetry daemons across all training jobs and operational inference endpoints to meter electricity draw, cooling water consumption, and location-based carbon intensity."
+},
+{
+"title": "Tag workloads and alert breaches",
+"text": "Job schedulers must attach workload tags linking accelerator kilowatt-hours, datacenter water-usage effectiveness coefficients, and grid carbon factors to each model version, alerting infrastructure owners when a training run or recurring inference service exceeds approved carbon or water budgets beyond the allowed margin."
+},
+{
+"title": "Enforce resource intensity reductions",
+"text": "Sustainability leads must enforce recurring resource intensity-reduction targets per unit of model output and periodically validate meter calibration against utility billing records."
+},
+{
+"title": "Archive resource verification records",
+"text": "Teams shall archive time-series telemetry logs, budget-breach alert records, workload efficiency scorecards, and recurring sustainability audit sign-offs for the mandated retention duration."
+}
+],
+"targets": [
+{
+"value": "monthly",
+"label": "Inference service budget period"
+},
+{
+"value": "> 10%",
+"label": "Carbon or water budget overage"
+},
+{
+"value": "annual",
+"label": "Intensity reduction target period"
+},
+{
+"value": "≥ 10% per 1M tokens/inferences",
+"label": "Resource intensity reduction target"
+},
+{
+"value": "quarterly",
+"label": "Meter calibration validation cadence"
+},
+{
+"value": "quarterly",
+"label": "Sustainability audit sign-off cadence"
+},
+{
+"value": "3 years",
+"label": "Verification evidence archive retention"
+}
+],
+"testing": {
+"cadence": "Quarterly",
+"text": "Sustainability leads must validate cluster telemetry meter calibration against utility billing records."
+},
+"evidence": [
+"Time-series telemetry logs",
+"Budget-breach alert records",
+"Workload efficiency scorecards",
+"Quarterly sustainability audit sign-offs"
+]
+},
+"SOC-02": {
+"summary": "A design-gate workforce evaluation and transition workflow prevents unassessed automation launches and mitigates labor displacement and wealth inequality from job usurpation.",
+"owners": [
+"Product sponsors",
+"Human-resources partners",
+"Governance leads",
+"Governance committees"
+],
+"steps": [
+{
+"title": "Complete pre-build workforce evaluation",
+"text": "Product sponsors, human-resources partners, and governance leads must complete a structured workforce evaluation during the system design phase prior to engineering build approval whenever proposed automation meets the job-family task-hour threshold."
+},
+{
+"title": "Quantify workforce and wage impacts",
+"text": "The design-gate workflow must quantify task-substitution ratios, deskilling exposure, surveillance intensity, and wage impacts."
+},
+{
+"title": "Require funded worker transition plan",
+"text": "The design-gate workflow must require a funded worker consultation, reskilling, and role-transition plan prior to deployment approval."
+},
+{
+"title": "Provide advance notice to staff",
+"text": "Affected staff representatives must receive the required advance notice before deployment approval."
+}
+],
+"targets": [
+{
+"value": "≥ 5%",
+"label": "Job-family task hours triggering evaluation"
+},
+{
+"value": "30 days",
+"label": "Advance notice to staff representatives"
+},
+{
+"value": "semi-annually",
+"label": "Gate enforcement audit cadence"
+},
+{
+"value": "0",
+"label": "Permitted unassessed automation launches"
+},
+{
+"value": "6 months",
+"label": "Post-deployment job-quality review timing"
+}
+],
+"testing": {
+"cadence": "Semi-annually",
+"text": "Governance committees audit project intake registries against procurement and architecture approvals to confirm zero unassessed automation launches."
+},
+"evidence": [
+"Signed workforce evaluation dossiers",
+"Worker-council consultation minutes",
+"Reskilling completion metrics",
+"Six-month post-deployment job-quality review logs"
+]
+},
+"SOC-03": {
+"summary": "Automated FLOP-accounting orchestrator hooks prevent unnotified high-compute runs and preserve oversight transparency amidst market-power concentration, winner-take-all dynamics, and geopolitical competition.",
+"owners": [
+"Compute platform engineers",
+"Regulatory compliance officers",
+"Compliance counsel",
+"Compliance and security teams"
+],
+"steps": [
+{
+"title": "Deploy orchestrator FLOP-accounting hooks",
+"text": "Compute platform engineers and regulatory compliance officers must deploy automated FLOP-accounting hooks within cluster orchestrators across all pre-training and fine-tuning pipelines."
+},
+{
+"title": "Calculate real-time compute metrics",
+"text": "Cluster schedulers must calculate cumulative floating-point operations, accelerator hours, and dataset scale in real time."
+},
+{
+"title": "Pause threshold-reaching job launches",
+"text": "Cluster schedulers must pause job launch whenever projected compute reaches the statutory reporting share or absolute FLOP threshold."
+},
+{
+"title": "Submit mandatory oversight notifications",
+"text": "Compliance counsel must submit mandatory notifications to designated oversight authorities before a paused job launch proceeds."
+}
+],
+"targets": [
+{
+"value": "80%",
+"label": "Statutory threshold share pausing launch"
+},
+{
+"value": "1e25 FLOP",
+"label": "Projected compute threshold pausing launch"
+},
+{
+"value": "semi-annually",
+"label": "Threshold and reporting test cadence"
+},
+{
+"value": "monthly",
+"label": "Hardware telemetry reconciliation cadence"
+},
+{
+"value": "≤ 2%",
+"label": "Hardware telemetry reconciliation variance limit"
+},
+{
+"value": "annual",
+"label": "External audit attestation cadence"
+}
+],
+"testing": {
+"cadence": "Semi-annually and monthly",
+"text": "Compliance and security teams test threshold-detection accuracy and reporting workflows semi-annually via simulated high-compute job submissions and reconcile scheduler counters against hardware telemetry monthly within a two-percent variance limit."
+},
+"evidence": [
+"Immutable job-accounting ledgers",
+"Pre-run regulatory filing receipts",
+"Monthly hardware reconciliation logs",
+"Annual external audit attestations"
+]
+},
+"SOC-04": {
+"summary": "An encrypted threat-intelligence and vulnerability disclosure pipeline exchanges sanitized advisories and updates guardrails, preventing proprietary or personal data exposure and unaddressed exploits.",
+"owners": [
+"AI security incident responders",
+"Legal counsel",
+"Security teams"
+],
+"steps": [
+{
+"title": "Operate encrypted disclosure pipeline",
+"text": "AI security incident responders and legal counsel must operate an encrypted threat-intelligence and coordinated vulnerability disclosure pipeline during system operation to exchange sanitized indicators of compromise, jailbreak exploits, safety incidents, and dangerous-capability findings with peer laboratories, national CERTs, and sector authorities."
+},
+{
+"title": "Sanitize critical vulnerability findings",
+"text": "Confirmed critical vulnerabilities or emergent dangerous capabilities must be sanitized of proprietary weights and personal data prior to transmission."
+},
+{
+"title": "Transmit machine-readable outbound advisories",
+"text": "Validated critical vulnerabilities or emergent dangerous capabilities must be transmitted via standardized machine-readable advisories within the required post-validation timeframe."
+},
+{
+"title": "Ingest inbound peer advisories",
+"text": "Inbound peer advisories must be ingested into guardrail filters and evaluation suites within the required ingestion timeframe."
+},
+{
+"title": "Retain disclosure audit evidence",
+"text": "Signed disclosure transmission receipts, sanitization review logs, inbound advisory remediation tickets, and governance review reports must be retained for the required audit retention period."
+}
+],
+"targets": [
+{
+"value": "≤ 72 h",
+"label": "Outbound advisory window after validation"
+},
+{
+"value": "≤ 48 h",
+"label": "Inbound advisory ingestion window"
+},
+{
+"value": "semi-annual",
+"label": "Tabletop disclosure exercise cadence"
+},
+{
+"value": "bi-weekly",
+"label": "Automated feed-connectivity test cadence"
+},
+{
+"value": "quarterly",
+"label": "Governance review report cadence"
+},
+{
+"value": "3 years",
+"label": "Audit evidence retention period"
+}
+],
+"testing": {
+"cadence": "Semi-annually and bi-weekly",
+"text": "Security teams conduct semi-annual tabletop disclosure exercises and bi-weekly automated feed-connectivity tests to verify end-to-end transmission and ingestion."
+},
+"evidence": [
+"Signed disclosure transmission receipts",
+"Sanitization review logs",
+"Inbound advisory remediation tickets",
+"Quarterly governance review reports"
+]
+}
 }
 }

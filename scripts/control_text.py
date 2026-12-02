@@ -9,7 +9,11 @@ Runs on the host (opencode is a host CLI). Stdlib only:
 Generated batches are cached in data/control-text-cache/ so reruns only fill gaps.
 Each catalog control in data/controls.json also gets an implementation paragraph, written the same way.
 
-Writes data/control-text.json: {"model", "generated", "texts": {uid: {"text", "source": "2024" | "llm"}}, "controls": {id: text}}.
+Each control paragraph is then split into display fields (summary, owners, steps, targets, testing, evidence)
+using only what the paragraph says.
+
+Writes data/control-text.json: {"model", "generated", "texts": {uid: {"text", "source": "2024" | "llm"}},
+"controls": {id: text}, "control_specs": {id: {summary, owners, steps, targets, testing, evidence}}}.
 """
 
 import argparse
@@ -64,6 +68,46 @@ CONTROLS
 
 Output format: {{"<control id>": "<paragraph>", ...}}"""
 
+SPEC_PROMPT = """Restructure each control requirement below into display fields for a control page. Use only what the paragraph says: do not add, drop or soften requirements, owners, numbers or evidence.
+
+Fields:
+- "summary": one sentence of at most 24 words saying what is built and what it prevents.
+- "owners": the teams or roles named as responsible, as short noun phrases in sentence case.
+- "steps": 3 to 5 implementation steps in order, each {{"title": 2 to 5 words in sentence case, "text": one sentence}}. Put thresholds and numbers in "targets" instead of repeating them here.
+- "targets": every measurable value in the paragraph, each {{"value": the figure written compactly with digits and units, like "50 ms", "< 1%", "≥ 98%", "0.85", "5 in 24 h", "10%", "10 business days", "weekly", "label": what it measures, at most 6 words, in sentence case}}. Empty list if there are none.
+- "testing": {{"cadence": when it is tested, at most 6 words, "text": one sentence on how it is tested}}.
+- "evidence": the records kept as audit evidence, each a short noun phrase in sentence case.
+
+Plain text in every field: no markdown, no trailing periods on labels and titles. Do not use any tools. Output a single JSON object and nothing else, mapping each control id to its object.
+
+CONTROLS
+{controls}
+
+Output format: {{"<control id>": {{"summary": "...", "owners": [...], "steps": [...], "targets": [...], "testing": {{...}}, "evidence": [...]}}, ...}}"""
+
+
+def clean_text(v):
+    v = re.sub(r"\s+", " ", v).strip() if isinstance(v, str) else None
+    return v if v and len(v.split()) >= 30 else None
+
+
+def clean_spec(v):
+    """Keep a spec only when every field has the expected shape."""
+    try:
+        s = lambda x: re.sub(r"\s+", " ", str(x)).strip()
+        out = {
+            "summary": s(v["summary"]),
+            "owners": [s(o) for o in v["owners"] if s(o)],
+            "steps": [{"title": s(x["title"]).rstrip("."), "text": s(x["text"])} for x in v["steps"]],
+            "targets": [{"value": s(x["value"]), "label": s(x["label"]).rstrip(".")} for x in v.get("targets", [])],
+            "testing": {"cadence": s(v["testing"]["cadence"]).rstrip("."), "text": s(v["testing"]["text"])},
+            "evidence": [s(e).rstrip(".") for e in v["evidence"] if s(e)],
+        }
+    except (KeyError, TypeError):
+        return None
+    return out if out["summary"] and out["owners"] and 2 <= len(out["steps"]) <= 6 and out["evidence"] else None
+
+
 norm = lambda s: re.sub(r"\W+", " ", (s or "").lower()).strip()
 
 
@@ -98,7 +142,7 @@ def extract_json(s):
     return json.loads(s[start : end + 1])
 
 
-def run_batch(model, prompt, want, path, tries=3):
+def run_batch(model, prompt, want, path, tries=3, accept=clean_text):
     last = None
     for attempt in range(tries):
         with tempfile.TemporaryDirectory() as tmp:
@@ -108,7 +152,7 @@ def run_batch(model, prompt, want, path, tries=3):
             except Exception as e:  # noqa: BLE001
                 last = e
                 continue
-        got = {k: re.sub(r"\s+", " ", v).strip() for k, v in data.items() if k in want and isinstance(v, str) and len(v.split()) >= 30}
+        got = {k: c for k, v in data.items() if k in want and (c := accept(v)) is not None}
         missing = want - got.keys()
         if not missing or attempt == tries - 1:
             with open(path, "w", encoding="utf-8") as f:
@@ -199,16 +243,43 @@ def main():
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 ctexts.update(json.load(f))
+    # split each control paragraph into display fields, 8 controls per batch
+    spec_jobs, spaths = [], []
+    for i in range(0, len(cids), 8):
+        b = [c for c in cids[i : i + 8] if c in ctexts]
+        prompt = SPEC_PROMPT.format(controls="\n\n".join(f"{c} | {ctl[c]['name']} | {ctexts[c]}" for c in b))
+        h = hashlib.sha1((args.model + prompt).encode()).hexdigest()[:12]
+        path = os.path.join(CACHE, f"s-{h}.json")
+        spaths.append(path)
+        if not os.path.exists(path):
+            spec_jobs.append((prompt, set(b), path))
+    print(f"{len(spaths)} spec batches, {len(spec_jobs)} to run", flush=True)
+    with cf.ThreadPoolExecutor(args.workers) as ex:
+        futs = [ex.submit(run_batch, args.model, p, w, path, 3, clean_spec) for p, w, path in spec_jobs]
+        for i, fut in enumerate(cf.as_completed(futs), 1):
+            try:
+                ok, miss = fut.result()
+                print(f"[spec {i}/{len(spec_jobs)}] {ok} written, {miss} missing", flush=True)
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                print(f"[spec {i}/{len(spec_jobs)}] FAILED {e}", flush=True)
+    specs = {}
+    for path in spaths:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                specs.update(json.load(f))
+
     order = {u: i for i, (u, _) in enumerate(risks)}
     out = {
         "model": args.model,
         "generated": datetime.date.today().isoformat(),
         "texts": dict(sorted(texts.items(), key=lambda kv: order.get(kv[0], 1e9))),
         "controls": {c: ctexts[c] for c in cids if c in ctexts},
+        "control_specs": {c: specs[c] for c in cids if c in specs},
     }
     with open(os.path.join(ROOT, "data", "control-text.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=0, ensure_ascii=False)
-    print(f"{len(texts)}/{len(risks)} risks and {len(out['controls'])}/{len(cids)} controls have text; {failed} batches failed", flush=True)
+    print(f"{len(texts)}/{len(risks)} risks, {len(out['controls'])}/{len(cids)} controls and {len(out['control_specs'])} specs; {failed} batches failed", flush=True)
     raise SystemExit(1 if failed else 0)
 
 
