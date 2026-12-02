@@ -66,3 +66,48 @@ body {
 .pill[style*="background-color: white"] {
 	border: 1px solid #ccc;
 }
+
+/* technical control text: one requirement per line */
+.req {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 7px;
+	line-height: 1.5;
+}
+.req > li {
+	position: relative;
+	padding-left: 18px;
+}
+.req > li::before {
+	content: "";
+	position: absolute;
+	left: 3px;
+	top: 0.62em;
+	width: 6px;
+	height: 6px;
+	border-radius: 2px;
+	background: var(--muted, #898781);
+}
+.req b {
+	font-weight: 600;
+}
+.req .k {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	padding: 0 5px;
+	border-radius: 4px;
+	background: var(--hover, rgba(0, 0, 0, 0.06));
+}
+.req ol {
+	margin: 6px 0 2px;
+	padding-left: 20px;
+	display: grid;
+	gap: 4px;
+}
+.req ol li::marker {
+	color: var(--muted, #898781);
+	font-variant-numeric: tabular-nums;
+}

@@ -4,9 +4,10 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>AI Risk Repository</title>
-		<link rel="stylesheet" href="shared.css?v=7" />
+		<link rel="stylesheet" href="shared.css?v=8" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-		<script src="shared.js?v=7"></script>
+		<script src="ctext.js?v=1"></script>
+		<script src="shared.js?v=8"></script>
 		<link rel="stylesheet" href="navigator-home.css?v=8" />
 		<script src="navigator-home.js?v=5"></script>
 		<style>
@@ -591,12 +592,12 @@
 					risk: (r) => `<h2>${swRisk(r)}<span>${esc(r.name)}</span></h2>
 						<div class="meta"><a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.entity)}</span><span>${esc(r.intent)}</span><span>${esc(r.timing)}</span></div>
 						${r.description ? `<p>${esc(r.description)}</p>` : ""}
-						${r.controlText ? `<div class="ctext"><h3>Technical control</h3><p>${esc(r.controlText)}</p></div>` : ""}`,
+						${r.controlText ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(r.controlText)}</div>` : ""}`,
 					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
 						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.risks.length)} risks</span></div>`,
 					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
 						<p>${esc(c.objective)}</p>
-						${c.text ? `<div class="ctext"><h3>Technical control</h3><p>${esc(c.text)}</p></div>` : ""}`,
+						${c.text ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(c.text)}</div>` : ""}`,
 					item: (it) => `<h2>${swFw}<span>${esc(itemName(it))}</span></h2>
 						<div class="meta"><a href="${esc(catalog.frameworks[it.fw].url)}" target="_blank" rel="noopener">${esc(FW_LABEL[it.fw])}</a><span>${fmt(it.controls.length)} controls</span><span>${fmt(risksOfItem(it).length)} risks</span></div>`,
 					paper: (p) => `<h2><span>${esc(p.ref)}</span></h2>

@@ -108,7 +108,7 @@ function formatChildRow(d) {
             <dt>Description:</dt>
             <dd>${d[10] || "N/A"}</dd>
 			<dt>Technical control:</dt>
-            <dd>${escapeHtml(globalText[d.uid]?.text) || "N/A"}</dd>
+            <dd>${formatControlText(globalText[d.uid]?.text) || "N/A"}</dd>
 			<dt>Mapped controls:</dt>
             <dd>${formatControls(d.uid)}</dd>
             <dt>Additional Evidence:</dt>

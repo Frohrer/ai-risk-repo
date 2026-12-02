@@ -177,7 +177,7 @@ const drawer = (() => {
 				<div class="meta"><span>${esc(r.paper.ref)}</span><span>${esc(r.level)}</span><span>${esc(r.subLabel)}</span></div>
 				${r.description ? `<p>${esc(r.description)}</p>` : ""}
 				<div class="chips"><span class="chip">${esc(r.entity)}</span><span class="chip">${esc(r.intent)}</span><span class="chip">${esc(r.timing)}</span></div>
-				${r.controlText ? `<details><summary>Technical control</summary><div>${esc(r.controlText)}</div></details>` : ""}
+				${r.controlText ? `<details class="ctl-text"><summary>Technical control</summary>${formatControlText(r.controlText)}</details>` : ""}
 				${r.controls.length ? `<div class="ctrls">${r.controls.map((c, i) => `<a class="ctrl${i ? "" : " primary"}" href="navigator.html#control/${c.id}" title="${esc(c.objective)}"><b>${c.id}</b> ${esc(c.name)}</a>`).join("")}</div>` : ""}
 			</article>`
 				)
