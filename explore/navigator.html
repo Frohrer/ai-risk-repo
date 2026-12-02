@@ -6,7 +6,6 @@
 		<title>AI Risk Repository</title>
 		<link rel="stylesheet" href="shared.css?v=5" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-		<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
 		<script src="shared.js?v=5"></script>
 		<style>
 			.finder {
@@ -86,7 +85,7 @@
 			/* start */
 			.cards {
 				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+				grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
 				gap: 16px;
 				max-width: 1000px;
 				padding-top: 16px;
@@ -102,9 +101,11 @@
 				padding: 18px;
 				transition: transform 0.12s, box-shadow 0.12s;
 			}
-			.pick:hover {
-				transform: translateY(-2px);
-				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+			@media (hover: hover) {
+				.pick:hover {
+					transform: translateY(-2px);
+					box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+				}
 			}
 			.pick svg {
 				width: 100%;
@@ -122,11 +123,17 @@
 			}
 
 			/* lists */
-			.blocks {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-				gap: 28px 32px;
-				align-items: start;
+			/* masonry: sections flow down columns and pack without row gaps */
+			.blocks,
+			.below {
+				columns: 320px;
+				column-gap: 36px;
+			}
+			.blocks > *,
+			.below > * {
+				display: block;
+				break-inside: avoid;
+				margin: 0 0 28px;
 			}
 			.sec h3,
 			.blocks summary {
@@ -255,64 +262,71 @@
 				margin: 0 0 12px;
 				max-width: 80ch;
 			}
-			.modebar {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				gap: 8px 16px;
-				margin: 16px 0 12px;
-			}
-			.viz {
-				overflow-x: auto;
-				margin-bottom: 28px;
-			}
-			.viz svg {
-				display: block;
-				font: 12px system-ui, -apple-system, "Segoe UI", sans-serif;
-			}
-			.viz svg text {
-				fill: var(--ink2);
-			}
-			.viz .lbl-strong {
-				fill: var(--ink);
-				font-weight: 600;
-			}
-			.viz .halo {
-				paint-order: stroke;
-				stroke: var(--bg);
-				stroke-width: 3px;
-				stroke-linejoin: round;
-			}
-			.viz a text:hover {
-				fill: var(--ink);
-				text-decoration: underline;
-			}
-			.viz .link {
-				fill: none;
-				transition: stroke-opacity 0.12s;
-			}
-			.viz .colhead {
-				fill: var(--muted);
-				font-size: 12px;
-			}
-			.viz .tnode circle {
-				cursor: pointer;
-			}
-			.viz .tlink {
-				fill: none;
-				stroke: var(--axis);
-			}
-			.below {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-				gap: 24px 32px;
-				align-items: start;
+			@media (min-width: 1800px) {
+				.page {
+					max-width: 1800px;
+				}
 			}
 			@media (max-width: 640px) {
-				.page,
+				.page {
+					padding: 4px 16px 40px;
+				}
+				.finder {
+					max-width: none;
+				}
 				.crumbs {
-					padding-left: 16px;
-					padding-right: 16px;
+					flex-wrap: nowrap;
+					overflow-x: auto;
+					white-space: nowrap;
+					padding: 0 16px 6px;
+					scrollbar-width: none;
+				}
+				.crumbs::-webkit-scrollbar {
+					display: none;
+				}
+				.crumbs a {
+					max-width: 180px;
+					flex: none;
+				}
+				.cards {
+					gap: 10px;
+					padding-top: 8px;
+				}
+				.pick {
+					display: grid;
+					grid-template-columns: 88px 1fr;
+					grid-template-rows: auto auto;
+					align-items: center;
+					gap: 2px 14px;
+					padding: 12px;
+				}
+				.pick svg {
+					grid-row: span 2;
+				}
+				.pick .t {
+					align-self: end;
+				}
+				.pick .n {
+					align-self: start;
+				}
+				.focus h2 {
+					font-size: 19px;
+				}
+				.blocks > *,
+				.below > * {
+					margin-bottom: 24px;
+				}
+				.item {
+					padding: 8px 6px;
+				}
+				.item .nm {
+					white-space: normal;
+					display: -webkit-box;
+					-webkit-line-clamp: 2;
+					-webkit-box-orient: vertical;
+				}
+				.blocks summary {
+					padding: 6px 0;
 				}
 			}
 		</style>
@@ -324,12 +338,6 @@
 			ui.chart.className = "";
 			const crumbsEl = Object.assign(document.createElement("nav"), { className: "crumbs" });
 			ui.chart.before(crumbsEl);
-			const MODE_KEY = "navigator.mode";
-			let mode = "chain";
-			try {
-				mode = localStorage.getItem(MODE_KEY) || "chain";
-			} catch {}
-
 			loadData().then((D) => {
 				const { risks, subs, subMap, papers, controls, controlMap, catalog } = D;
 				const riskMap = new Map(risks.map((r) => [r.id, r]));
@@ -495,135 +503,7 @@
 					return `<div class="page"><div class="blocks">${body}</div></div>`;
 				}
 
-				// ---------- detail heads, lists and graph models ----------
-				// chain columns always read Sub-domain -> Control -> Framework item; the focus sits in its own column
-				const COLS = {
-					risk: ["Risk", "Controls", "fw"],
-					sub: ["Sub-domain", "Controls", "fw"],
-					control: ["Sub-domains", "Control", "fw"],
-					item: ["Sub-domains", "Controls", "Framework item"],
-					paper: ["Source", "Sub-domains", "Controls"],
-				};
-				const node = (type, obj, col, value) => ({ key: `${type}:${type === "item" ? obj.fw + "|" + obj.id : obj.id ?? obj.code}`, type, obj, col, value });
-				// split each control's flow across its items in the chosen framework(s), keep the strongest items
-				function itemFlows(ctrlNodes, fw, cap = 16) {
-					const flows = [];
-					for (const cn of ctrlNodes) {
-						const its = itemsOf([cn.obj], fw === "all" ? null : fw);
-						for (const it of its) flows.push({ cn, it, v: cn.value / its.length });
-					}
-					const tot = d3.rollup(flows, (v) => d3.sum(v, (f) => f.v), (f) => f.it);
-					const keep = new Set([...tot].sort((a, b) => b[1] - a[1]).slice(0, cap).map((x) => x[0]));
-					const nodes = [...keep].map((it) => node("item", it, 2, tot.get(it)));
-					const byIt = new Map(nodes.map((n) => [n.obj, n]));
-					return { nodes, links: flows.filter((f) => keep.has(f.it)).map((f) => ({ source: f.cn.key, target: byIt.get(f.it).key, value: f.v })) };
-				}
-				const chainModel = {
-					risk(r, fw) {
-						const root = node("risk", r, 0, 1);
-						const cs = r.controls.map((c) => node("control", c, 1, 1));
-						const it = itemFlows(cs, fw);
-						return { nodes: [root, ...cs, ...it.nodes], links: [...cs.map((c) => ({ source: root.key, target: c.key, value: 1 })), ...it.links] };
-					},
-					sub(s, fw) {
-						const root = node("sub", s, 0, s.risks.length);
-						const cs = controlCounts(s.risks)
-							.slice(0, 12)
-							.map(([c, v]) => node("control", c, 1, v));
-						const it = itemFlows(cs, fw);
-						return { nodes: [root, ...cs, ...it.nodes], links: [...cs.map((c) => ({ source: root.key, target: c.key, value: c.value })), ...it.links] };
-					},
-					control(c, fw) {
-						const root = node("control", c, 1, c.risks.length);
-						const ss = subCounts(c.risks)
-							.slice(0, 14)
-							.map(([s, v]) => node("sub", s, 0, v));
-						root.value = d3.sum(ss, (s) => s.value);
-						const it = itemFlows([root], fw, 24);
-						return { nodes: [...ss, root, ...it.nodes], links: [...ss.map((s) => ({ source: s.key, target: root.key, value: s.value })), ...it.links] };
-					},
-					item(it) {
-						const root = node("item", it, 2, 0);
-						const cs = it.controls.map((c) => node("control", c, 1, 0));
-						const links = [];
-						const subTot = new Map();
-						for (const cn of cs)
-							for (const [s, v] of subCounts(cn.obj.risks)) {
-								links.push({ s, cn, v });
-								subTot.set(s, (subTot.get(s) || 0) + v);
-							}
-						const keep = new Set([...subTot].sort((a, b) => b[1] - a[1]).slice(0, 12).map((x) => x[0]));
-						const ss = [...keep].map((s) => node("sub", s, 0, subTot.get(s)));
-						const kept = links.filter((l) => keep.has(l.s));
-						for (const cn of cs) cn.value = d3.sum(kept.filter((l) => l.cn === cn), (l) => l.v);
-						return {
-							nodes: [...ss, ...cs.filter((c) => c.value), root],
-							links: [...kept.map((l) => ({ source: `sub:${l.s.code}`, target: l.cn.key, value: l.v })), ...cs.filter((c) => c.value).map((c) => ({ source: c.key, target: root.key, value: c.value }))],
-						};
-					},
-					paper(p) {
-						const root = node("paper", p, 0, p.risks.length);
-						const ss = subCounts(p.risks).map(([s, v]) => node("sub", s, 1, v));
-						const links = ss.map((s) => ({ source: root.key, target: s.key, value: s.value }));
-						const ctl = new Map();
-						for (const r of p.risks)
-							for (const c of r.controls) {
-								const k = `${r.sub}|${c.id}`;
-								ctl.set(k, (ctl.get(k) || 0) + 1 / r.controls.length);
-							}
-						const cTot = d3.rollup([...ctl], (v) => d3.sum(v, (x) => x[1]), (x) => x[0].split("|")[1]);
-						const keep = new Set([...cTot].sort((a, b) => b[1] - a[1]).slice(0, 14).map((x) => x[0]));
-						const cs = [...keep].map((id) => node("control", controlMap.get(id), 2, cTot.get(id)));
-						for (const [k, v] of ctl) {
-							const [sub, id] = k.split("|");
-							if (keep.has(id)) links.push({ source: `sub:${sub}`, target: `control:${id}`, value: v });
-						}
-						return { nodes: [root, ...ss, ...cs], links };
-					},
-				};
-
-				// tree: root -> groups -> children, collapsible
-				const T = (type, obj, children, extra = {}) => ({ type, obj, value: extra.value, _kids: extra._kids, children: children || null });
-				const G = (label, children) => ({ type: "group", label, children });
-				const treeModel = {
-					risk(r) {
-						return T("risk", r, [
-							G("Controls", r.controls.map((c) => T("control", c, null, { _kids: fwGroups([c]) }))),
-							G("Related risks", relatedRisks(r, 8).map((e) => T("risk", e.s))),
-						]);
-					},
-					sub(s) {
-						return T("sub", s, [
-							G(
-								"Controls",
-								controlCounts(s.risks)
-									.slice(0, 12)
-									.map(([c, v]) => T("control", c, null, { value: v, _kids: s.risks.filter((r) => r.controls.includes(c)).slice(0, 10).map((r) => T("risk", r)) }))
-							),
-						]);
-					},
-					control(c) {
-						return T("control", c, [
-							G(
-								"Sub-domains",
-								subCounts(c.risks).map(([s, v]) => T("sub", s, null, { value: v, _kids: c.risks.filter((r) => r.sub === s.code).slice(0, 10).map((r) => T("risk", r)) }))
-							),
-							G("Frameworks", fwGroups([c], true)),
-						]);
-					},
-					item(it) {
-						return T("item", it, [G("Controls", it.controls.map((c) => T("control", c, null, { value: c.risks.length, _kids: subCounts(c.risks).slice(0, 8).map(([s, v]) => T("sub", s, null, { value: v })) })))]);
-					},
-					paper(p) {
-						return T("paper", p, [G("Sub-domains", subCounts(p.risks).map(([s, v]) => T("sub", s, null, { value: v, _kids: p.risks.filter((r) => r.sub === s.code).map((r) => T("risk", r)) })))]);
-					},
-				};
-				function fwGroups(ctrls, open = false) {
-					return FW_ORDER.map((fw) => [fw, itemsOf(ctrls, fw)])
-						.filter(([, its]) => its.length)
-						.map(([fw, its]) => ({ type: "group", label: FW_LABEL[fw], children: open ? null : its.map((it) => T("item", it)), _kids: open ? its.map((it) => T("item", it)) : null }));
-				}
-
+				// ---------- detail pages ----------
 				const listsModel = {
 					risk(r) {
 						const rel = relatedRisks(r);
@@ -687,199 +567,6 @@
 						<p>${esc(p.title)}</p>`,
 				};
 
-				// ---------- chain (sankey) ----------
-				const nodeFill = (d) => (d.type === "risk" || d.type === "sub" ? dColor(d.obj.domain) : d.type === "control" ? "var(--ink2)" : d.type === "paper" ? "var(--muted)" : "var(--axis)");
-				const nodeLabel = (d) => (d.type === "item" ? itemName(d.obj) : d.type === "control" ? `${d.obj.id} ${d.obj.name}` : titleOf[d.type](d.obj));
-				function drawChain(el, f, fw) {
-					const model = chainModel[f.type](f.obj, fw);
-					const focusKey = node(f.type, f.obj).key;
-					const cols = COLS[f.type].map((c) => (c === "fw" ? (fw === "all" ? "Framework items" : FW_LABEL[fw]) : c));
-					const perCol = d3.max([0, 1, 2], (i) => model.nodes.filter((n) => n.col === i).length);
-					const W = Math.max(900, el.clientWidth);
-					const H = Math.max(320, perCol * 30);
-					const left = 230,
-						right = 250,
-						top = 28;
-					const sk = d3
-						.sankey()
-						.nodeId((d) => d.key)
-						.nodeAlign((d) => d.col)
-						.nodeWidth(12)
-						.nodePadding(10)
-						.nodeSort((a, b) => (a.type === "item" && b.type === "item" ? FW_ORDER.indexOf(a.obj.fw) - FW_ORDER.indexOf(b.obj.fw) || b.value - a.value : b.value - a.value))
-						.extent([
-							[left, top],
-							[W - right, H],
-						]);
-					const g = sk({ nodes: model.nodes.map((d) => ({ ...d })), links: model.links.map((d) => ({ ...d })) });
-					const svg = d3
-						.select(el)
-						.append("svg")
-						.attr("width", W)
-						.attr("height", H + 8);
-					const colX = [0, 1, 2].map((i) => d3.mean(g.nodes.filter((n) => n.col === i), (n) => n.x0) ?? left + ((W - left - right) * i) / 2);
-					svg.append("g")
-						.selectAll("text")
-						.data(cols)
-						.join("text")
-						.attr("class", "colhead")
-						.attr("x", (d, i) => colX[i] + 6)
-						.attr("y", 12)
-						.attr("text-anchor", (d, i) => (i === 0 ? "end" : "start"))
-						.attr("dx", (d, i) => (i === 0 ? 6 : 0))
-						.text((d) => d);
-					const link = svg
-						.append("g")
-						.selectAll("path")
-						.data(g.links)
-						.join("path")
-						.attr("class", "link")
-						.attr("d", d3.sankeyLinkHorizontal())
-						.attr("stroke", (d) => (d.source.type === "sub" || d.source.type === "risk" ? dColor(d.source.obj.domain) : "var(--muted)"))
-						.attr("stroke-opacity", (d) => (d.source.col === 0 ? 0.3 : 0.15))
-						.attr("stroke-width", (d) => Math.max(1, d.width));
-					const nd = svg
-						.append("g")
-						.selectAll("a")
-						.data(g.nodes)
-						.join("a")
-						.attr("href", (d) => hrefOf[d.type](d.obj));
-					nd.append("rect")
-						.attr("x", (d) => d.x0)
-						.attr("y", (d) => d.y0)
-						.attr("width", (d) => d.x1 - d.x0)
-						.attr("height", (d) => Math.max(2, d.y1 - d.y0))
-						.attr("rx", 3)
-						.attr("fill", nodeFill)
-						.attr("stroke", (d) => (d.key === focusKey ? "var(--ink)" : "none"))
-						.attr("stroke-width", 2);
-					nd.append("text")
-						.attr("class", (d) => (d.key === focusKey ? "halo lbl-strong" : "halo"))
-						.attr("x", (d) => (d.col === 0 ? d.x0 - 8 : d.x1 + 8))
-						.attr("y", (d) => (d.y0 + d.y1) / 2)
-						.attr("dy", "0.35em")
-						.attr("text-anchor", (d) => (d.col === 0 ? "end" : "start"))
-						.text((d) => trunc(nodeLabel(d), d.col === 1 ? 34 : 36));
-					const near = (d) => new Set(g.links.filter((l) => l.source === d || l.target === d).flatMap((l) => [l.source, l.target]));
-					nd.on("pointerenter.hl", (ev, d) => {
-						link.attr("stroke-opacity", (l) => (l.source === d || l.target === d ? 0.6 : 0.08));
-						const n = near(d);
-						nd.style("opacity", (o) => (n.has(o) || o === d ? 1 : 0.35));
-					}).on("pointerleave.hl", () => {
-						link.attr("stroke-opacity", (l) => (l.source.col === 0 ? 0.3 : 0.15));
-						nd.style("opacity", 1);
-					});
-					hover(nd, (d) => `<b>${esc(nodeLabel(d))}</b>${d.type === "control" ? `<div>${esc(d.obj.objective)}</div>` : ""}${d.type === "item" ? tipRow(null, FW_LABEL[d.obj.fw]) : ""}`);
-				}
-
-				// ---------- tree ----------
-				const treeLabel = (d) => {
-					const n = d.data;
-					const base = n.type === "group" ? n.label : n.type === "item" ? itemName(n.obj) : n.type === "control" ? `${n.obj.id} ${n.obj.name}` : titleOf[n.type](n.obj);
-					return n.value != null ? `${base}  ${fmt(n.value)}` : base;
-				};
-				function drawTree(el, f) {
-					const data = treeModel[f.type](f.obj);
-					// a lone group adds nothing: hang its children on the root
-					if (data.children?.length === 1 && data.children[0].type === "group") data.children = data.children[0].children;
-					const rootH = d3.hierarchy(data, (d) => d.children);
-					// remember hidden children
-					rootH.each((d) => {
-						if (d.data._kids && !d.children) d._kids = d.data._kids;
-					});
-					const W = Math.max(900, el.clientWidth);
-					const svg = d3.select(el).append("svg");
-					const g = svg.append("g");
-					const dx = 22,
-						dy = 300;
-					function expand(d) {
-						if (d._kids && !d.children) {
-							d.children = d._kids.map((k) => {
-								const h = d3.hierarchy(k, (x) => x.children);
-								h.each((x) => {
-									x.depth += d.depth + 1;
-									if (x.data._kids && !x.children) x._kids = x.data._kids;
-								});
-								h.parent = d;
-								return h;
-							});
-							d._kids = null;
-							d._open = d.children;
-						} else if (d._open && !d.children) d.children = d._open;
-						else if (d.children) {
-							d._open = d.children;
-							d.children = null;
-						}
-					}
-					function update() {
-						const layout = d3.tree().nodeSize([dx, dy]);
-						layout(rootH);
-						let x0 = Infinity,
-							x1 = -Infinity;
-						rootH.each((d) => ((x0 = Math.min(x0, d.x)), (x1 = Math.max(x1, d.x))));
-						const H = x1 - x0 + 40;
-						const depth = d3.max(rootH.descendants(), (d) => d.depth);
-						svg.attr("width", Math.max(W, 40 + (depth + 1) * dy)).attr("height", H);
-						g.attr("transform", `translate(24,${-x0 + 20})`);
-						g.selectAll("*").remove();
-						g.append("g")
-							.selectAll("path")
-							.data(rootH.links())
-							.join("path")
-							.attr("class", "tlink")
-							.attr(
-								"d",
-								d3
-									.linkHorizontal()
-									.x((d) => d.y)
-									.y((d) => d.x)
-							);
-						const nd = g
-							.append("g")
-							.selectAll("g")
-							.data(rootH.descendants())
-							.join("g")
-							.attr("class", "tnode")
-							.attr("transform", (d) => `translate(${d.y},${d.x})`);
-						const collapsible = (d) => d._kids || d._open || d.children;
-						nd.append("circle")
-							.attr("r", (d) => (d.depth === 0 ? 6 : 4.5))
-							.attr("fill", (d) => (d.children ? "var(--bg)" : collapsible(d) ? (d.data.type === "group" ? "var(--ink2)" : nodeFill(d.data)) : "var(--bg)"))
-							.attr("stroke", (d) => (d.data.type === "group" ? "var(--ink2)" : nodeFill(d.data)))
-							.attr("stroke-width", 2)
-							.on("click", (ev, d) => {
-								if (!collapsible(d) || d.depth === 0) return;
-								expand(d);
-								update();
-							});
-						nd.filter((d) => d.data.type === "group" || d.depth === 0)
-							.append("text")
-							.attr("class", (d) => (d.depth === 0 ? "halo lbl-strong" : "halo lbl-strong"))
-							.attr("x", 10)
-							.attr("dy", "0.35em")
-							.style("cursor", (d) => (d.depth ? "pointer" : null))
-							.text((d) => trunc(treeLabel(d), d.depth ? 44 : 34))
-							.on("click", (ev, d) => {
-								if (!d.depth) return;
-								expand(d);
-								update();
-							});
-						nd.filter((d) => d.data.type !== "group" && d.depth > 0)
-							.append("a")
-							.attr("href", (d) => hrefOf[d.data.type](d.data.obj))
-							.append("text")
-							.attr("class", "halo")
-							.attr("x", 10)
-							.attr("dy", "0.35em")
-							.text((d) => trunc(treeLabel(d), 44));
-						hover(
-							nd.filter((d) => d.data.type === "control"),
-							(d) => `<b>${esc(d.data.obj.id)} ${esc(d.data.obj.name)}</b><div>${esc(d.data.obj.objective)}</div>`
-						);
-					}
-					update();
-				}
-
 				// ---------- search ----------
 				const index = [
 					...risks.map((r) => ({ h: hrefOf.risk(r), t: r.name, k: r.paper.ref, s: `${r.name} ${r.id} ${r.paper.ref} ${r.category}`.toLowerCase(), w: 3 })),
@@ -928,7 +615,6 @@
 				});
 
 				// ---------- render ----------
-				let fw = "all";
 				let lastList = null;
 				const trail = [];
 				function crumbs(f) {
@@ -950,31 +636,7 @@
 					crumbsEl.innerHTML = parts.join(`<span class="sep">/</span>`);
 				}
 				function detail(f) {
-					const usesFw = mode === "chain" && ["risk", "sub", "control"].includes(f.type);
-					ui.chart.innerHTML = `<div class="page"><section class="focus">${head[f.type](f.obj)}</section><div class="modebar"></div><div class="viz"></div><div class="below"></div></div>`;
-					const bar = ui.chart.querySelector(".modebar");
-					segmented(bar, [["chain", "Chain"], ["tree", "Tree"], ["lists", "Lists"]], mode, (v) => {
-						mode = v;
-						try {
-							localStorage.setItem(MODE_KEY, v);
-						} catch {}
-						detail(f);
-					});
-					if (usesFw) {
-						const sel = document.createElement("select");
-						sel.className = "search";
-						sel.style.minWidth = "0";
-						sel.innerHTML = `<option value="all">All frameworks</option>` + FW_ORDER.map((k) => `<option value="${k}">${esc(FW_LABEL[k])}</option>`).join("");
-						sel.value = fw;
-						sel.onchange = () => ((fw = sel.value), detail(f));
-						bar.appendChild(sel);
-					}
-					const viz = ui.chart.querySelector(".viz");
-					const below = ui.chart.querySelector(".below");
-					if (mode === "chain") drawChain(viz, f, fw);
-					else if (mode === "tree") drawTree(viz, f);
-					else below.innerHTML = listsModel[f.type](f.obj).join("");
-					below.insertAdjacentHTML("beforeend", riskSection[f.type](f.obj));
+					ui.chart.innerHTML = `<div class="page"><section class="focus">${head[f.type](f.obj)}</section><div class="below">${listsModel[f.type](f.obj).join("")}${riskSection[f.type](f.obj)}</div></div>`;
 					ui.chart.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => drawer.open(...drawerSets[b.dataset.all])));
 				}
 				function render() {
