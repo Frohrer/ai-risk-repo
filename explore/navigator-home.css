@@ -8,15 +8,16 @@
 .nh .arr {
 	flex: none;
 	color: var(--muted);
-	transition: transform 0.3s var(--ease), color 0.15s var(--ease);
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s;
 }
 
-/* hero: search; above the animated rows (their transforms create stacking contexts) so results overlay them */
+/* hero: search */
+/* above the animated rows (their transforms create stacking contexts) so search results overlay them */
 .nh .hero {
 	position: relative;
 	z-index: 5;
 	text-align: center;
-	padding: clamp(32px, 9vh, 96px) 0 clamp(32px, 6vh, 64px);
+	padding: clamp(32px, 9vh, 104px) 0 clamp(32px, 6vh, 72px);
 }
 .nh .finder.big {
 	max-width: 640px;
@@ -24,45 +25,42 @@
 	text-align: left;
 }
 .nh .finder.big .glass {
-	height: 56px;
-	padding: 0 20px;
+	height: 58px;
+	padding: 0 22px;
 	gap: 12px;
-	font-size: 16px;
-	border-radius: 14px;
+	font-size: 17px;
 	background: var(--surface);
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	box-shadow: 0 14px 44px rgba(0, 0, 0, 0.16);
 }
 .nh .finder.big .glass svg {
-	width: 18px;
-	height: 18px;
-}
-.nh .finder.big .results {
-	z-index: 40;
+	width: 19px;
+	height: 19px;
 }
 .nh .agent {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	height: 36px;
 	margin-top: 16px;
-	padding: 0 16px;
-	border-radius: 10px;
+	padding: 9px 18px;
+	border-radius: 999px;
 	border: 1px solid var(--border);
 	background: none;
 	color: var(--ink2);
 	cursor: pointer;
-	transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .nh .agent:hover {
 	background: var(--hover);
 	color: var(--ink);
-}
-.nh .agent:active {
-	transform: scale(0.98);
+	border-color: var(--axis);
 }
 .nh .agent.done {
 	color: var(--ink);
 	border-color: var(--axis);
+}
+.nh .finder.big .results {
+	border-radius: 16px;
+	z-index: 40;
 }
 @media (min-width: 641px) {
 	body.at-home .top .finder {
@@ -75,32 +73,32 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: baseline;
-	column-gap: 24px;
-	padding: clamp(16px, 3.5vh, 32px) 0 clamp(12px, 2.5vh, 24px);
-	border-top: 1px solid var(--border);
+	column-gap: clamp(12px, 2vw, 28px);
+	padding: clamp(18px, 3.5vh, 34px) 0 clamp(14px, 2.5vh, 24px);
+	border-top: 1px solid var(--grid);
 	text-decoration: none;
 	overflow: hidden;
-	animation: rise 0.5s var(--ease) both;
-	animation-delay: calc(var(--d) * 60ms);
+	animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	animation-delay: calc(var(--d) * 90ms);
 }
 .nh .row:last-child {
-	border-bottom: 1px solid var(--border);
+	border-bottom: 1px solid var(--grid);
 }
 .nh .word {
 	font-size: clamp(52px, 10.5vw, 148px);
-	font-weight: 500;
-	letter-spacing: -0.045em;
-	line-height: 0.95;
-	transition: transform 0.3s var(--ease);
+	font-weight: 760;
+	letter-spacing: -0.05em;
+	line-height: 0.92;
+	transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .nh .row .arr {
-	width: clamp(20px, 2.4vw, 32px);
+	width: clamp(20px, 2.6vw, 34px);
 	height: auto;
 	align-self: center;
 }
 @media (hover: hover) {
 	.nh .row:hover .word {
-		transform: translateX(8px);
+		transform: translateX(14px);
 	}
 	.nh .row:hover .marquee {
 		opacity: 1;
@@ -112,16 +110,16 @@
 }
 .nh .marquee {
 	grid-column: 1 / -1;
-	margin-top: 12px;
+	margin-top: 14px;
 	overflow: hidden;
-	opacity: 0.6;
-	transition: opacity 0.3s var(--ease);
+	opacity: 0.55;
+	transition: opacity 0.3s;
 	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .nh .track {
 	display: flex;
-	gap: 32px;
+	gap: 30px;
 	width: max-content;
 	animation: scroll 90s linear infinite;
 }
@@ -131,7 +129,7 @@
 .nh .track span {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
+	gap: 7px;
 	white-space: nowrap;
 	color: var(--ink2);
 	font-size: 13px;
@@ -149,49 +147,47 @@
 /* slide only: never hide the rows if animations are paused (background tabs, previews) */
 @keyframes rise {
 	from {
-		transform: translateY(8px);
+		transform: translateY(18px);
 	}
 }
 
-/* control coverage fingerprint: the one place on the home page where colour carries meaning */
+/* control coverage fingerprint */
 .nh .coverage {
 	margin-top: clamp(48px, 9vh, 96px);
 }
 .nh .coverage h2 {
-	font-size: clamp(28px, 3.2vw, 36px);
-	line-height: 1.15;
-	letter-spacing: -0.02em;
-	margin: 0 0 16px;
+	font-size: clamp(26px, 3.2vw, 38px);
+	font-weight: 720;
+	letter-spacing: -0.035em;
+	margin: 0 0 14px;
 }
 .nh .dlegend {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px 16px;
-	margin-bottom: 16px;
+	gap: 6px 18px;
+	margin-bottom: 18px;
 	color: var(--ink2);
-	font-size: 13px;
+	font-size: 12.5px;
 }
 .nh .dlegend span {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
+	gap: 6px;
 }
 .nh .dlegend i {
-	width: 8px;
-	height: 8px;
-	border-radius: 2px;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
 }
 .nh .cov {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	gap: 8px 24px;
-	min-height: 36px;
-	padding: 8px;
-	margin: 0 -8px;
+	gap: 6px 22px;
+	padding: 6px 10px;
+	margin: 0 -10px;
 	border-radius: 8px;
 	text-decoration: none;
-	transition: background-color 0.15s var(--ease);
 }
 .nh .cov:hover {
 	background: var(--hover);
@@ -205,34 +201,38 @@
 /* fixed id column so names line up; wrapped names hang under the name, not the id */
 .nh .cov .nm {
 	display: grid;
-	grid-template-columns: 72px minmax(0, 1fr);
-	align-items: baseline;
+	grid-template-columns: 5em minmax(0, 1fr);
 	column-gap: 8px;
 	min-width: 0;
 }
-.nh .cov .nm .id {
-	justify-self: start;
+.nh .cov .nm b {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 .nh .fp {
 	display: flex;
-	gap: 8px;
+	gap: 7px;
 }
 .nh .grp {
 	display: flex;
 	gap: 2px;
 }
 .nh .fp i {
-	width: 16px;
-	height: 16px;
+	width: 15px;
+	height: 15px;
 	border-radius: 3px;
 	background: var(--grid);
+}
+.nh .fp i[data-n="0"] {
+	opacity: 0.6;
 }
 .nh .fp i:hover {
 	outline: 2px solid var(--ink);
 	outline-offset: 1px;
 }
 .nh .showall {
-	margin-top: 16px;
+	margin-top: 14px;
 }
 
 @media (max-width: 640px) {
@@ -257,11 +257,11 @@
 	}
 	.nh .cov {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 8px;
-		padding: 12px 8px;
+		gap: 6px;
+		padding: 10px;
 	}
 	.nh .cov .fp {
-		gap: 4px;
+		gap: 5px;
 	}
 	.nh .fp i {
 		width: 10px;
