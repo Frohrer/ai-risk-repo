@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Views | AI Risk Repository</title>
-		<link rel="stylesheet" href="shared.css?v=4" />
+		<link rel="stylesheet" href="shared.css?v=5" />
 	</head>
 	<body>
 		<header class="top">
@@ -35,6 +35,7 @@
 				return `M${p(r1, a0)}A${r1} ${r1} 0 0 1 ${p(r1, a1)}L${p(r0, a1)}A${r0} ${r0} 0 0 0 ${p(r0, a0)}Z`;
 			}
 			const views = [
+				["navigator", "Navigator"],
 				["flow", "Causal flow"],
 				["sunburst", "Taxonomy sunburst"],
 				["packing", "Source packing"],
@@ -46,7 +47,6 @@
 				["units", "Every risk"],
 				["chains", "Risk chains"],
 				["controls", "Controls"],
-				["navigator", "Navigator"],
 				["exposure", "Exposure"],
 				["pairs", "Control pairs"],
 			];

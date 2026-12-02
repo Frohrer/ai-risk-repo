@@ -1,6 +1,7 @@
 // Shared data loading, colors, tooltip, drawer and page shell for the /explore prototypes.
 
 const VIEWS = [
+	["navigator", "Navigator"],
 	["flow", "Causal flow"],
 	["sunburst", "Taxonomy sunburst"],
 	["packing", "Source packing"],
@@ -12,7 +13,6 @@ const VIEWS = [
 	["units", "Every risk"],
 	["chains", "Risk chains"],
 	["controls", "Controls"],
-	["navigator", "Navigator"],
 	["exposure", "Exposure"],
 	["pairs", "Control pairs"],
 ];

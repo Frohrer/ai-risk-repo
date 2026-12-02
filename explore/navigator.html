@@ -4,14 +4,15 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>AI Risk Repository</title>
-		<link rel="stylesheet" href="shared.css?v=4" />
+		<link rel="stylesheet" href="shared.css?v=5" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-		<script src="shared.js?v=4"></script>
+		<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+		<script src="shared.js?v=5"></script>
 		<style>
 			.finder {
 				position: relative;
 				flex: 1;
-				max-width: 520px;
+				max-width: 460px;
 			}
 			.finder input {
 				width: 100%;
@@ -50,115 +51,113 @@
 				margin-left: auto;
 				white-space: nowrap;
 			}
-			.trail {
+			.crumbs {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 4px 6px;
-				padding: 0 24px 8px;
-				font-size: 12.5px;
+				align-items: center;
+				gap: 4px 8px;
+				padding: 0 24px 4px;
+				font-size: 13px;
+				color: var(--muted);
 			}
-			.trail a {
+			.crumbs a {
 				color: var(--ink2);
 				text-decoration: none;
-				border-radius: 6px;
-				padding: 2px 8px;
-				background: var(--hover);
-				max-width: 240px;
+				max-width: 280px;
 				overflow: hidden;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
-			.trail a.cur {
-				background: var(--ink);
-				color: var(--surface);
+			.crumbs a:hover {
+				color: var(--ink);
+				text-decoration: underline;
 			}
-			.nav {
-				display: grid;
-				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-				gap: 24px 32px;
+			.crumbs .sep {
+				color: var(--axis);
+			}
+			.crumbs .cur {
+				color: var(--ink);
+			}
+			.page {
 				padding: 8px 24px 48px;
 				max-width: 1500px;
 			}
-			.focus h2 {
-				font-size: 22px;
-				line-height: 1.25;
-				margin: 0 0 8px;
+
+			/* start */
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+				gap: 16px;
+				max-width: 1000px;
+				padding-top: 16px;
+			}
+			.pick {
 				display: flex;
-				gap: 10px;
-				align-items: baseline;
+				flex-direction: column;
+				gap: 14px;
+				text-decoration: none;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: 18px;
+				transition: transform 0.12s, box-shadow 0.12s;
 			}
-			.focus h2 .sw {
-				width: 12px;
-				height: 12px;
+			.pick:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 			}
-			.focus .meta {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 4px 12px;
-				color: var(--muted);
-				margin-bottom: 10px;
-			}
-			.focus .meta a {
-				color: var(--ink2);
-			}
-			.focus p {
-				color: var(--ink2);
-				margin: 0 0 12px;
-				max-width: 70ch;
-			}
-			.ego {
-				grid-row: span 2;
-				min-height: 420px;
-			}
-			.ego > svg {
-				display: block;
+			.pick svg {
 				width: 100%;
 				height: auto;
-				font: 11.5px system-ui, -apple-system, "Segoe UI", sans-serif;
-				overflow: visible;
+				border-radius: 8px;
+				background: var(--bg);
 			}
-			.ego text {
-				fill: var(--ink2);
+			.pick .t {
+				font-size: 17px;
+				font-weight: 600;
 			}
-			.ego .node {
-				cursor: pointer;
+			.pick .n {
+				color: var(--muted);
+				font-variant-numeric: tabular-nums;
 			}
-			.ego .node:hover text {
-				fill: var(--ink);
-			}
-			.ego .shapes {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 4px 14px;
-				color: var(--ink2);
-				font-size: 12px;
-				margin-top: 4px;
-			}
-			.ego .shapes span {
-				display: inline-flex;
-				gap: 6px;
-				align-items: center;
-			}
-			.cols {
+
+			/* lists */
+			.blocks {
 				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-				gap: 24px 28px;
-				align-content: start;
+				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+				gap: 28px 32px;
+				align-items: start;
 			}
-			.cols.wide {
-				grid-column: 1 / -1;
-			}
-			.sec h3 {
-				font-size: 13px;
+			.sec h3,
+			.blocks summary {
+				font-size: 14px;
 				font-weight: 600;
 				margin: 0 0 6px;
 				display: flex;
 				gap: 8px;
-				align-items: baseline;
+				align-items: center;
 			}
-			.sec h3 .n {
+			.sec h3 .n,
+			.blocks summary .n {
 				color: var(--muted);
 				font-weight: 400;
+				font-variant-numeric: tabular-nums;
+			}
+			.blocks summary {
+				cursor: pointer;
+				list-style: none;
+			}
+			.blocks summary::-webkit-details-marker {
+				display: none;
+			}
+			.blocks summary::after {
+				content: "+";
+				margin-left: auto;
+				color: var(--muted);
+				font-weight: 400;
+			}
+			.blocks details[open] summary::after {
+				content: "−";
 			}
 			.sec h3 button {
 				margin-left: auto;
@@ -227,26 +226,91 @@
 				font-size: 12px;
 				margin: 6px 0 2px;
 			}
-			.start {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-				gap: 24px 28px;
-				padding: 8px 24px 48px;
-				max-width: 1500px;
+
+			/* detail */
+			.focus h2 {
+				font-size: 22px;
+				line-height: 1.25;
+				margin: 0 0 8px;
+				display: flex;
+				gap: 10px;
+				align-items: baseline;
 			}
-			@media (max-width: 900px) {
-				.nav {
-					grid-template-columns: minmax(0, 1fr);
-				}
-				.ego {
-					grid-row: auto;
-					min-height: 0;
-				}
+			.focus h2 .sw {
+				width: 12px;
+				height: 12px;
+			}
+			.focus .meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px 12px;
+				color: var(--muted);
+				margin-bottom: 10px;
+			}
+			.focus .meta a {
+				color: var(--ink2);
+			}
+			.focus p {
+				color: var(--ink2);
+				margin: 0 0 12px;
+				max-width: 80ch;
+			}
+			.modebar {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 8px 16px;
+				margin: 16px 0 12px;
+			}
+			.viz {
+				overflow-x: auto;
+				margin-bottom: 28px;
+			}
+			.viz svg {
+				display: block;
+				font: 12px system-ui, -apple-system, "Segoe UI", sans-serif;
+			}
+			.viz svg text {
+				fill: var(--ink2);
+			}
+			.viz .lbl-strong {
+				fill: var(--ink);
+				font-weight: 600;
+			}
+			.viz .halo {
+				paint-order: stroke;
+				stroke: var(--bg);
+				stroke-width: 3px;
+				stroke-linejoin: round;
+			}
+			.viz a text:hover {
+				fill: var(--ink);
+				text-decoration: underline;
+			}
+			.viz .link {
+				fill: none;
+				transition: stroke-opacity 0.12s;
+			}
+			.viz .colhead {
+				fill: var(--muted);
+				font-size: 12px;
+			}
+			.viz .tnode circle {
+				cursor: pointer;
+			}
+			.viz .tlink {
+				fill: none;
+				stroke: var(--axis);
+			}
+			.below {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+				gap: 24px 32px;
+				align-items: start;
 			}
 			@media (max-width: 640px) {
-				.nav,
-				.start,
-				.trail {
+				.page,
+				.crumbs {
 					padding-left: 16px;
 					padding-right: 16px;
 				}
@@ -258,13 +322,19 @@
 			const ui = shell("navigator");
 			ui.legend.remove();
 			ui.chart.className = "";
-			const trailEl = Object.assign(document.createElement("nav"), { className: "trail" });
-			ui.chart.before(trailEl);
+			const crumbsEl = Object.assign(document.createElement("nav"), { className: "crumbs" });
+			ui.chart.before(crumbsEl);
+			const MODE_KEY = "navigator.mode";
+			let mode = "chain";
+			try {
+				mode = localStorage.getItem(MODE_KEY) || "chain";
+			} catch {}
 
 			loadData().then((D) => {
 				const { risks, subs, subMap, papers, controls, controlMap, catalog } = D;
 				const riskMap = new Map(risks.map((r) => [r.id, r]));
 				const paperMap = new Map(papers.map((p) => [p.id, p]));
+				const fams = Object.entries(catalog.families);
 
 				// framework items: "fw|id" -> { fw, id, controls }
 				const items = new Map();
@@ -275,6 +345,18 @@
 							if (!items.has(k)) items.set(k, { fw, id, controls: [] });
 							items.get(k).controls.push(c);
 						}
+				const fwItems = (fw) => {
+					const order = Object.keys(catalog.frameworks[fw].items);
+					return [...items.values()].filter((it) => it.fw === fw).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || a.id.localeCompare(b.id, undefined, { numeric: true }));
+				};
+				const riskCache = new Map();
+				function risksOfItem(it) {
+					if (!riskCache.has(it)) {
+						const set = new Set(it.controls);
+						riskCache.set(it, risks.filter((r) => r.controls.some((c) => set.has(c))));
+					}
+					return riskCache.get(it);
+				}
 
 				// ---------- routing ----------
 				const href = (type, ...parts) => "#" + [type, ...parts.map(encodeURIComponent)].join("/");
@@ -285,8 +367,15 @@
 					sub: (s) => href("sub", s.code),
 					paper: (p) => href("paper", p.id),
 				};
+				const LISTS = {
+					domain: ["Domains", `${subs.length} sub-domains`],
+					control: ["Controls", `${controls.length} controls`],
+					framework: ["Frameworks", `${FW_ORDER.length} frameworks`],
+				};
+				const LIST_OF = { sub: "domain", paper: "domain", risk: "domain", control: "control", item: "framework" };
 				function resolve(hash) {
 					const [type, ...rest] = hash.replace(/^#/, "").split("/").map(decodeURIComponent);
+					if (type === "by" && LISTS[rest[0]]) return { type: "list", obj: rest[0] };
 					if (type === "risk" && riskMap.has(rest[0])) return { type, obj: riskMap.get(rest[0]) };
 					if (type === "control" && controlMap.has(rest[0])) return { type, obj: controlMap.get(rest[0]) };
 					if (type === "fw" && items.has(`${rest[0]}|${rest[1]}`)) return { type: "item", obj: items.get(`${rest[0]}|${rest[1]}`) };
@@ -326,32 +415,18 @@
 					for (const r of c.risks) for (const o of r.controls) if (o !== c) cnt.set(o, (cnt.get(o) || 0) + 1);
 					return [...cnt].sort((a, b) => b[1] - a[1]).slice(0, n);
 				}
+				// risks per control within a set of risks
 				function controlCounts(rs) {
 					const cnt = new Map();
-					for (const r of rs) r.controls.forEach((c, i) => cnt.set(c, (cnt.get(c) || 0) + (i ? 0.5 : 1)));
+					for (const r of rs) for (const c of r.controls) cnt.set(c, (cnt.get(c) || 0) + 1);
 					return [...cnt].sort((a, b) => b[1] - a[1]);
 				}
 				function subCounts(rs) {
 					return [...d3.rollup(rs, (v) => v.length, (r) => r.sub)].map(([k, v]) => [subMap.get(k), v]).sort((a, b) => b[1] - a[1]);
 				}
-				const subVec = new Map(subs.map((s) => [s, new Map(controlCounts(s.risks))]));
-				function relatedSubs(s, n = 6) {
-					const a = subVec.get(s);
-					const norm = (m) => Math.sqrt(d3.sum([...m.values()], (x) => x * x)) || 1;
-					return subs
-						.filter((t) => t !== s)
-						.map((t) => {
-							const b = subVec.get(t);
-							let dot = 0;
-							for (const [c, v] of a) dot += v * (b.get(c) || 0);
-							return [t, dot / norm(a) / norm(b)];
-						})
-						.sort((x, y) => y[1] - x[1])
-						.slice(0, n);
-				}
-				function itemsOf(ctrls) {
+				function itemsOf(ctrls, fw) {
 					const set = new Set(ctrls);
-					return [...items.values()].filter((it) => it.controls.some((c) => set.has(c)));
+					return [...items.values()].filter((it) => (!fw || it.fw === fw) && it.controls.some((c) => set.has(c)));
 				}
 
 				// ---------- list markup ----------
@@ -365,231 +440,444 @@
 				const riskRow = (r, why = "") => row(hrefOf.risk(r), swRisk(r), esc(r.name), esc(r.paper.ref), why ? `<span class="why">${why}</span>` : "");
 				const ctlRow = (c, v = "", extra = "", cls = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, v, extra, cls);
 				const subRow = (s, v = "", extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), v, extra);
-				const allBtn = (key) => `<button data-all="${key}">All</button>`;
+				const itemRow = (it, v = "", extra = "") => row(hrefOf.item(it), swFw, esc(itemName(it)), v, extra);
 				function fwBlock(its) {
 					return FW_ORDER.map((fw) => {
 						const list = its.filter((it) => it.fw === fw);
 						if (!list.length) return "";
-						return `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${list.map((it) => row(hrefOf.item(it), swFw, esc(itemName(it)))).join("")}</div>`;
+						return `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${list.map((it) => itemRow(it)).join("")}</div>`;
 					}).join("");
 				}
 				const drawerSets = {};
 				function riskList(key, title, rs, n = 15, rowFn = riskRow) {
 					drawerSets[key] = [title, rs];
-					return sec(title, rs.length, rs.slice(0, n).map((r) => rowFn(r)).join(""), rs.length > n ? allBtn(key) : "");
+					return sec(title, rs.length, rs.slice(0, n).map((r) => rowFn(r)).join(""), rs.length > n ? `<button data-all="${key}">All</button>` : "");
 				}
 
-				// ---------- ego graph ----------
-				const SHAPES = {
-					risk: d3.symbolCircle,
-					control: d3.symbolSquare,
-					item: d3.symbolDiamond,
-					sub: d3.symbolTriangle,
-					paper: d3.symbolCross,
+				// ---------- start and list pages ----------
+				const THUMB = {
+					domain: DOMAIN_KEYS.slice(0, 7)
+						.map((k, i) => `<rect x="${18 + i * 18}" y="${70 - [40, 26, 18, 34, 22, 30, 44][i]}" width="13" height="${[40, 26, 18, 34, 22, 30, 44][i]}" rx="3" fill="var(--d${k})"/>`)
+						.join(""),
+					control: [...Array(4)].map((_, r) => [...Array(6)].map((_, c) => `<rect x="${24 + c * 19}" y="${14 + r * 16}" width="15" height="11" rx="3" fill="${(r + c) % 3 ? "var(--axis)" : "var(--ink2)"}"/>`).join("")).join(""),
+					framework: [...Array(3)]
+						.map((_, r) => `<rect x="20" y="${16 + r * 20}" width="36" height="8" rx="3" fill="var(--ink2)"/>` + [...Array(5)].map((_, c) => `<path d="M${70 + c * 16} ${20 + r * 20}l5-5 5 5-5 5z" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>`).join(""))
+						.join(""),
 				};
-				const SHAPE_LABEL = { risk: "Risk", control: "Control", item: "Framework item", sub: "Sub-domain", paper: "Source" };
-				function nodeColor(type, obj) {
-					if (type === "risk") return dColor(obj.domain);
-					if (type === "sub") return dColor(obj.domain);
-					return "var(--ink2)";
+				function startPage() {
+					return `<div class="page"><div class="cards">${Object.entries(LISTS)
+						.map(([k, [t, n]]) => `<a class="pick" href="#by/${k}"><svg viewBox="0 0 160 84" aria-hidden="true">${THUMB[k]}</svg><span class="t">${t}</span><span class="n">${n}</span></a>`)
+						.join("")}</div></div>`;
 				}
-				function shortLabel(type, obj) {
-					if (type === "control") return obj.id;
-					if (type === "item") return trunc(fwItemLabel(catalog, obj.fw, obj.id), 22);
-					if (type === "sub") return trunc(titleOf.sub(obj), 22);
-					if (type === "paper") return trunc(obj.ref, 22);
-					return trunc(obj.name, 22);
-				}
-				// adjacency between two neighbor nodes (for cross links)
-				function adjacent(a, b) {
-					const pair = (x, y) => (a.type === x && b.type === y ? [a.obj, b.obj] : b.type === x && a.type === y ? [b.obj, a.obj] : null);
-					let p;
-					if ((p = pair("risk", "control"))) return p[0].controls.includes(p[1]);
-					if ((p = pair("control", "item"))) return p[1].controls.includes(p[0]);
-					if ((p = pair("risk", "sub"))) return p[0].sub === p[1].code;
-					if ((p = pair("risk", "paper"))) return p[0].paper === p[1];
-					return false;
-				}
-				function ego(el, focus, groups) {
-					const nodes = groups.flatMap(([type, objs]) => objs.map((obj) => ({ type, obj })));
-					const W = 760,
-						H = 640,
-						cx = W / 2,
-						cy = H / 2,
-						R = 190;
-					const n = nodes.length;
-					// spread groups around the circle with a gap between them
-					const gap = 0.6;
-					const slots = n + groups.filter(([, o]) => o.length).length * gap;
-					let pos = 0;
-					let prevType;
-					for (const d of nodes) {
-						if (d.type !== prevType) pos += gap;
-						prevType = d.type;
-						const a = ((pos + 0.5) / slots) * 2 * Math.PI - Math.PI / 2;
-						d.a = a;
-						d.x = cx + R * Math.cos(a);
-						d.y = cy + R * Math.sin(a);
-						pos += 1;
+				function listPage(kind) {
+					let body;
+					if (kind === "domain") {
+						body = DOMAIN_KEYS.map((k) => {
+							const ss = subs.filter((s) => s.domain === k);
+							const n = d3.sum(ss, (s) => s.risks.length);
+							const max = d3.max(ss, (s) => s.risks.length);
+							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${fmt(n)}</span></h3>${ss.map((s) => subRow(s, fmt(s.risks.length), bar(s.risks.length, max))).join("")}</section>`;
+						}).join("");
+					} else if (kind === "control") {
+						body = fams
+							.map(([f, name]) => {
+								const cs = controls.filter((c) => c.family === f);
+								const max = d3.max(cs, (c) => c.risks.length);
+								return sec(name, cs.length, cs.map((c) => ctlRow(c, fmt(c.risks.length), bar(c.risks.length, max))).join(""));
+							})
+							.join("");
+					} else {
+						body = FW_ORDER.map((fw, i) => {
+							const its = fwItems(fw);
+							return `<details ${i < 2 ? "open" : ""}><summary>${esc(FW_LABEL[fw])}<span class="n">${its.length}</span></summary>${its.map((it) => itemRow(it, fmt(risksOfItem(it).length))).join("")}</details>`;
+						}).join("");
 					}
-					const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`);
-					const cross = [];
-					for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (nodes[i].type !== nodes[j].type && adjacent(nodes[i], nodes[j])) cross.push([nodes[i], nodes[j]]);
-					svg.append("g")
-						.attr("fill", "none")
-						.attr("stroke", "var(--grid)")
-						.selectAll("path")
-						.data(cross)
-						.join("path")
-						.attr("d", ([a, b]) => `M${a.x},${a.y}Q${cx},${cy} ${b.x},${b.y}`);
-					svg.append("g")
-						.attr("stroke", "var(--axis)")
-						.selectAll("line")
-						.data(nodes)
-						.join("line")
-						.attr("x1", cx)
-						.attr("y1", cy)
-						.attr("x2", (d) => d.x)
-						.attr("y2", (d) => d.y);
-					const g = svg
-						.append("g")
-						.selectAll("a")
-						.data(nodes)
-						.join("a")
-						.attr("class", "node")
-						.attr("href", (d) => hrefOf[d.type](d.obj))
-						.attr("transform", (d) => `translate(${d.x},${d.y})`);
-					g.append("path")
-						.attr("d", (d) => d3.symbol(SHAPES[d.type], d.type === "risk" ? 90 : 110)())
-						.attr("fill", (d) => (d.type === "item" ? "var(--bg)" : nodeColor(d.type, d.obj)))
-						.attr("stroke", (d) => (d.type === "item" ? "var(--ink2)" : "var(--bg)"))
-						.attr("stroke-width", (d) => (d.type === "item" ? 1.5 : 2));
-					// radial labels, flipped on the left half so they read left to right
-					g.append("text")
-						.attr("class", "halo")
-						.attr("transform", (d) => `rotate(${((Math.cos(d.a) >= 0 ? d.a : d.a + Math.PI) * 180) / Math.PI})`)
-						.attr("x", (d) => (Math.cos(d.a) >= 0 ? 10 : -10))
-						.attr("dy", "0.35em")
-						.attr("text-anchor", (d) => (Math.cos(d.a) >= 0 ? "start" : "end"))
-						.text((d) => shortLabel(d.type, d.obj));
-					hover(g, (d) => `<b>${esc(titleOf[d.type](d.obj))}</b>${d.type === "control" ? `<div>${esc(d.obj.objective)}</div>` : ""}${d.type === "risk" ? tipRow(dColor(d.obj.domain), d.obj.subLabel) + tipRow(null, d.obj.paper.ref) : ""}`);
-					const c = svg.append("g").attr("transform", `translate(${cx},${cy})`);
-					c.append("path")
-						.attr("d", d3.symbol(SHAPES[focus.type], 420)())
-						.attr("fill", focus.type === "item" ? "var(--bg)" : nodeColor(focus.type, focus.obj))
-						.attr("stroke", focus.type === "item" ? "var(--ink)" : "var(--bg)")
-						.attr("stroke-width", 3);
-					c.append("text")
-						.attr("class", "halo")
-						.attr("y", 30)
-						.attr("text-anchor", "middle")
-						.style("font-weight", 600)
-						.style("fill", "var(--ink)")
-						.text(trunc(titleOf[focus.type](focus.obj), 34));
-					const used = [...new Set([focus.type, ...nodes.map((d) => d.type)])];
-					el.insertAdjacentHTML(
-						"beforeend",
-						`<div class="shapes">${used.map((t) => `<span><svg width="12" height="12" viewBox="-6 -6 12 12"><path d="${d3.symbol(SHAPES[t], 40)()}" fill="${t === "item" ? "none" : "var(--ink2)"}" stroke="${t === "item" ? "var(--ink2)" : "none"}"/></svg>${SHAPE_LABEL[t]}</span>`).join("")}</div>`
-					);
+					return `<div class="page"><div class="blocks">${body}</div></div>`;
 				}
 
-				// ---------- pages ----------
-				const page = {
-					risk(r) {
-						const rel = relatedRisks(r);
-						const its = itemsOf(r.controls);
-						const siblings = r.paper.risks.filter((s) => s !== r && s.category === r.category);
-						return {
-							head: `<h2>${swRisk(r)}<span>${esc(r.name)}</span></h2>
-							<div class="meta"><a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.id)}</span></div>
-							${r.description ? `<p>${esc(r.description)}</p>` : ""}
-							<div class="chips"><span class="chip">${esc(r.entity)}</span><span class="chip">${esc(r.intent)}</span><span class="chip">${esc(r.timing)}</span></div>`,
-							ego: [["control", r.controls], ["item", its.filter((it) => it.fw === "owasp_llm_2026" || it.fw === "owasp_agentic_2026" || it.fw === "mitre_atlas").slice(0, 8)], ["risk", rel.slice(0, 8).map((e) => e.s)], ["sub", [subMap.get(r.sub)]], ["paper", [r.paper]]],
-							body: [
-								sec("Controls", r.controls.length, r.controls.map((c, i) => ctlRow(c, i ? "" : "primary", `<span class="why">${esc(c.objective)}</span>`, i ? "" : "primary")).join("")),
-								sec("Related risks", rel.length, rel.map((e) => riskRow(e.s, [e.shared.map((c) => c.id).join(", "), e.s.sub === r.sub && r.sub !== "X" ? "same sub-domain" : "", e.s.paper === r.paper ? "same source" : ""].filter(Boolean).join("  /  "))).join("")),
-								sec("Frameworks", its.length, fwBlock(its)),
-								siblings.length ? riskList("sib", "Same category in source", siblings, 8) : "",
-							],
-						};
+				// ---------- detail heads, lists and graph models ----------
+				// chain columns always read Sub-domain -> Control -> Framework item; the focus sits in its own column
+				const COLS = {
+					risk: ["Risk", "Controls", "fw"],
+					sub: ["Sub-domain", "Controls", "fw"],
+					control: ["Sub-domains", "Control", "fw"],
+					item: ["Sub-domains", "Controls", "Framework item"],
+					paper: ["Source", "Sub-domains", "Controls"],
+				};
+				const node = (type, obj, col, value) => ({ key: `${type}:${type === "item" ? obj.fw + "|" + obj.id : obj.id ?? obj.code}`, type, obj, col, value });
+				// split each control's flow across its items in the chosen framework(s), keep the strongest items
+				function itemFlows(ctrlNodes, fw, cap = 16) {
+					const flows = [];
+					for (const cn of ctrlNodes) {
+						const its = itemsOf([cn.obj], fw === "all" ? null : fw);
+						for (const it of its) flows.push({ cn, it, v: cn.value / its.length });
+					}
+					const tot = d3.rollup(flows, (v) => d3.sum(v, (f) => f.v), (f) => f.it);
+					const keep = new Set([...tot].sort((a, b) => b[1] - a[1]).slice(0, cap).map((x) => x[0]));
+					const nodes = [...keep].map((it) => node("item", it, 2, tot.get(it)));
+					const byIt = new Map(nodes.map((n) => [n.obj, n]));
+					return { nodes, links: flows.filter((f) => keep.has(f.it)).map((f) => ({ source: f.cn.key, target: byIt.get(f.it).key, value: f.v })) };
+				}
+				const chainModel = {
+					risk(r, fw) {
+						const root = node("risk", r, 0, 1);
+						const cs = r.controls.map((c) => node("control", c, 1, 1));
+						const it = itemFlows(cs, fw);
+						return { nodes: [root, ...cs, ...it.nodes], links: [...cs.map((c) => ({ source: root.key, target: c.key, value: 1 })), ...it.links] };
 					},
-					control(c) {
-						const paired = pairedControls(c);
-						const its = itemsOf([c]);
-						const prim = c.risks.filter((r) => r.controls[0] === c);
-						const bySub = subCounts(c.risks);
-						const top = [...prim, ...c.risks.filter((r) => r.controls[0] !== c)];
-						return {
-							head: `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
-							<div class="meta"><span>${esc(catalog.families[c.family])}</span><span>${esc(c.type)}</span><span>${c.lifecycle.map(esc).join(", ")}</span><span>${fmt(prim.length)} primary of ${fmt(c.risks.length)} risks</span></div>
-							<p>${esc(c.objective)}</p>`,
-							ego: [["item", its.filter((it) => it.fw !== "owasp_llm_2025").slice(0, 10)], ["control", paired.slice(0, 6).map((p) => p[0])], ["sub", bySub.slice(0, 5).map((s) => s[0])], ["risk", prim.slice(0, 6)]],
-							body: [
-								sec("Frameworks", its.length, fwBlock(its)),
-								sec("Often paired with", paired.length, paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
-								sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
-								riskList("ctl", "Risks", top, 15, (r) => riskRow(r, r.controls[0] === c ? "primary control" : "")),
-							],
-						};
+					sub(s, fw) {
+						const root = node("sub", s, 0, s.risks.length);
+						const cs = controlCounts(s.risks)
+							.slice(0, 12)
+							.map(([c, v]) => node("control", c, 1, v));
+						const it = itemFlows(cs, fw);
+						return { nodes: [root, ...cs, ...it.nodes], links: [...cs.map((c) => ({ source: root.key, target: c.key, value: c.value })), ...it.links] };
+					},
+					control(c, fw) {
+						const root = node("control", c, 1, c.risks.length);
+						const ss = subCounts(c.risks)
+							.slice(0, 14)
+							.map(([s, v]) => node("sub", s, 0, v));
+						root.value = d3.sum(ss, (s) => s.value);
+						const it = itemFlows([root], fw, 24);
+						return { nodes: [...ss, root, ...it.nodes], links: [...ss.map((s) => ({ source: s.key, target: root.key, value: s.value })), ...it.links] };
 					},
 					item(it) {
-						const set = new Set(it.controls);
-						const rs = risks.filter((r) => r.controls.some((c) => set.has(c)));
-						const others = itemsOf(it.controls).filter((o) => o.fw !== it.fw && !(it.fw.startsWith("owasp_llm") && o.fw.startsWith("owasp_llm")));
-						const bySub = subCounts(rs);
+						const root = node("item", it, 2, 0);
+						const cs = it.controls.map((c) => node("control", c, 1, 0));
+						const links = [];
+						const subTot = new Map();
+						for (const cn of cs)
+							for (const [s, v] of subCounts(cn.obj.risks)) {
+								links.push({ s, cn, v });
+								subTot.set(s, (subTot.get(s) || 0) + v);
+							}
+						const keep = new Set([...subTot].sort((a, b) => b[1] - a[1]).slice(0, 12).map((x) => x[0]));
+						const ss = [...keep].map((s) => node("sub", s, 0, subTot.get(s)));
+						const kept = links.filter((l) => keep.has(l.s));
+						for (const cn of cs) cn.value = d3.sum(kept.filter((l) => l.cn === cn), (l) => l.v);
 						return {
-							head: `<h2>${swFw}<span>${esc(itemName(it))}</span></h2>
-							<div class="meta"><a href="${esc(catalog.frameworks[it.fw].url)}" target="_blank" rel="noopener">${esc(FW_LABEL[it.fw])}</a><span>${fmt(it.controls.length)} controls</span><span>${fmt(rs.length)} risks</span></div>`,
-							ego: [["control", it.controls.slice(0, 10)], ["item", others.filter((o) => o.fw !== "owasp_llm_2025").slice(0, 12)], ["sub", bySub.slice(0, 5).map((s) => s[0])]],
-							body: [
-								sec("Controls", it.controls.length, it.controls.map((c) => ctlRow(c, fmt(c.risks.length))).join("")),
-								sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
-								sec("Equivalent items", others.length, fwBlock(others)),
-								riskList("item", "Risks", rs),
-							],
+							nodes: [...ss, ...cs.filter((c) => c.value), root],
+							links: [...kept.map((l) => ({ source: `sub:${l.s.code}`, target: l.cn.key, value: l.v })), ...cs.filter((c) => c.value).map((c) => ({ source: c.key, target: root.key, value: c.value }))],
 						};
+					},
+					paper(p) {
+						const root = node("paper", p, 0, p.risks.length);
+						const ss = subCounts(p.risks).map(([s, v]) => node("sub", s, 1, v));
+						const links = ss.map((s) => ({ source: root.key, target: s.key, value: s.value }));
+						const ctl = new Map();
+						for (const r of p.risks)
+							for (const c of r.controls) {
+								const k = `${r.sub}|${c.id}`;
+								ctl.set(k, (ctl.get(k) || 0) + 1 / r.controls.length);
+							}
+						const cTot = d3.rollup([...ctl], (v) => d3.sum(v, (x) => x[1]), (x) => x[0].split("|")[1]);
+						const keep = new Set([...cTot].sort((a, b) => b[1] - a[1]).slice(0, 14).map((x) => x[0]));
+						const cs = [...keep].map((id) => node("control", controlMap.get(id), 2, cTot.get(id)));
+						for (const [k, v] of ctl) {
+							const [sub, id] = k.split("|");
+							if (keep.has(id)) links.push({ source: `sub:${sub}`, target: `control:${id}`, value: v });
+						}
+						return { nodes: [root, ...ss, ...cs], links };
+					},
+				};
+
+				// tree: root -> groups -> children, collapsible
+				const T = (type, obj, children, extra = {}) => ({ type, obj, value: extra.value, _kids: extra._kids, children: children || null });
+				const G = (label, children) => ({ type: "group", label, children });
+				const treeModel = {
+					risk(r) {
+						return T("risk", r, [
+							G("Controls", r.controls.map((c) => T("control", c, null, { _kids: fwGroups([c]) }))),
+							G("Related risks", relatedRisks(r, 8).map((e) => T("risk", e.s))),
+						]);
+					},
+					sub(s) {
+						return T("sub", s, [
+							G(
+								"Controls",
+								controlCounts(s.risks)
+									.slice(0, 12)
+									.map(([c, v]) => T("control", c, null, { value: v, _kids: s.risks.filter((r) => r.controls.includes(c)).slice(0, 10).map((r) => T("risk", r)) }))
+							),
+						]);
+					},
+					control(c) {
+						return T("control", c, [
+							G(
+								"Sub-domains",
+								subCounts(c.risks).map(([s, v]) => T("sub", s, null, { value: v, _kids: c.risks.filter((r) => r.sub === s.code).slice(0, 10).map((r) => T("risk", r)) }))
+							),
+							G("Frameworks", fwGroups([c], true)),
+						]);
+					},
+					item(it) {
+						return T("item", it, [G("Controls", it.controls.map((c) => T("control", c, null, { value: c.risks.length, _kids: subCounts(c.risks).slice(0, 8).map(([s, v]) => T("sub", s, null, { value: v })) })))]);
+					},
+					paper(p) {
+						return T("paper", p, [G("Sub-domains", subCounts(p.risks).map(([s, v]) => T("sub", s, null, { value: v, _kids: p.risks.filter((r) => r.sub === s.code).map((r) => T("risk", r)) })))]);
+					},
+				};
+				function fwGroups(ctrls, open = false) {
+					return FW_ORDER.map((fw) => [fw, itemsOf(ctrls, fw)])
+						.filter(([, its]) => its.length)
+						.map(([fw, its]) => ({ type: "group", label: FW_LABEL[fw], children: open ? null : its.map((it) => T("item", it)), _kids: open ? its.map((it) => T("item", it)) : null }));
+				}
+
+				const listsModel = {
+					risk(r) {
+						const rel = relatedRisks(r);
+						return [
+							sec("Controls", r.controls.length, r.controls.map((c, i) => ctlRow(c, i ? "" : "primary", `<span class="why">${esc(c.objective)}</span>`, i ? "" : "primary")).join("")),
+							sec("Related risks", rel.length, rel.map((e) => riskRow(e.s, [e.shared.map((c) => c.id).join(", "), e.s.sub === r.sub && r.sub !== "X" ? "same sub-domain" : "", e.s.paper === r.paper ? "same source" : ""].filter(Boolean).join("  /  "))).join("")),
+							sec("Frameworks", null, fwBlock(itemsOf(r.controls))),
+						];
 					},
 					sub(s) {
 						const cc = controlCounts(s.risks).slice(0, 12);
-						const rel = relatedSubs(s);
-						const byPaper = [...d3.rollup(s.risks, (v) => v.length, (r) => r.paper)].sort((a, b) => b[1] - a[1]);
-						return {
-							head: `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
-							<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.risks.length)} risks</span><span>${fmt(byPaper.length)} sources</span></div>`,
-							ego: [["control", cc.slice(0, 10).map((x) => x[0])], ["sub", rel.map((x) => x[0])], ["paper", byPaper.slice(0, 8).map((x) => x[0])]],
-							body: [
-								sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join("")),
-								sec("Related sub-domains", rel.length, rel.map(([t, v]) => subRow(t, pct(v), bar(v, 1))).join("")),
-								sec("Sources", byPaper.length, byPaper.slice(0, 12).map(([p, v]) => row(hrefOf.paper(p), swNone, esc(p.ref), fmt(v))).join("")),
-								riskList("sub", "Risks", s.risks),
-							],
-						};
+						return [sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join("")), sec("Frameworks", null, fwBlock(itemsOf(cc.slice(0, 6).map((x) => x[0]))))];
+					},
+					control(c) {
+						const paired = pairedControls(c);
+						const bySub = subCounts(c.risks);
+						return [
+							sec("Frameworks", null, fwBlock(itemsOf([c]))),
+							sec("Often paired with", paired.length, paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
+							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+						];
+					},
+					item(it) {
+						const bySub = subCounts(risksOfItem(it));
+						const others = itemsOf(it.controls).filter((o) => o.fw !== it.fw && !(it.fw.startsWith("owasp_llm") && o.fw.startsWith("owasp_llm")));
+						return [
+							sec("Controls", it.controls.length, it.controls.map((c) => ctlRow(c, fmt(c.risks.length))).join("")),
+							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+							sec("Equivalent items", others.length, fwBlock(others)),
+						];
 					},
 					paper(p) {
 						const bySub = subCounts(p.risks);
 						const cc = controlCounts(p.risks).slice(0, 10);
-						return {
-							head: `<h2><span>${esc(p.ref)}</span></h2>
-							<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} risks</span></div>
-							<p>${esc(p.title)}</p>`,
-							ego: [["sub", bySub.slice(0, 8).map((s) => s[0])], ["control", cc.slice(0, 8).map((x) => x[0])], ["risk", p.risks.slice(0, 10)]],
-							body: [
-								sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
-								sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, "", bar(v, cc[0][1]))).join("")),
-								riskList("paper", "Risks", p.risks, 20),
-							],
-						};
+						return [sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")), sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, fmt(v), bar(v, cc[0][1]))).join(""))];
 					},
 				};
+				const riskSection = {
+					risk: (r) => (r.paper.risks.length > 1 ? riskList("sib", "Same source", r.paper.risks.filter((s) => s !== r), 10) : ""),
+					sub: (s) => riskList("sub", "Risks", s.risks),
+					control: (c) => {
+						const top = [...c.risks.filter((r) => r.controls[0] === c), ...c.risks.filter((r) => r.controls[0] !== c)];
+						return riskList("ctl", "Risks", top, 15, (r) => riskRow(r, r.controls[0] === c ? "primary control" : ""));
+					},
+					item: (it) => riskList("item", "Risks", risksOfItem(it)),
+					paper: (p) => riskList("paper", "Risks", p.risks, 20),
+				};
+				const head = {
+					risk: (r) => `<h2>${swRisk(r)}<span>${esc(r.name)}</span></h2>
+						<div class="meta"><a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.entity)}</span><span>${esc(r.intent)}</span><span>${esc(r.timing)}</span></div>
+						${r.description ? `<p>${esc(r.description)}</p>` : ""}`,
+					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
+						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.risks.length)} risks</span></div>`,
+					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
+						<div class="meta"><span>${esc(catalog.families[c.family])}</span><span>${esc(c.type)}</span><span>${c.lifecycle.map(esc).join(", ")}</span><span>${fmt(c.risks.length)} risks</span></div>
+						<p>${esc(c.objective)}</p>`,
+					item: (it) => `<h2>${swFw}<span>${esc(itemName(it))}</span></h2>
+						<div class="meta"><a href="${esc(catalog.frameworks[it.fw].url)}" target="_blank" rel="noopener">${esc(FW_LABEL[it.fw])}</a><span>${fmt(it.controls.length)} controls</span><span>${fmt(risksOfItem(it).length)} risks</span></div>`,
+					paper: (p) => `<h2><span>${esc(p.ref)}</span></h2>
+						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} risks</span></div>
+						<p>${esc(p.title)}</p>`,
+				};
 
-				function startPage() {
-					const byDomain = DOMAIN_KEYS.map((k) => subs.filter((s) => s.domain === k));
-					const fams = Object.entries(catalog.families);
-					return `<div class="start">
-						${sec("Sub-domains", subs.length, byDomain.flat().map((s) => subRow(s, fmt(s.risks.length))).join(""))}
-						${sec("Controls", controls.length, fams.map(([f, name]) => `<div class="fwgroup"><div class="fwn">${esc(name)}</div>${controls.filter((c) => c.family === f).map((c) => ctlRow(c, fmt(c.risks.length))).join("")}</div>`).join(""))}
-						${sec("Frameworks", null, FW_ORDER.filter((fw) => fw.startsWith("owasp_llm_2026") || fw === "owasp_agentic_2026" || fw === "owasp_ml_2023" || fw === "nist_ai_600_1").map((fw) => `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${[...items.values()].filter((it) => it.fw === fw).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true })).map((it) => row(hrefOf.item(it), swFw, esc(itemName(it)))).join("")}</div>`).join(""))}
-					</div>`;
+				// ---------- chain (sankey) ----------
+				const nodeFill = (d) => (d.type === "risk" || d.type === "sub" ? dColor(d.obj.domain) : d.type === "control" ? "var(--ink2)" : d.type === "paper" ? "var(--muted)" : "var(--axis)");
+				const nodeLabel = (d) => (d.type === "item" ? itemName(d.obj) : d.type === "control" ? `${d.obj.id} ${d.obj.name}` : titleOf[d.type](d.obj));
+				function drawChain(el, f, fw) {
+					const model = chainModel[f.type](f.obj, fw);
+					const focusKey = node(f.type, f.obj).key;
+					const cols = COLS[f.type].map((c) => (c === "fw" ? (fw === "all" ? "Framework items" : FW_LABEL[fw]) : c));
+					const perCol = d3.max([0, 1, 2], (i) => model.nodes.filter((n) => n.col === i).length);
+					const W = Math.max(900, el.clientWidth);
+					const H = Math.max(320, perCol * 30);
+					const left = 230,
+						right = 250,
+						top = 28;
+					const sk = d3
+						.sankey()
+						.nodeId((d) => d.key)
+						.nodeAlign((d) => d.col)
+						.nodeWidth(12)
+						.nodePadding(10)
+						.nodeSort((a, b) => (a.type === "item" && b.type === "item" ? FW_ORDER.indexOf(a.obj.fw) - FW_ORDER.indexOf(b.obj.fw) || b.value - a.value : b.value - a.value))
+						.extent([
+							[left, top],
+							[W - right, H],
+						]);
+					const g = sk({ nodes: model.nodes.map((d) => ({ ...d })), links: model.links.map((d) => ({ ...d })) });
+					const svg = d3
+						.select(el)
+						.append("svg")
+						.attr("width", W)
+						.attr("height", H + 8);
+					const colX = [0, 1, 2].map((i) => d3.mean(g.nodes.filter((n) => n.col === i), (n) => n.x0) ?? left + ((W - left - right) * i) / 2);
+					svg.append("g")
+						.selectAll("text")
+						.data(cols)
+						.join("text")
+						.attr("class", "colhead")
+						.attr("x", (d, i) => colX[i] + 6)
+						.attr("y", 12)
+						.attr("text-anchor", (d, i) => (i === 0 ? "end" : "start"))
+						.attr("dx", (d, i) => (i === 0 ? 6 : 0))
+						.text((d) => d);
+					const link = svg
+						.append("g")
+						.selectAll("path")
+						.data(g.links)
+						.join("path")
+						.attr("class", "link")
+						.attr("d", d3.sankeyLinkHorizontal())
+						.attr("stroke", (d) => (d.source.type === "sub" || d.source.type === "risk" ? dColor(d.source.obj.domain) : "var(--muted)"))
+						.attr("stroke-opacity", (d) => (d.source.col === 0 ? 0.3 : 0.15))
+						.attr("stroke-width", (d) => Math.max(1, d.width));
+					const nd = svg
+						.append("g")
+						.selectAll("a")
+						.data(g.nodes)
+						.join("a")
+						.attr("href", (d) => hrefOf[d.type](d.obj));
+					nd.append("rect")
+						.attr("x", (d) => d.x0)
+						.attr("y", (d) => d.y0)
+						.attr("width", (d) => d.x1 - d.x0)
+						.attr("height", (d) => Math.max(2, d.y1 - d.y0))
+						.attr("rx", 3)
+						.attr("fill", nodeFill)
+						.attr("stroke", (d) => (d.key === focusKey ? "var(--ink)" : "none"))
+						.attr("stroke-width", 2);
+					nd.append("text")
+						.attr("class", (d) => (d.key === focusKey ? "halo lbl-strong" : "halo"))
+						.attr("x", (d) => (d.col === 0 ? d.x0 - 8 : d.x1 + 8))
+						.attr("y", (d) => (d.y0 + d.y1) / 2)
+						.attr("dy", "0.35em")
+						.attr("text-anchor", (d) => (d.col === 0 ? "end" : "start"))
+						.text((d) => trunc(nodeLabel(d), d.col === 1 ? 34 : 36));
+					const near = (d) => new Set(g.links.filter((l) => l.source === d || l.target === d).flatMap((l) => [l.source, l.target]));
+					nd.on("pointerenter.hl", (ev, d) => {
+						link.attr("stroke-opacity", (l) => (l.source === d || l.target === d ? 0.6 : 0.08));
+						const n = near(d);
+						nd.style("opacity", (o) => (n.has(o) || o === d ? 1 : 0.35));
+					}).on("pointerleave.hl", () => {
+						link.attr("stroke-opacity", (l) => (l.source.col === 0 ? 0.3 : 0.15));
+						nd.style("opacity", 1);
+					});
+					hover(nd, (d) => `<b>${esc(nodeLabel(d))}</b>${d.type === "control" ? `<div>${esc(d.obj.objective)}</div>` : ""}${d.type === "item" ? tipRow(null, FW_LABEL[d.obj.fw]) : ""}`);
+				}
+
+				// ---------- tree ----------
+				const treeLabel = (d) => {
+					const n = d.data;
+					const base = n.type === "group" ? n.label : n.type === "item" ? itemName(n.obj) : n.type === "control" ? `${n.obj.id} ${n.obj.name}` : titleOf[n.type](n.obj);
+					return n.value != null ? `${base}  ${fmt(n.value)}` : base;
+				};
+				function drawTree(el, f) {
+					const data = treeModel[f.type](f.obj);
+					// a lone group adds nothing: hang its children on the root
+					if (data.children?.length === 1 && data.children[0].type === "group") data.children = data.children[0].children;
+					const rootH = d3.hierarchy(data, (d) => d.children);
+					// remember hidden children
+					rootH.each((d) => {
+						if (d.data._kids && !d.children) d._kids = d.data._kids;
+					});
+					const W = Math.max(900, el.clientWidth);
+					const svg = d3.select(el).append("svg");
+					const g = svg.append("g");
+					const dx = 22,
+						dy = 300;
+					function expand(d) {
+						if (d._kids && !d.children) {
+							d.children = d._kids.map((k) => {
+								const h = d3.hierarchy(k, (x) => x.children);
+								h.each((x) => {
+									x.depth += d.depth + 1;
+									if (x.data._kids && !x.children) x._kids = x.data._kids;
+								});
+								h.parent = d;
+								return h;
+							});
+							d._kids = null;
+							d._open = d.children;
+						} else if (d._open && !d.children) d.children = d._open;
+						else if (d.children) {
+							d._open = d.children;
+							d.children = null;
+						}
+					}
+					function update() {
+						const layout = d3.tree().nodeSize([dx, dy]);
+						layout(rootH);
+						let x0 = Infinity,
+							x1 = -Infinity;
+						rootH.each((d) => ((x0 = Math.min(x0, d.x)), (x1 = Math.max(x1, d.x))));
+						const H = x1 - x0 + 40;
+						const depth = d3.max(rootH.descendants(), (d) => d.depth);
+						svg.attr("width", Math.max(W, 40 + (depth + 1) * dy)).attr("height", H);
+						g.attr("transform", `translate(24,${-x0 + 20})`);
+						g.selectAll("*").remove();
+						g.append("g")
+							.selectAll("path")
+							.data(rootH.links())
+							.join("path")
+							.attr("class", "tlink")
+							.attr(
+								"d",
+								d3
+									.linkHorizontal()
+									.x((d) => d.y)
+									.y((d) => d.x)
+							);
+						const nd = g
+							.append("g")
+							.selectAll("g")
+							.data(rootH.descendants())
+							.join("g")
+							.attr("class", "tnode")
+							.attr("transform", (d) => `translate(${d.y},${d.x})`);
+						const collapsible = (d) => d._kids || d._open || d.children;
+						nd.append("circle")
+							.attr("r", (d) => (d.depth === 0 ? 6 : 4.5))
+							.attr("fill", (d) => (d.children ? "var(--bg)" : collapsible(d) ? (d.data.type === "group" ? "var(--ink2)" : nodeFill(d.data)) : "var(--bg)"))
+							.attr("stroke", (d) => (d.data.type === "group" ? "var(--ink2)" : nodeFill(d.data)))
+							.attr("stroke-width", 2)
+							.on("click", (ev, d) => {
+								if (!collapsible(d) || d.depth === 0) return;
+								expand(d);
+								update();
+							});
+						nd.filter((d) => d.data.type === "group" || d.depth === 0)
+							.append("text")
+							.attr("class", (d) => (d.depth === 0 ? "halo lbl-strong" : "halo lbl-strong"))
+							.attr("x", 10)
+							.attr("dy", "0.35em")
+							.style("cursor", (d) => (d.depth ? "pointer" : null))
+							.text((d) => trunc(treeLabel(d), d.depth ? 44 : 34))
+							.on("click", (ev, d) => {
+								if (!d.depth) return;
+								expand(d);
+								update();
+							});
+						nd.filter((d) => d.data.type !== "group" && d.depth > 0)
+							.append("a")
+							.attr("href", (d) => hrefOf[d.data.type](d.data.obj))
+							.append("text")
+							.attr("class", "halo")
+							.attr("x", 10)
+							.attr("dy", "0.35em")
+							.text((d) => trunc(treeLabel(d), 44));
+						hover(
+							nd.filter((d) => d.data.type === "control"),
+							(d) => `<b>${esc(d.data.obj.id)} ${esc(d.data.obj.name)}</b><div>${esc(d.data.obj.objective)}</div>`
+						);
+					}
+					update();
 				}
 
 				// ---------- search ----------
@@ -640,30 +928,74 @@
 				});
 
 				// ---------- render ----------
+				let fw = "all";
+				let lastList = null;
 				const trail = [];
+				function crumbs(f) {
+					const parts = [`<a href="#">Navigator</a>`];
+					if (f?.type === "list") parts.push(`<span class="cur">${LISTS[f.obj][0]}</span>`);
+					else if (f) {
+						const list = lastList || LIST_OF[f.type];
+						parts.push(`<a href="#by/${list}">${LISTS[list][0]}</a>`);
+						const h = hrefOf[f.type](f.obj);
+						const at = trail.indexOf(h);
+						if (at >= 0) trail.splice(at + 1);
+						else trail.push(h);
+						while (trail.length > 5) trail.shift();
+						trail.forEach((t) => {
+							const r = resolve(t);
+							parts.push(t === h ? `<span class="cur">${esc(trunc(titleOf[r.type](r.obj), 50))}</span>` : `<a href="${t}">${esc(trunc(titleOf[r.type](r.obj), 40))}</a>`);
+						});
+					}
+					crumbsEl.innerHTML = parts.join(`<span class="sep">/</span>`);
+				}
+				function detail(f) {
+					const usesFw = mode === "chain" && ["risk", "sub", "control"].includes(f.type);
+					ui.chart.innerHTML = `<div class="page"><section class="focus">${head[f.type](f.obj)}</section><div class="modebar"></div><div class="viz"></div><div class="below"></div></div>`;
+					const bar = ui.chart.querySelector(".modebar");
+					segmented(bar, [["chain", "Chain"], ["tree", "Tree"], ["lists", "Lists"]], mode, (v) => {
+						mode = v;
+						try {
+							localStorage.setItem(MODE_KEY, v);
+						} catch {}
+						detail(f);
+					});
+					if (usesFw) {
+						const sel = document.createElement("select");
+						sel.className = "search";
+						sel.style.minWidth = "0";
+						sel.innerHTML = `<option value="all">All frameworks</option>` + FW_ORDER.map((k) => `<option value="${k}">${esc(FW_LABEL[k])}</option>`).join("");
+						sel.value = fw;
+						sel.onchange = () => ((fw = sel.value), detail(f));
+						bar.appendChild(sel);
+					}
+					const viz = ui.chart.querySelector(".viz");
+					const below = ui.chart.querySelector(".below");
+					if (mode === "chain") drawChain(viz, f, fw);
+					else if (mode === "tree") drawTree(viz, f);
+					else below.innerHTML = listsModel[f.type](f.obj).join("");
+					below.insertAdjacentHTML("beforeend", riskSection[f.type](f.obj));
+					ui.chart.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => drawer.open(...drawerSets[b.dataset.all])));
+				}
 				function render() {
 					tip.hide();
 					drawer.close();
 					results.classList.remove("on");
 					const f = resolve(location.hash);
+					crumbs(f);
 					if (!f) {
+						trail.length = 0;
 						ui.chart.innerHTML = startPage();
-						trailEl.innerHTML = "";
 						document.title = "Navigator | AI Risk Repository";
-						return;
+					} else if (f.type === "list") {
+						trail.length = 0;
+						lastList = f.obj;
+						ui.chart.innerHTML = listPage(f.obj);
+						document.title = `${LISTS[f.obj][0]} | Navigator`;
+					} else {
+						document.title = `${titleOf[f.type](f.obj)} | Navigator`;
+						detail(f);
 					}
-					const h = hrefOf[f.type](f.obj);
-					const at = trail.indexOf(h);
-					if (at >= 0) trail.splice(at, 1);
-					trail.push(h);
-					if (trail.length > 10) trail.shift();
-					trailEl.innerHTML = trail.map((t) => `<a href="${t}" class="${t === h ? "cur" : ""}">${esc(titleOf[resolve(t).type](resolve(t).obj))}</a>`).join("");
-
-					const p = page[f.type](f.obj);
-					document.title = `${titleOf[f.type](f.obj)} | Navigator`;
-					ui.chart.innerHTML = `<div class="nav"><section class="focus">${p.head}</section><div class="ego"></div><div class="cols">${p.body.join("")}</div></div>`;
-					ego(ui.chart.querySelector(".ego"), f, p.ego);
-					ui.chart.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => drawer.open(...drawerSets[b.dataset.all])));
 					window.scrollTo(0, 0);
 				}
 				window.addEventListener("hashchange", render);
