@@ -7,8 +7,8 @@
 		<link rel="stylesheet" href="shared.css?v=6" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="shared.js?v=6"></script>
-		<link rel="stylesheet" href="navigator-home.css?v=4" />
-		<script src="navigator-home.js?v=2"></script>
+		<link rel="stylesheet" href="navigator-home.css?v=5" />
+		<script src="navigator-home.js?v=3"></script>
 		<style>
 			/* search lives in the header on desktop and floats at the bottom on phones */
 			.top h1 {
@@ -277,7 +277,7 @@
 				margin: 0 0 12px;
 				max-width: 80ch;
 			}
-			/* centered content column; the header bar stays full-bleed but its contents line up with it */
+			/* centered content column */
 			:root {
 				--wrap: 1840px;
 			}
@@ -285,9 +285,6 @@
 			.crumbs {
 				max-width: var(--wrap);
 				margin-inline: auto;
-			}
-			.top {
-				padding-inline: max(24px, calc((100% - var(--wrap)) / 2 + 24px));
 			}
 			/* wide screens: a detail page has 3-4 sections, so stretch them across one row instead of balancing columns */
 			@media (min-width: 1280px) {
@@ -665,7 +662,7 @@
 				ui.controls.remove();
 
 				// ---------- home ----------
-				const homeCtx = { risks, subs, papers, controls, catalog, items, fwItems, risksOfItem, hrefOf, titleOf, itemName, LISTS, makeFinder, finders };
+				const homeCtx = { risks, subs, subMap, papers, controls, controlMap, catalog, items, fwItems, risksOfItem, hrefOf, titleOf, itemName, LISTS, makeFinder, finders };
 
 				// ---------- render ----------
 				let lastList = null;
