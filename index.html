@@ -311,35 +311,27 @@
 					font-size: 12px;
 				}
 			}
-			/* control page: technical control as summary, owners, steps, targets, testing and evidence */
+			/* control page: one centered column; owners, steps, targets, testing and evidence */
+			body.at-control .page,
+			body.at-control .crumbs {
+				max-width: 1320px;
+			}
+			body.at-control .below .item .nm {
+				white-space: normal;
+				overflow: visible;
+			}
 			.spec {
-				max-width: 1120px;
-				margin: 8px 0 16px;
-				padding: 20px 24px 24px;
-				border-radius: 12px;
-				background: var(--hover);
+				margin: 24px 0 8px;
 			}
 			.spec h3 {
-				font-size: 13px;
+				font-size: 15px;
 				font-weight: 600;
-				margin: 0 0 8px;
-			}
-			.spec .sp-head {
-				color: var(--muted);
-				font-weight: 500;
-			}
-			.focus .spec p.sp-sum {
-				font-size: 17px;
-				line-height: 1.45;
-				color: var(--ink);
-				margin: 0 0 12px;
-				max-width: 70ch;
+				margin: 0 0 14px;
 			}
 			.sp-owners {
 				display: flex;
 				flex-wrap: wrap;
 				gap: 4px;
-				margin-bottom: 24px;
 			}
 			.sp-grid {
 				display: grid;
@@ -357,32 +349,33 @@
 				margin: 0;
 				padding: 0;
 				display: grid;
-				gap: 16px;
+				gap: 28px;
 			}
 			.sp-steps li {
 				counter-increment: step;
 				display: grid;
-				grid-template-columns: 24px minmax(0, 1fr);
+				grid-template-columns: 44px minmax(0, 1fr);
 				column-gap: 12px;
 				line-height: 1.5;
 			}
 			.sp-steps li::before {
 				content: counter(step);
 				grid-row: span 2;
-				width: 24px;
-				height: 24px;
-				border-radius: 50%;
-				border: 1px solid var(--axis);
-				display: grid;
-				place-items: center;
-				font-size: 12px;
+				font-size: 32px;
+				font-weight: 300;
+				line-height: 1;
 				font-variant-numeric: tabular-nums;
-				color: var(--ink2);
+				color: var(--muted);
 			}
 			.sp-steps b {
+				display: block;
+				margin-bottom: 4px;
+				font-size: 17px;
 				font-weight: 600;
 			}
 			.sp-steps span {
+				font-size: 15px;
+				line-height: 1.6;
 				color: var(--ink2);
 			}
 			.sp-targets {
@@ -396,7 +389,6 @@
 				gap: 4px;
 				padding: 12px;
 				border-radius: 8px;
-				background: var(--surface);
 				border: 1px solid var(--border);
 			}
 			.sp-tv {
@@ -440,14 +432,6 @@
 			@media (max-width: 900px) {
 				.sp-grid {
 					grid-template-columns: minmax(0, 1fr);
-				}
-			}
-			@media (max-width: 640px) {
-				.spec {
-					padding: 16px;
-				}
-				.focus .spec p.sp-sum {
-					font-size: 16px;
 				}
 			}
 			.focus p {
@@ -732,10 +716,18 @@
 					return sec(title, gs.length, gs.slice(0, n).map(rowFn).join(""));
 				}
 				// how each framework names something: "LLM01:2026 Prompt Injection"
+				const idLabel = (fw, id) =>
+					fw !== "owasp_aix"
+						? id
+						: id
+								.toLowerCase()
+								.replace(/^./, (c) => c.toUpperCase())
+								.replace(/\b(ai|io|i\/o)\b/gi, (w) => w.toUpperCase())
+								.replace(/\bdos\b/gi, "DoS");
 				function namedIn(refs, fws) {
 					const rows = fws
 						.filter((fw) => refs[fw]?.length)
-						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<a class="nmd" href="${esc(fwItemUrl(fw, id))}" target="_blank" rel="noopener"><b>${esc(id)}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</a>`).join("")}</dd>`)
+						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<a class="nmd" href="${esc(fwItemUrl(fw, id))}" target="_blank" rel="noopener"><b>${esc(idLabel(fw, id))}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</a>`).join("")}</dd>`)
 						.join("");
 					return rows ? `<dl class="named">${rows}</dl>` : "";
 				}
@@ -820,7 +812,7 @@
 						return sec("Risks", gc.length, gc.map(([g, v]) => riskRow(g, fmt(v))).join(""), `<button data-all="paper">All sources</button>`);
 					},
 				};
-				// a control's technical control, split into summary, owners, steps, targets, testing and evidence
+				// a control's technical control: owners, steps, targets, testing and evidence
 				const CHECK = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 				function specBlock(sp) {
 					// only figures make good tiles; cadences like "weekly" are already under Testing
@@ -828,10 +820,8 @@
 					const targets = figs.length
 						? `<section class="sp-sec"><h3>Targets</h3><div class="sp-targets">${figs.map((t) => `<div class="sp-t"><span class="sp-tv">${esc(t.value)}</span><span class="sp-tl">${esc(t.label)}</span></div>`).join("")}</div></section>`
 						: "";
-					return `<div class="spec">
-						<h3 class="sp-head">Technical control</h3>
-						<p class="sp-sum">${esc(sp.summary)}</p>
-						<div class="sp-owners">${sp.owners.map((o) => `<span class="chip">${esc(o)}</span>`).join("")}</div>
+					return `<div class="sp-owners">${sp.owners.map((o) => `<span class="chip">${esc(o)}</span>`).join("")}</div>
+					<div class="spec">
 						<div class="sp-grid">
 							<section class="sp-sec"><h3>Implementation</h3><ol class="sp-steps">${sp.steps.map((x) => `<li><b>${esc(x.title)}</b><span>${esc(x.text)}</span></li>`).join("")}</ol></section>
 							<div class="sp-side">
@@ -994,6 +984,7 @@
 					const f = resolve(location.hash);
 					if (f?.type === "redirect") return location.replace(f.to);
 					crumbs(f);
+					document.body.classList.toggle("at-control", f?.type === "control");
 					if (!f) {
 						trail.length = 0;
 						ui.chart.innerHTML = "";
