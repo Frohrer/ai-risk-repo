@@ -776,8 +776,8 @@
 						const cs = g.controlStats.slice(0, 10);
 						const max = cs[0]?.n || 1;
 						return [
-							sec("Controls", g.controlStats.length, cs.map((st, i) => ctlRow(st.c, fmt(st.n), bar(st.n, max), i ? "" : "primary")).join("")),
-							sec("Related risks", rel.length, rel.map((e) => riskRow(e.g, fmt(e.g.entries.length), `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
+							sec("Controls", null, cs.map((st, i) => ctlRow(st.c, fmt(st.n), bar(st.n, max), i ? "" : "primary")).join("")),
+							sec("Related risks", null, rel.map((e) => riskRow(e.g, fmt(e.g.entries.length), `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
 						];
 					},
 					sub(s) {
@@ -804,7 +804,7 @@
 					risk: (g) => {
 						drawerSets.src = [`${g.name}: sources`, g.entries];
 						const named = namedIn(g.frameworks, RISK_FW);
-						return (named ? sec("Framework representation", null, named) : "") + sec("Sources", g.entries.length, g.entries.slice(0, 15).map(entryRow).join(""), g.entries.length > 15 ? `<button data-all="src">All</button>` : "");
+						return (named ? sec("Framework representation", null, named) : "") + sec("Sources", null, g.entries.slice(0, 15).map(entryRow).join(""), g.entries.length > 15 ? `<button data-all="src">All</button>` : "");
 					},
 					sub: (s) => riskList("sub", "Risks", [...s.groups].sort((a, b) => b.entries.length - a.entries.length), 40),
 					control: (c) => {
@@ -843,7 +843,7 @@
 				}
 				const head = {
 					risk: (g) => `<h2>${swRisk(g)}<span>${esc(g.name)}</span></h2>
-						<div class="meta"><a href="${hrefOf.sub(subMap.get(g.sub))}">${esc(g.subLabel)}</a><span>${esc(DOMAINS[g.domain])}</span><span>${fmt(g.entries.length)} sources</span></div>
+						<div class="meta"><a href="${hrefOf.sub(subMap.get(g.sub))}">${esc(g.subLabel)}</a></div>
 						${g.description ? `<p>${esc(g.description)}</p>` : ""}`,
 					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
 						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.groups.length)} risks</span><span>${fmt(s.risks.length)} sources</span></div>`,
