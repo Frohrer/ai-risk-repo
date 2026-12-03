@@ -789,7 +789,7 @@
 						const bySub = subCounts(c.risks);
 						const named = namedIn(c.refs, OBLIGATION_FW);
 						return [
-							named ? sec("Named in frameworks", null, named) : "",
+							named ? sec("Framework representation", null, named) : "",
 							sec("Often paired with", paired.length, paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
 							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
 						];
@@ -846,7 +846,7 @@
 						return `<h2>${swRisk(g)}<span>${esc(g.name)}</span></h2>
 						<div class="meta"><a href="${hrefOf.sub(subMap.get(g.sub))}">${esc(g.subLabel)}</a><span>${esc(DOMAINS[g.domain])}</span><span>${fmt(g.entries.length)} sources</span></div>
 						${g.description ? `<p>${esc(g.description)}</p>` : ""}
-						${named ? `<div class="ctext"><h3>Named in frameworks</h3>${named}</div>` : ""}`;
+						${named ? `<div class="ctext"><h3>Framework representation</h3>${named}</div>` : ""}`;
 					},
 					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
 						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.groups.length)} risks</span><span>${fmt(s.risks.length)} sources</span></div>`,
