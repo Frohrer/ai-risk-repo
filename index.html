@@ -767,7 +767,7 @@
 					risk(g) {
 						const rel = relatedRisks(g);
 						const cs = g.controlStats.slice(0, 10);
-						const max = cs[0]?.n || 1;
+						const max = d3.max(cs, (st) => st.n) || 1;
 						return [
 							sec("Controls", null, cs.map((st) => ctlRow(st.c, fmt(st.n), bar(st.n, max))).join("")),
 							sec("Related risks", null, rel.map((e) => riskRow(e.g, fmt(e.g.entries.length), `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
@@ -802,7 +802,7 @@
 					sub: (s) => riskList("sub", "Risks", [...s.groups].sort((a, b) => b.entries.length - a.entries.length), 40),
 					control: (c) => {
 						const gs = c.groups.slice(0, 20);
-						const max = gs[0]?.n || 1;
+						const max = d3.max(gs, (o) => o.n) || 1;
 						drawerSets.ctl = [`${c.id} ${c.name}`, c.risks];
 						return sec("Risks", c.groups.length, gs.map((o) => riskRow(o.g, fmt(o.n), bar(o.n, max))).join(""), c.groups.length > 20 ? `<button data-all="ctl">All sources</button>` : "");
 					},
