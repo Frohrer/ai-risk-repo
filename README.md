@@ -8,12 +8,13 @@ Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html
 |---|---|
 | `csv.csv` | MIT AI Risk Database v4 (updated 2025-12-03), converted from `data/raw/mit-ai-risk.xlsx` |
 | `data/controls.json` | 83 technical controls in 13 families, each cross-referenced to OWASP LLM Top 10 (2026 and 2025), OWASP Agentic Top 10 (2026), OWASP ML Top 10, OWASP AI Exchange, MITRE ATLAS, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001 Annex A and the EU AI Act |
-| `data/risk-controls.json` | Each risk (by `Ev_ID`) mapped to 2-5 controls, most relevant first |
+| `data/risks.json` | The canonical risks: MIT entries grouped by sub-domain, with the OWASP and NIST AI 600-1 items that name each one |
+| `data/risk-controls.json` | Each MIT entry (by `Ev_ID`) mapped to 2-5 controls, most relevant first |
 | `data/control-text.json` | The technical control requirements for each risk and each control |
 
 ## Updating
 
-Steps 2, 3 and 6 run in Docker; steps 4 and 5 run on the host.
+Steps 2, 3 and 7 run in Docker; steps 4 to 6 run on the host.
 
 ```bash
 # 1. fetch the latest MIT workbook
@@ -28,10 +29,13 @@ docker compose run --rm tools python scripts/controls_catalog.py
 # 4. map risks to controls (cached per batch in data/mapping-cache/)
 python3 -I scripts/map_controls.py
 
-# 5. update the technical control text (cached per batch in data/control-text-cache/)
+# 5. group the entries into canonical risks (cached per sub-domain in data/aggregate-cache/)
+python3 -I scripts/aggregate_risks.py
+
+# 6. update the technical control text (cached per batch in data/control-text-cache/)
 python3 -I scripts/control_text.py
 
-# 6. preview at http://localhost:8087
+# 7. preview at http://localhost:8087
 docker compose up -d web
 ```
 

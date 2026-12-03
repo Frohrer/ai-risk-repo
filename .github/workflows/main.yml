@@ -48,4 +48,5 @@ jobs:
             data/raw/**
             data/mapping-cache/**
             data/control-text-cache/**
+            data/aggregate-cache/**
             LICENSE

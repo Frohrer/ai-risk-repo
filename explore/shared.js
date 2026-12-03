@@ -24,7 +24,7 @@ function causal(v) {
 // site root, from this script's own URL (it lives in /explore/)
 const ROOT = new URL("../", document.currentScript.src).href;
 
-const DATA_VERSION = "4.0-5";
+const DATA_VERSION = "4.1-1";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
@@ -32,7 +32,8 @@ function loadData() {
 		d3.json(`${ROOT}data/controls.json?v=${DATA_VERSION}`),
 		d3.json(`${ROOT}data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
 		d3.json(`${ROOT}data/control-text.json?v=${DATA_VERSION}`).catch(() => ({ texts: {} })),
-	]).then(([rows, catalog, mapping, ctext]) => {
+		d3.json(`${ROOT}data/risks.json?v=${DATA_VERSION}`).catch(() => ({ risks: [] })),
+	]).then(([rows, catalog, mapping, ctext, agg]) => {
 		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], text: ctext.controls?.[c.id] || "", spec: ctext.control_specs?.[c.id] || null }]));
 		const papers = new Map();
 		for (const r of rows) {
@@ -81,9 +82,36 @@ function loadData() {
 			paper.risks.push(risk);
 			subs.get(sub).risks.push(risk);
 		}
+		// canonical risks: groups of MIT entries, each with its controls ranked by how often and how early they are mapped
+		const entryMap = new Map(risks.map((e) => [e.id, e]));
+		for (const s of subs.values()) s.groups = [];
+		for (const c of controlMap.values()) c.groups = [];
+		const groups = agg.risks.map((g) => {
+			const entries = g.members.map((u) => entryMap.get(u)).filter(Boolean);
+			const sub = subs.get(g.sub);
+			const grp = { id: g.id, name: g.name, description: g.description, sub: g.sub, domain: sub?.domain ?? "X", subLabel: sub ? `${sub.code === "X" ? "" : sub.code + " "}${sub.name}` : g.sub, entries, frameworks: g.frameworks || {} };
+			const score = new Map();
+			for (const e of entries) {
+				e.group = grp;
+				e.controls.forEach((c, i) => {
+					const st = score.get(c) || { c, n: 0, prim: 0, w: 0 };
+					st.n++;
+					if (!i) st.prim++;
+					st.w += 1 / (i + 1);
+					score.set(c, st);
+				});
+			}
+			grp.controlStats = [...score.values()].sort((a, b) => b.w - a.w);
+			grp.controls = grp.controlStats.map((st) => st.c);
+			for (const st of grp.controlStats) st.c.groups.push({ g: grp, n: st.n, prim: st.prim, w: st.w });
+			sub?.groups.push(grp);
+			return grp;
+		});
+		for (const c of controlMap.values()) c.groups.sort((a, b) => b.w - a.w);
+		const groupMap = new Map(groups.map((g) => [g.id, g]));
 		const subList = [...subs.values()].sort((a, b) => d3.ascending(a.domain === "X" ? 9 : +a.domain, b.domain === "X" ? 9 : +b.domain) || d3.ascending(+a.code.split(".")[1] || 0, +b.code.split(".")[1] || 0));
 		const paperList = [...papers.values()].filter((p) => p.risks.length).sort((a, b) => d3.ascending(a.year, b.year) || d3.ascending(a.ref, b.ref));
-		return { risks, papers: paperList, subs: subList, subMap: subs, controls: [...controlMap.values()], controlMap, catalog, mapping };
+		return { risks, entryMap, groups, groupMap, papers: paperList, subs: subList, subMap: subs, controls: [...controlMap.values()], controlMap, catalog, mapping };
 	});
 	return _cache;
 }

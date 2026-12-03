@@ -1,0 +1,1 @@
+[{"name": "Unauthorized data disclosure and access", "description": "AI systems improperly collect, expose, or fail to restrict access to sensitive information and models, harming individuals and organizations through privacy violations and security breaches.", "members": ["14.02.00", "23.09.00", "24.08.00", "28.07.00", "58.05.02", "62.10.02", "62.28.00"]}]

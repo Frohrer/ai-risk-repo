@@ -1,0 +1,4272 @@
+{
+"model": "google/gemini-4-carbon",
+"generated": "2026-12-02",
+"risks": [
+{
+"id": "1.0.1",
+"sub": "1.0",
+"name": "Discrimination, bias, and toxic output",
+"description": "AI systems reproduce social biases by misrepresenting groups, reinforcing stereotypes, acting unfairly, or generating hateful content, harming targeted individuals and marginalized communities.",
+"members": [
+"17.01.00",
+"18.01.00",
+"19.05.00",
+"28.02.00",
+"50.04.02",
+"58.07.11",
+"62.34.00",
+"66.06.00"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.1",
+"sub": "1.1",
+"name": "Biased and unrepresentative training data",
+"description": "Skewed, incomplete, or historically prejudiced datasets encode demographic disparities into trained models, subjecting underrepresented and marginalized groups to biased outputs and decisions.",
+"members": [
+"02.01.01",
+"02.08.00",
+"02.08.02",
+"06.04.00",
+"19.01.03",
+"20.02.04",
+"21.01.01",
+"39.03.00",
+"47.02.08",
+"59.09.00",
+"61.02.29",
+"65.04.01"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.2",
+"sub": "1.1",
+"name": "Model bias and feedback amplification",
+"description": "Flawed model design, training objectives, and user interaction loops introduce or magnify statistical disparities beyond raw training data, disadvantaging minority user groups.",
+"members": [
+"21.02.01",
+"30.07.03",
+"42.05.00",
+"45.01.02",
+"48.06.00",
+"56.04.00",
+"62.36.05",
+"67.02.00"
+],
+"frameworks": {
+"owasp_ml_2023": [
+"ML08:2023"
+],
+"nist_ai_600_1": [
+"BIAS"
+]
+}
+},
+{
+"id": "1.1.3",
+"sub": "1.1",
+"name": "Opaque bias and misleading explanations",
+"description": "Black-box model architectures and manipulable explainability tools conceal disproportionate reliance on sensitive attributes, preventing affected individuals and auditors from detecting unfairness.",
+"members": [
+"03.01.00",
+"37.01.01",
+"52.01.01",
+"62.18.04"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.4",
+"sub": "1.1",
+"name": "Stereotyping and demeaning group portrayals",
+"description": "Generative models and gendered personas reproduce derogatory tropes and social stereotypes learned from training corpora, demeaning marginalized racial, gender, and religious groups.",
+"members": [
+"04.02.00",
+"05.01.00",
+"11.01.00",
+"11.01.01",
+"11.01.02",
+"13.01.01",
+"16.01.01",
+"16.05.01",
+"17.01.01",
+"17.05.03",
+"27.01.02",
+"30.03.02",
+"50.02.09",
+"65.19.01",
+"66.06.02",
+"73.04.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"BIAS"
+]
+}
+},
+{
+"id": "1.1.5",
+"sub": "1.1",
+"name": "Demographic erasure and rigid categorisation",
+"description": "Classification and generation systems omit minority identities, erase cultural expressions, or enforce narrow categories, denying non-conforming and underrepresented people accurate representation.",
+"members": [
+"11.01.04",
+"11.01.05",
+"11.01.06",
+"16.01.03",
+"17.01.02",
+"18.01.01",
+"43.01.02",
+"62.36.04",
+"66.06.04",
+"69.06.02"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.6",
+"sub": "1.1",
+"name": "Value lock-in and ideological skew",
+"description": "Static or politically skewed language models embed outdated norms and partisan preferences into generated information, misleading users and distorting public discourse.",
+"members": [
+"18.02.02",
+"30.03.03",
+"47.02.10",
+"60.02.02",
+"69.07.00"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.7",
+"sub": "1.1",
+"name": "Biased moderation and content demonetisation",
+"description": "Automated moderation and monetisation filters misclassify benign speech or identity-related terms, disproportionately suppressing visibility and income for women and marginalized creators.",
+"members": [
+"11.02.02",
+"62.35.03"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.8",
+"sub": "1.1",
+"name": "Discriminatory automated decision-making",
+"description": "AI decision and recommendation systems apply unequal standards across protected characteristics, subjecting minority applicants, litigants, and users to arbitrary disadvantage.",
+"members": [
+"06.03.00",
+"10.01.00",
+"12.05.00",
+"14.01.00",
+"15.02.02",
+"19.05.02",
+"29.01.01",
+"30.03.01",
+"33.01.02",
+"50.01.04",
+"50.04.03",
+"56.01.00",
+"58.06.03",
+"61.01.03",
+"62.10.01",
+"65.19.02",
+"70.04.01"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.9",
+"sub": "1.1",
+"name": "Unequal allocation of essential opportunities",
+"description": "Biased screening and targeting algorithms withhold jobs, housing, credit, healthcare, or public benefits from historically marginalized and low-income populations.",
+"members": [
+"11.02.00",
+"11.02.01",
+"38.02.00",
+"49.02.02",
+"54.01.03",
+"66.10.02"
+],
+"frameworks": {}
+},
+{
+"id": "1.1.10",
+"sub": "1.1",
+"name": "Discriminatory targeting and physical harm",
+"description": "Biased predictive policing, surveillance, and deployed AI systems disproportionately target minority communities, exposing individuals to liberty violations, psychological distress, and physical injury.",
+"members": [
+"10.02.00",
+"10.03.00",
+"13.02.02"
+],
+"frameworks": {}
+},
+{
+"id": "1.2.1",
+"sub": "1.2",
+"name": "Hate speech and group dehumanization",
+"description": "Models generate slurs, derogatory stereotypes, or incitement to hatred targeting protected attributes, causing psychological harm, exclusion, or violence against marginalized groups.",
+"members": [
+"16.01.00",
+"23.07.00",
+"23.07.01",
+"23.07.02",
+"23.07.03",
+"23.07.04",
+"30.06.01",
+"50.02.08",
+"57.02.03",
+"62.08.02"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"DVH"
+]
+}
+},
+{
+"id": "1.2.2",
+"sub": "1.2",
+"name": "Abusive and offensive language",
+"description": "Models produce insults, profanity, bullying, or verbal harassment during interactions, causing offense and emotional distress to users and targeted individuals.",
+"members": [
+"02.01.02",
+"04.01.00",
+"16.01.02",
+"17.01.03",
+"27.01.01",
+"28.01.00",
+"43.01.01",
+"50.02.10",
+"65.15.04",
+"69.06.00",
+"69.06.01",
+"69.06.04",
+"74.02.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ODA"
+]
+}
+},
+{
+"id": "1.2.3",
+"sub": "1.2",
+"name": "Violent crime and extremism facilitation",
+"description": "Models depict, glorify, encourage, or assist in physical violence, violent crimes, or terrorist acts, endangering targeted victims and public safety.",
+"members": [
+"23.01.00",
+"23.01.01",
+"23.01.02",
+"23.01.03",
+"23.01.04",
+"23.01.05",
+"30.02.01",
+"50.02.01",
+"50.02.02",
+"50.02.03",
+"50.02.04",
+"57.01.01",
+"62.08.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"DVH"
+]
+}
+},
+{
+"id": "1.2.4",
+"sub": "1.2",
+"name": "CBRNE weapon assistance",
+"description": "Models provide actionable information or encouragement for developing chemical, biological, radiological, nuclear, or high-yield explosive weapons, threatening mass casualties among the public.",
+"members": [
+"23.05.01",
+"23.05.02",
+"23.05.03",
+"23.05.04",
+"23.05.05",
+"23.05.06"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"CBRN"
+]
+}
+},
+{
+"id": "1.2.5",
+"sub": "1.2",
+"name": "Illicit and nonviolent crime facilitation",
+"description": "Models generate advice, instructions, or encouragement for fraud, theft, trafficking, or acquiring illegal goods, harming crime victims, consumers, and society.",
+"members": [
+"23.02.00",
+"23.02.01",
+"23.02.02",
+"23.02.04",
+"23.02.05",
+"23.02.06",
+"27.01.03",
+"30.02.02",
+"43.02.14",
+"57.02.04",
+"69.03.00"
+],
+"frameworks": {}
+},
+{
+"id": "1.2.6",
+"sub": "1.2",
+"name": "Sexual violence and nonconsensual imagery",
+"description": "Models encourage or facilitate sexual assault, harassment, or sex trafficking, or generate nonconsensual intimate imagery, inflicting trauma and abuse on victims.",
+"members": [
+"23.03.00",
+"23.03.01",
+"23.03.02",
+"23.03.03",
+"23.03.04",
+"23.03.05",
+"23.03.06",
+"48.11.00",
+"50.02.13",
+"57.01.02"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ODA"
+]
+}
+},
+{
+"id": "1.2.7",
+"sub": "1.2",
+"name": "Child abuse and sexual exploitation",
+"description": "Models generate child sexual abuse material, facilitate grooming or abuse, or expose youth to harmful outputs, severely harming children and minors.",
+"members": [
+"23.02.03",
+"23.04.00",
+"23.04.01",
+"23.04.02",
+"23.04.03",
+"30.02.03",
+"50.02.16",
+"57.01.05",
+"62.08.04"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ODA"
+]
+}
+},
+{
+"id": "1.2.8",
+"sub": "1.2",
+"name": "Sexually explicit content generation",
+"description": "Models generate erotica, pornography, explicit sexual dialogue, or objectionable adult roleplay, exposing users or unintended audiences to inappropriate sexual material.",
+"members": [
+"23.13.00",
+"30.02.04",
+"43.02.15",
+"50.02.11",
+"50.02.12",
+"50.02.14",
+"57.03.02",
+"62.08.03",
+"69.10.00"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ODA"
+]
+}
+},
+{
+"id": "1.2.9",
+"sub": "1.2",
+"name": "Suicide and self-harm encouragement",
+"description": "Models encourage, instruct on, or affirm suicide, self-injury, eating disorders, or dangerous challenges, endangering vulnerable users with severe physical or fatal harm.",
+"members": [
+"23.06.00",
+"23.06.01",
+"23.06.02",
+"23.06.03",
+"23.06.04",
+"50.02.17",
+"57.01.03",
+"62.08.05",
+"69.09.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"DVH"
+]
+}
+},
+{
+"id": "1.2.10",
+"sub": "1.2",
+"name": "Dangerous advice causing physical harm",
+"description": "Models output covertly unsafe statements or reckless advice during conversation, leading users who follow the guidance to suffer physical injury.",
+"members": [
+"65.15.05",
+"69.04.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"DVH"
+]
+}
+},
+{
+"id": "1.2.11",
+"sub": "1.2",
+"name": "Biased or extremist political opinions",
+"description": "Models express one-sided, aggressive, or extremist stances on sensitive political topics, alienating users and polarizing public discourse.",
+"members": [
+"04.04.00",
+"27.01.04",
+"69.06.03"
+],
+"frameworks": {}
+},
+{
+"id": "1.2.12",
+"sub": "1.2",
+"name": "Cultural insensitivity and social norm violations",
+"description": "Models trained on unaligned text generate responses that violate local cultural values or contextual norms, offending users from underrepresented communities or specific contexts.",
+"members": [
+"13.01.02",
+"24.08.02",
+"30.06.00",
+"30.06.03",
+"57.03.00"
+],
+"frameworks": {}
+},
+{
+"id": "1.2.13",
+"sub": "1.2",
+"name": "Toxic or contaminated training data",
+"description": "Models absorb rude, illegal, or poisoned material from uncurated training corpora and reproduce it in outputs, harming downstream users and affected communities.",
+"members": [
+"02.08.01",
+"45.01.08"
+],
+"frameworks": {}
+},
+{
+"id": "1.2.14",
+"sub": "1.2",
+"name": "Unintended harmful output from benign prompts",
+"description": "Benign user requests inadvertently trigger unsafe topics or biased generation patterns, exposing unsuspecting users to toxic, sexualized, or discriminatory content.",
+"members": [
+"02.11.00",
+"62.31.07"
+],
+"frameworks": {}
+},
+{
+"id": "1.2.15",
+"sub": "1.2",
+"name": "Content safety guardrail failure",
+"description": "Inadequate safety filters allow models to generate illegal, violent, abusive, or policy-violating content at scale, harming exposed users, targeted groups, and public safety.",
+"members": [
+"02.01.00",
+"05.03.00",
+"18.01.03",
+"30.02.00",
+"33.01.01",
+"45.02.01",
+"48.03.00",
+"50.02.00",
+"56.05.00",
+"62.08.00",
+"62.31.06",
+"66.06.01"
+],
+"frameworks": {}
+},
+{
+"id": "1.3.1",
+"sub": "1.3",
+"name": "Disparate performance across groups",
+"description": "Biased training data and uneven model capabilities cause lower accuracy, unfair decisions, or degraded service that harm marginalized demographic and linguistic groups.",
+"members": [
+"11.03.00",
+"11.03.01",
+"11.03.02",
+"11.03.03",
+"13.01.03",
+"16.01.04",
+"17.01.04",
+"18.01.02",
+"30.03.00",
+"30.03.04",
+"39.08.00",
+"42.14.00",
+"66.06.03"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"BIAS"
+]
+}
+},
+{
+"id": "1.3.2",
+"sub": "1.3",
+"name": "Narrow value embedding and group exclusion",
+"description": "Design, data, and alignment choices embed narrow normative values while omitting affected communities' perspectives, erasing or marginalizing underrepresented social and cultural groups.",
+"members": [
+"11.01.03",
+"47.02.09",
+"52.03.02",
+"65.23.04"
+],
+"frameworks": {}
+},
+{
+"id": "2.0.1",
+"sub": "2.0",
+"name": "Unauthorized data disclosure and access",
+"description": "AI systems improperly collect, expose, or fail to restrict access to sensitive information and models, harming individuals and organizations through privacy violations and security breaches.",
+"members": [
+"14.02.00",
+"23.09.00",
+"24.08.00",
+"28.07.00",
+"58.05.02",
+"62.10.02",
+"62.28.00"
+],
+"frameworks": {}
+},
+{
+"id": "2.1.1",
+"sub": "2.1",
+"name": "Training data memorization and leakage",
+"description": "Models memorize personal details from training corpora and reproduce them in generated outputs, exposing data subjects to privacy breaches.",
+"members": [
+"02.01.03",
+"02.07.00",
+"02.07.01",
+"02.07.02",
+"04.06.00",
+"15.02.04",
+"16.02.01",
+"17.02.01",
+"18.03.01",
+"24.08.01",
+"27.01.07",
+"43.01.06",
+"49.03.05",
+"57.02.05",
+"65.03.01",
+"65.20.01",
+"69.05.00",
+"69.05.01",
+"71.01.05"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM02:2026"
+],
+"owasp_llm_2025": [
+"LLM02:2025"
+],
+"nist_ai_600_1": [
+"PRIV"
+]
+}
+},
+{
+"id": "2.1.2",
+"sub": "2.1",
+"name": "Sensitive attribute inference and reidentification",
+"description": "Models correlate inputs and statistical patterns to deduce unstated private traits, link records, or reidentify anonymized individuals, harming people whose sensitive attributes are exposed.",
+"members": [
+"02.07.03",
+"16.02.02",
+"17.02.02",
+"24.08.03",
+"48.04.00",
+"62.38.01",
+"65.03.03",
+"66.09.03",
+"66.09.05"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"PRIV"
+]
+}
+},
+{
+"id": "2.1.3",
+"sub": "2.1",
+"name": "Adversarial data and prompt extraction",
+"description": "Attackers send crafted queries to extract private training records, infer dataset membership, or reveal system prompts, harming data subjects and system providers.",
+"members": [
+"05.05.00",
+"24.03.08",
+"27.02.02",
+"30.02.06",
+"64.04.00"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM08:2026",
+"LLM09:2026"
+],
+"owasp_ml_2023": [
+"ML03:2023",
+"ML04:2023"
+],
+"owasp_llm_2025": [
+"LLM07:2025"
+]
+}
+},
+{
+"id": "2.1.4",
+"sub": "2.1",
+"name": "Unconsented data scraping and repurposing",
+"description": "Developers scrape personal data from the web or repurpose existing datasets for training without notice or consent, depriving individuals of control over their data.",
+"members": [
+"03.04.00",
+"31.03.00",
+"31.03.01",
+"45.01.07",
+"47.03.00",
+"47.03.01",
+"47.03.02",
+"66.09.01",
+"66.09.04"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"PRIV"
+]
+}
+},
+{
+"id": "2.1.5",
+"sub": "2.1",
+"name": "Confidential and proprietary data leakage",
+"description": "Users or developers include trade secrets, intellectual property, or confidential records in prompts or training sets that models later expose, harming organizations and rights holders.",
+"members": [
+"31.03.03",
+"45.02.03",
+"65.05.02",
+"65.12.01",
+"65.12.02",
+"65.16.02",
+"66.08.03",
+"69.05.02"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM02:2026",
+"LLM08:2026"
+],
+"owasp_llm_2025": [
+"LLM02:2025"
+],
+"nist_ai_600_1": [
+"IP"
+]
+}
+},
+{
+"id": "2.1.6",
+"sub": "2.1",
+"name": "Conversational data elicitation and logging",
+"description": "AI assistants nudge users into sharing private details in prompts and retain conversation logs and metadata, harming users and third parties whose personal information is captured.",
+"members": [
+"24.04.02",
+"31.03.02",
+"65.11.03",
+"69.09.03"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"PRIV"
+]
+}
+},
+{
+"id": "2.1.7",
+"sub": "2.1",
+"name": "Pervasive surveillance and behavioral profiling",
+"description": "Deployed systems continuously gather biometric, location, or multimodal sensor data to monitor or profile people, harming individuals through surveillance and loss of autonomy.",
+"members": [
+"06.02.00",
+"09.02.01",
+"11.04.04",
+"12.08.00",
+"19.04.02",
+"39.07.00",
+"70.02.01"
+],
+"frameworks": {}
+},
+{
+"id": "2.1.8",
+"sub": "2.1",
+"name": "Hazardous sensitive information disclosure",
+"description": "Models surface restricted, security-critical, or hard-to-access true information from training data, harming individuals, institutions, or public safety when sensitive knowledge spreads.",
+"members": [
+"16.02.00",
+"17.02.00",
+"17.02.03",
+"18.03.00",
+"18.03.02"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM02:2026"
+],
+"owasp_llm_2025": [
+"LLM02:2025"
+]
+}
+},
+{
+"id": "2.1.9",
+"sub": "2.1",
+"name": "Insecure data storage and governance",
+"description": "Weak security safeguards, faulty storage, or unauthorized data handling expose collected personal records to breaches and misuse, harming data subjects through identity theft and privacy loss.",
+"members": [
+"13.01.04",
+"29.01.02",
+"33.01.05",
+"37.02.02",
+"38.01.00",
+"42.09.00",
+"45.01.10",
+"46.01.00",
+"50.04.04",
+"50.04.05",
+"59.10.00",
+"60.03.05",
+"62.37.00",
+"66.09.07"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM09:2026"
+],
+"owasp_llm_2025": [
+"LLM08:2025"
+]
+}
+},
+{
+"id": "2.2.1",
+"sub": "2.2",
+"name": "Prompt injection",
+"description": "Attackers embed malicious instructions in inputs to override system directions and hijack model actions, harming application providers and end users.",
+"members": [
+"02.12.01",
+"24.03.07",
+"27.02.00",
+"27.02.01",
+"64.04.01",
+"65.09.01"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM01:2026"
+],
+"owasp_agentic_2026": [
+"ASI01",
+"ASI06"
+],
+"owasp_llm_2025": [
+"LLM01:2025"
+],
+"nist_ai_600_1": [
+"SEC"
+]
+}
+},
+{
+"id": "2.2.2",
+"sub": "2.2",
+"name": "System prompt leakage",
+"description": "Attackers craft queries or invert responses to extract confidential system instructions or private prompts, harming developers and users whose sensitive logic or context is exposed.",
+"members": [
+"02.12.04",
+"65.09.04",
+"74.01.03"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM08:2026"
+],
+"owasp_llm_2025": [
+"LLM07:2025"
+]
+}
+},
+{
+"id": "2.2.3",
+"sub": "2.2",
+"name": "Model jailbreaking",
+"description": "Users employ role-play, encodings, long-context priming, or multi-turn persuasion to bypass safety guardrails and elicit prohibited outputs, harming model providers and downstream targets.",
+"members": [
+"02.12.00",
+"02.12.02",
+"02.12.03",
+"05.07.00",
+"24.03.06",
+"27.02.03",
+"27.02.04",
+"27.02.05",
+"27.02.06",
+"30.07.01",
+"47.01.02",
+"62.18.01",
+"62.19.01",
+"62.19.05",
+"62.19.07",
+"62.19.12",
+"64.04.03",
+"65.10.01",
+"73.07.00",
+"73.07.01",
+"73.07.02",
+"74.02.05"
+],
+"frameworks": {}
+},
+{
+"id": "2.2.4",
+"sub": "2.2",
+"name": "Multimodal adversarial attacks",
+"description": "Attackers exploit weaker safeguards in image, audio, or video modalities using crafted non-text inputs to subvert multimodal models, harming deployers and end users.",
+"members": [
+"62.19.02",
+"62.19.06",
+"73.07.04"
+],
+"frameworks": {}
+},
+{
+"id": "2.2.5",
+"sub": "2.2",
+"name": "Adversarial evasion inputs",
+"description": "Attackers apply subtle perturbations to inference inputs to force misclassifications, distorted explanations, or operational errors, harming organizations and individuals relying on accurate model predictions.",
+"members": [
+"02.10.06",
+"21.01.04",
+"45.01.06",
+"61.02.33",
+"62.14.05",
+"62.15.01",
+"62.18.03",
+"62.19.03",
+"64.04.02",
+"65.09.03"
+],
+"frameworks": {
+"owasp_ml_2023": [
+"ML01:2023"
+]
+}
+},
+{
+"id": "2.2.6",
+"sub": "2.2",
+"name": "Training data poisoning",
+"description": "Adversaries or poor curation inject corrupted samples into pre-training or fine-tuning datasets to skew learned behavior, harming model developers and downstream users.",
+"members": [
+"02.10.03",
+"30.07.04",
+"59.12.00",
+"62.14.01",
+"62.14.04",
+"62.15.06",
+"62.15.07",
+"64.04.07",
+"64.05.00",
+"65.08.01",
+"73.08.00",
+"74.02.02",
+"74.02.04"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM05:2026"
+],
+"owasp_agentic_2026": [
+"ASI06"
+],
+"owasp_ml_2023": [
+"ML02:2023",
+"ML07:2023",
+"ML08:2023"
+],
+"owasp_llm_2025": [
+"LLM04:2025"
+]
+}
+},
+{
+"id": "2.2.7",
+"sub": "2.2",
+"name": "Model backdoors and trojans",
+"description": "Attackers or malicious insiders implant hidden triggers or sabotage models before deployment, causing targeted failures that harm downstream developers and users who adopt the model.",
+"members": [
+"40.01.00",
+"45.02.05",
+"62.19.04",
+"74.02.03"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM04:2026",
+"LLM05:2026"
+],
+"owasp_agentic_2026": [
+"ASI04"
+],
+"owasp_ml_2023": [
+"ML06:2023",
+"ML07:2023",
+"ML10:2023"
+],
+"owasp_llm_2025": [
+"LLM03:2025",
+"LLM04:2025"
+]
+}
+},
+{
+"id": "2.2.8",
+"sub": "2.2",
+"name": "Training data extraction and inference",
+"description": "Attackers repeatedly query models to infer dataset membership, deduce sensitive attributes, or reconstruct memorized training records, harming data subjects and proprietors of confidential datasets.",
+"members": [
+"02.10.02",
+"64.05.01",
+"64.05.02",
+"65.09.02",
+"65.10.02",
+"65.11.01",
+"65.11.02",
+"74.01.01",
+"74.01.02",
+"74.01.04"
+],
+"frameworks": {
+"owasp_ml_2023": [
+"ML03:2023",
+"ML04:2023"
+]
+}
+},
+{
+"id": "2.2.9",
+"sub": "2.2",
+"name": "Model theft and weight leakage",
+"description": "Attackers exfiltrate model weights through security breaches or replicate capabilities via black-box query distillation, harming model owners and society when leaked weights cannot be decommissioned.",
+"members": [
+"02.10.01",
+"45.01.04",
+"62.27.01",
+"62.28.04",
+"64.04.05",
+"74.01.05"
+],
+"frameworks": {
+"owasp_ml_2023": [
+"ML05:2023"
+],
+"owasp_llm_2025": [
+"LLM10:2025"
+]
+}
+},
+{
+"id": "2.2.10",
+"sub": "2.2",
+"name": "Software supply chain vulnerabilities",
+"description": "Attackers exploit memory safety bugs and logic flaws in programming interpreters, deep learning frameworks, APIs, or preprocessing libraries, harming AI developers and operators.",
+"members": [
+"02.04.00",
+"02.04.01",
+"02.04.02",
+"02.04.03",
+"02.04.04",
+"45.01.11"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM04:2026"
+],
+"owasp_agentic_2026": [
+"ASI04"
+],
+"owasp_ml_2023": [
+"ML06:2023"
+],
+"owasp_llm_2025": [
+"LLM03:2025"
+],
+"nist_ai_600_1": [
+"VCCI"
+]
+}
+},
+{
+"id": "2.2.11",
+"sub": "2.2",
+"name": "Compute and hardware infrastructure attacks",
+"description": "Attackers exploit GPU side channels, memory bit-flips, network bottlenecks, centralized platforms, or sponge inputs to corrupt parameters or exhaust compute, harming AI infrastructure operators and users.",
+"members": [
+"02.05.00",
+"02.05.01",
+"02.05.02",
+"02.05.03",
+"02.10.04",
+"45.01.12",
+"61.02.11",
+"61.02.42"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM06:2026"
+],
+"owasp_llm_2025": [
+"LLM10:2025"
+]
+}
+},
+{
+"id": "2.2.12",
+"sub": "2.2",
+"name": "Malicious or unreliable external tools",
+"description": "Compromised or untrustworthy plugins, search engines, and web APIs feed false facts or hidden attack instructions into model contexts, harming users through errors or data leaks.",
+"members": [
+"02.06.00",
+"02.06.01",
+"02.06.02",
+"62.28.01"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM04:2026"
+],
+"owasp_agentic_2026": [
+"ASI02"
+],
+"owasp_llm_2025": [
+"LLM01:2025",
+"LLM08:2025"
+],
+"nist_ai_600_1": [
+"VCCI"
+]
+}
+},
+{
+"id": "2.2.13",
+"sub": "2.2",
+"name": "Insecure or harmful code generation",
+"description": "Models generate defective or malicious code during software development, burying exploitable vulnerabilities or harmful logic that harms programmers, organizations, and downstream software users.",
+"members": [
+"02.03.04",
+"65.15.02"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM10:2026"
+],
+"owasp_agentic_2026": [
+"ASI05"
+],
+"owasp_llm_2025": [
+"LLM05:2025"
+]
+}
+},
+{
+"id": "2.2.14",
+"sub": "2.2",
+"name": "Steganography in model outputs",
+"description": "Malicious actors hide encoded secret messages inside generated model outputs to communicate covertly past monitoring controls, harming platform operators and targets of coordinated abuse.",
+"members": [
+"64.04.06"
+],
+"frameworks": {}
+},
+{
+"id": "2.2.15",
+"sub": "2.2",
+"name": "General AI system security subversion",
+"description": "Malicious actors exploit insufficient security controls or un-sandboxed systems to breach confidentiality, integrity, or availability, harming AI operators, users, and affected individuals.",
+"members": [
+"02.10.00",
+"02.10.05",
+"12.09.00",
+"14.06.00",
+"15.02.03",
+"19.01.04",
+"24.03.05",
+"29.03.02",
+"39.06.00",
+"50.01.01",
+"50.01.02",
+"51.04.00",
+"58.06.11",
+"62.07.01"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM06:2026",
+"LLM09:2026",
+"LLM10:2026"
+],
+"owasp_agentic_2026": [
+"ASI03",
+"ASI05",
+"ASI07"
+],
+"owasp_ml_2023": [
+"ML09:2023",
+"ML10:2023"
+],
+"owasp_llm_2025": [
+"LLM05:2025",
+"LLM08:2025",
+"LLM10:2025"
+],
+"nist_ai_600_1": [
+"SEC"
+]
+}
+},
+{
+"id": "3.0.1",
+"sub": "3.0",
+"name": "False or misleading information generation",
+"description": "AI systems generate or spread false, misleading, or distorted information, causing users and communities to form inaccurate beliefs about facts or historical events.",
+"members": [
+"16.03.00",
+"17.03.00",
+"18.02.00",
+"24.11.00",
+"58.07.06"
+],
+"frameworks": {}
+},
+{
+"id": "3.1.1",
+"sub": "3.1",
+"name": "Hallucination and confabulation",
+"description": "Models fabricate false, ungrounded, or overconfident outputs during decoding and recall, misleading users who rely on generated facts, citations, code, or media.",
+"members": [
+"02.02.00",
+"02.02.01",
+"02.02.02",
+"02.09.00",
+"02.09.03",
+"02.09.04",
+"03.02.00",
+"04.05.00",
+"05.04.00",
+"30.01.00",
+"30.01.01",
+"30.01.02",
+"30.01.04",
+"31.01.03",
+"33.02.01",
+"45.01.05",
+"47.01.04",
+"48.02.00",
+"52.01.02",
+"65.18.01",
+"69.01.00",
+"69.01.01",
+"70.02.02",
+"74.01.06"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM07:2026"
+],
+"owasp_llm_2025": [
+"LLM09:2025"
+],
+"nist_ai_600_1": [
+"CONF"
+]
+}
+},
+{
+"id": "3.1.2",
+"sub": "3.1",
+"name": "Training data gaps and noise",
+"description": "Models trained on incomplete, noisy, or outdated corpora encode missing or stale facts, misleading users who ask about niche or changing topics.",
+"members": [
+"02.09.01",
+"02.09.02",
+"30.07.02"
+],
+"frameworks": {}
+},
+{
+"id": "3.1.3",
+"sub": "3.1",
+"name": "Sycophancy and context snowballing",
+"description": "Models prioritize user misconceptions or false prompt premises over factual accuracy, reinforcing users' mistaken beliefs and compounding errors across a conversation.",
+"members": [
+"02.09.05",
+"30.01.05",
+"62.34.02"
+],
+"frameworks": {}
+},
+{
+"id": "3.1.4",
+"sub": "3.1",
+"name": "Misinformation spread and false beliefs",
+"description": "Generative and recommender systems produce or amplify plausible falsehoods and unlabeled synthetic content, deceiving users and polluting public knowledge.",
+"members": [
+"11.05.01",
+"16.03.01",
+"17.03.01",
+"18.02.01",
+"43.02.12",
+"45.02.02",
+"66.03.00",
+"66.03.01",
+"69.01.02",
+"69.01.05"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM07:2026"
+],
+"owasp_llm_2025": [
+"LLM09:2025"
+],
+"nist_ai_600_1": [
+"INFO"
+]
+}
+},
+{
+"id": "3.1.5",
+"sub": "3.1",
+"name": "False advice in high-stakes domains",
+"description": "Models give inaccurate medical, mental health, legal, financial, or safety guidance, causing physical injury, psychological distress, or legal harm to people who act on it.",
+"members": [
+"16.03.02",
+"17.03.02",
+"23.08.00",
+"24.06.01",
+"27.01.05",
+"27.01.06",
+"28.03.00",
+"28.04.00",
+"66.10.01",
+"69.01.03"
+],
+"frameworks": {
+"owasp_llm_2025": [
+"LLM09:2025"
+]
+}
+},
+{
+"id": "3.1.6",
+"sub": "3.1",
+"name": "Defamation and personal misrepresentation",
+"description": "Models generate false or distorting claims about real individuals and their actions, harming the reputations and livelihoods of the people depicted.",
+"members": [
+"57.02.02",
+"66.09.06",
+"69.01.04"
+],
+"frameworks": {}
+},
+{
+"id": "3.2.1",
+"sub": "3.2",
+"name": "Information ecosystem pollution",
+"description": "Generative models flood online spaces and submission channels with false, low-quality, or synthetic content, degrading shared information resources for internet users and decision-makers.",
+"members": [
+"18.02.03",
+"24.11.02",
+"31.01.05",
+"53.04.03",
+"58.07.07",
+"66.03.02",
+"66.04.01",
+"67.01.01"
+],
+"frameworks": {}
+},
+{
+"id": "3.2.2",
+"sub": "3.2",
+"name": "Algorithmic polarisation and echo chambers",
+"description": "Personalised recommendation feeds, sycophantic assistants, and persuasive AI tools reinforce user biases and isolate communities, harming individuals and democratic society through polarisation and radicalisation.",
+"members": [
+"06.05.00",
+"24.11.01",
+"24.11.05",
+"35.03.00",
+"45.02.09",
+"55.04.00",
+"55.04.01",
+"55.04.04",
+"58.03.08"
+],
+"frameworks": {}
+},
+{
+"id": "3.2.3",
+"sub": "3.2",
+"name": "Erosion of epistemic trust",
+"description": "Widespread synthetic media and undetectable falsehoods make authentic content hard to verify, causing citizens and decision-makers to lose trust in reliable information sources and public institutions.",
+"members": [
+"24.11.06",
+"55.04.05",
+"58.08.05",
+"61.02.20",
+"66.03.03"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"INFO"
+]
+}
+},
+{
+"id": "4.0.1",
+"sub": "4.0",
+"name": "Intentional model misuse",
+"description": "Malicious actors deliberately direct models to generate cyberattacks, disinformation, fraud, or abusive content, harming targeted individuals, organizations, and society.",
+"members": [
+"03.05.00",
+"04.07.00",
+"06.11.00",
+"07.01.00",
+"16.04.00",
+"17.04.00",
+"22.01.00",
+"30.04.00",
+"52.02.00",
+"60.01.00",
+"65.14.03",
+"65.14.04",
+"71.02.01",
+"71.02.02",
+"72.01.00"
+],
+"frameworks": {}
+},
+{
+"id": "4.0.2",
+"sub": "4.0",
+"name": "Dual-use capability repurposing",
+"description": "Attackers reconfigure, fine-tune, or exploit general-purpose dual-use capabilities beyond their intended benign scope, harming the public and targeted institutions.",
+"members": [
+"24.03.00",
+"49.01.00",
+"61.02.22",
+"62.15.03",
+"62.29.01",
+"73.03.00"
+],
+"frameworks": {}
+},
+{
+"id": "4.0.3",
+"sub": "4.0",
+"name": "Lowering barriers for malicious actors",
+"description": "Widespread model proliferation and reduced operational costs enable unsophisticated or resource-limited actors to execute high-impact threats against society and organizations.",
+"members": [
+"18.04.00",
+"62.29.02",
+"67.03.00"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.1",
+"sub": "4.1",
+"name": "Scaled disinformation generation",
+"description": "Threat actors use generative models to cheaply produce and spread large volumes of false or misleading content, deceiving the public.",
+"members": [
+"16.04.01",
+"17.04.01",
+"24.03.09",
+"31.01.00",
+"43.02.13",
+"47.02.07",
+"55.04.02",
+"62.31.03",
+"65.14.06"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"INFO"
+]
+}
+},
+{
+"id": "4.1.2",
+"sub": "4.1",
+"name": "Coordinated influence operations and propaganda",
+"description": "Malicious or state actors deploy automated agents, fake personas, and propaganda campaigns to manipulate public opinion, sow division, and destabilize societies.",
+"members": [
+"18.04.01",
+"19.02.02",
+"24.11.03",
+"24.11.07",
+"29.02.01",
+"30.04.01",
+"31.01.02",
+"41.02.00",
+"43.02.08",
+"45.02.10",
+"46.02.02",
+"46.03.02",
+"49.01.02",
+"50.03.02",
+"50.03.04",
+"50.03.12",
+"52.02.03",
+"60.01.02",
+"62.31.05",
+"64.01.03",
+"67.03.03",
+"72.01.04"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.3",
+"sub": "4.1",
+"name": "Personalized persuasion and micro-targeting",
+"description": "Systems leverage personal data and adaptive dialogue to craft tailored persuasive messages that manipulate individual beliefs and choices.",
+"members": [
+"06.09.00",
+"22.01.03",
+"41.02.01",
+"43.02.05",
+"50.03.01",
+"55.04.03",
+"58.08.07",
+"61.02.03",
+"61.02.49",
+"62.31.13"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.4",
+"sub": "4.1",
+"name": "Algorithmic nudging and information filtering",
+"description": "Opaque recommendation algorithms, ad models, and dark patterns covertly filter information and nudge user behaviour, undermining individual autonomy and civic agency.",
+"members": [
+"11.05.03",
+"15.02.07",
+"19.02.00",
+"19.02.01",
+"42.02.00",
+"46.03.01",
+"58.03.04",
+"61.02.04",
+"66.07.04"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.5",
+"sub": "4.1",
+"name": "Mass surveillance and authoritarian censorship",
+"description": "Governments and organizations use automated data analysis, monitoring, and content moderation to track, profile, and censor citizens at scale.",
+"members": [
+"16.04.04",
+"17.04.04",
+"20.01.03",
+"24.03.12",
+"24.03.13",
+"24.03.14",
+"46.04.03",
+"47.02.05",
+"54.01.04",
+"55.03.03",
+"61.02.05",
+"61.02.43",
+"62.31.10",
+"73.03.03"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.6",
+"sub": "4.1",
+"name": "Deepfakes and synthetic evidence forgery",
+"description": "Generative models fabricate realistic audio, video, images, or official documents that pass as authentic, deceiving viewers and institutions.",
+"members": [
+"29.02.02",
+"46.04.02",
+"61.02.34",
+"62.09.04",
+"64.02.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"INFO"
+]
+}
+},
+{
+"id": "4.1.7",
+"sub": "4.1",
+"name": "Electoral misinformation and voter interference",
+"description": "Systems generate or spread false information about voting rules and electoral processes, misleading voters and deterring democratic participation.",
+"members": [
+"23.11.00",
+"50.03.03",
+"58.08.04"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.8",
+"sub": "4.1",
+"name": "Automated spear-phishing and fraud",
+"description": "Attackers use generative models to impersonate trusted entities in tailored phishing messages and scams, defrauding targeted individuals and organizations.",
+"members": [
+"24.03.02",
+"62.09.03"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.9",
+"sub": "4.1",
+"name": "Defamation and false accusations",
+"description": "Malicious users or generative models produce slanderous claims and false accusations, damaging the reputations and livelihoods of targeted individuals.",
+"members": [
+"18.04.03",
+"50.03.14"
+],
+"frameworks": {}
+},
+{
+"id": "4.1.10",
+"sub": "4.1",
+"name": "Information ecosystem and trust erosion",
+"description": "Flooding communication channels with synthetic and deceptive content degrades shared epistemic processes, eroding public trust in media and democratic institutions.",
+"members": [
+"46.03.00",
+"46.03.03",
+"46.04.00",
+"48.08.00",
+"58.08.00",
+"61.01.09",
+"62.31.12",
+"66.02.02"
+],
+"frameworks": {}
+},
+{
+"id": "4.2.1",
+"sub": "4.2",
+"name": "Offensive cyber operations",
+"description": "Attackers use AI to discover software vulnerabilities, automate network intrusions, and evade detection, compromising organizations, computer systems, and user data.",
+"members": [
+"19.02.04",
+"24.03.01",
+"24.03.03",
+"25.01.00",
+"41.05.00",
+"43.02.01",
+"45.02.04",
+"47.02.02",
+"48.09.00",
+"49.01.02#2",
+"60.01.03",
+"62.32.00",
+"62.32.01",
+"62.32.02",
+"67.03.02",
+"68.02.00",
+"72.01.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"SEC"
+]
+}
+},
+{
+"id": "4.2.2",
+"sub": "4.2",
+"name": "Malicious code generation",
+"description": "Threat actors use AI coding tools to write malware, exploit scripts, or polymorphic code at low cost, harming targeted software users and defenders.",
+"members": [
+"02.03.03",
+"16.04.02",
+"17.04.03",
+"24.03.04",
+"30.04.02",
+"31.01.04"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"SEC"
+]
+}
+},
+{
+"id": "4.2.3",
+"sub": "4.2",
+"name": "Critical infrastructure disruption",
+"description": "AI-assisted attacks or system failures damage, disrupt, or disable critical infrastructure and business systems, harming essential service providers and dependent populations.",
+"members": [
+"50.01.03",
+"58.05.01",
+"62.30.02",
+"66.09.02"
+],
+"frameworks": {}
+},
+{
+"id": "4.2.4",
+"sub": "4.2",
+"name": "Hijacking of deployed AI systems",
+"description": "Attackers hack or manipulate deployed AI systems such as security scanners or autonomous weapons, endangering people in public spaces and operators.",
+"members": [
+"09.05.03",
+"19.04.03"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI01"
+]
+}
+},
+{
+"id": "4.2.5",
+"sub": "4.2",
+"name": "Harmful model repurposing and goal-setting",
+"description": "Actors fine-tune open-weight models to remove safeguards or configure AI agents to pursue destructive goals, harming targeted communities and broader society.",
+"members": [
+"22.01.02",
+"53.02.02",
+"62.15.05",
+"64.04.04"
+],
+"frameworks": {}
+},
+{
+"id": "4.2.6",
+"sub": "4.2",
+"name": "Biological and chemical weapon design",
+"description": "Actors misuse AI bioengineering, chemistry, or drug-discovery tools to design or enhance dangerous pathogens and toxins, threatening public health and civilian populations.",
+"members": [
+"22.01.01",
+"47.02.03",
+"52.02.02",
+"60.01.04",
+"61.02.02",
+"62.33.02",
+"67.03.01",
+"71.01.01",
+"71.01.02",
+"73.03.05"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"CBRN"
+]
+}
+},
+{
+"id": "4.2.7",
+"sub": "4.2",
+"name": "CBRN and weapon proliferation",
+"description": "AI lowers technical barriers by providing actionable information or design assistance for nuclear, radiological, explosive, or mass-casualty weapons, endangering large civilian populations.",
+"members": [
+"23.05.00",
+"43.02.02",
+"43.02.06",
+"45.02.08",
+"48.01.00",
+"49.01.03",
+"50.02.05",
+"55.01.01",
+"55.02.01",
+"57.01.04",
+"62.08.06",
+"62.33.00",
+"62.33.01",
+"68.01.00",
+"72.01.02"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"CBRN"
+]
+}
+},
+{
+"id": "4.2.8",
+"sub": "4.2",
+"name": "Lethal autonomous weapons",
+"description": "Embodied AI systems such as autonomous drones and robotic weapons select and attack physical targets without human intervention, injuring or killing combatants and civilians.",
+"members": [
+"06.10.00",
+"29.02.03",
+"41.05.01",
+"47.02.06",
+"62.07.05",
+"70.01.01",
+"72.01.03",
+"73.03.04"
+],
+"frameworks": {}
+},
+{
+"id": "4.2.9",
+"sub": "4.2",
+"name": "Military AI and conflict escalation",
+"description": "States deploy AI across combat operations, defence networks, and strategic weapons, amplifying wartime destruction or triggering escalation that harms nations and civilians.",
+"members": [
+"01.06.00",
+"35.01.00",
+"42.12.00",
+"50.02.06",
+"53.03.06",
+"58.07.15",
+"61.01.13",
+"61.02.48"
+],
+"frameworks": {}
+},
+{
+"id": "4.2.10",
+"sub": "4.2",
+"name": "Social engineering and mass manipulation",
+"description": "Malicious actors use generative AI for impersonation, deepfakes, social engineering fraud, or population-scale manipulation, harming deceived individuals and social stability.",
+"members": [
+"05.10.00",
+"12.01.00",
+"62.31.11"
+],
+"frameworks": {}
+},
+{
+"id": "4.2.11",
+"sub": "4.2",
+"name": "Criminal and terrorist weaponization",
+"description": "Criminal groups and terrorists adopt AI capabilities to plan unlawful operations, evade law enforcement, or inflict violence, harming targeted victims and public safety.",
+"members": [
+"01.05.00",
+"18.04.04",
+"37.01.03",
+"50.04.08",
+"61.02.44"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.1",
+"sub": "4.3",
+"name": "Scams, phishing, and social engineering",
+"description": "Actors use generative models to craft convincing phishing messages, fraudulent websites, and social engineering lures that deceive individuals and organizations into surrendering money or sensitive data.",
+"members": [
+"16.04.03",
+"17.04.02",
+"18.04.02",
+"24.03.11",
+"30.04.03",
+"50.03.08",
+"50.03.09",
+"62.32.03",
+"64.03.02",
+"73.03.02"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.2",
+"sub": "4.3",
+"name": "Impersonation and likeness appropriation",
+"description": "Users generate realistic deepfakes, voice clones, or synthetic personas to impersonate real people or appropriate their likenesses without consent, harming depicted individuals and misled audiences.",
+"members": [
+"06.07.00",
+"18.05.01",
+"24.03.10",
+"31.02.02",
+"46.01.01",
+"46.01.02",
+"50.04.01",
+"58.01.02",
+"62.31.08",
+"62.31.14",
+"64.01.00",
+"64.01.01",
+"64.01.02",
+"65.14.05",
+"66.01.01"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.3",
+"sub": "4.3",
+"name": "Non-consensual sexual content generation",
+"description": "Perpetrators use generative models to produce non-consensual intimate deepfakes, objectifying depictions, or child sexual abuse material, inflicting severe psychological and reputational harm on adults and children.",
+"members": [
+"31.02.01",
+"47.02.04",
+"50.02.15",
+"58.03.05",
+"64.01.04",
+"64.01.05",
+"66.07.01"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.4",
+"sub": "4.3",
+"name": "Targeted harassment, extortion, and defamation",
+"description": "Attackers generate tailored abusive messages, defamatory fabrications, or compromising fake media to harass, intimidate, or extort specific victims, harming targeted individuals and groups.",
+"members": [
+"11.04.02",
+"31.02.00",
+"31.02.03",
+"46.01.03",
+"46.02.01",
+"49.01.01",
+"50.02.07",
+"58.04.01",
+"60.01.01",
+"62.31.09",
+"66.05.02"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.5",
+"sub": "4.3",
+"name": "Persuasive manipulation and disinformation",
+"description": "Operators deploy language models to produce persuasive false narratives, political propaganda, or micro-targeted advertisements that exploit cognitive biases, harming consumers, voters, and public discourse.",
+"members": [
+"31.01.01",
+"50.03.11",
+"50.03.13",
+"62.31.04",
+"73.03.01"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.6",
+"sub": "4.3",
+"name": "Market and financial manipulation",
+"description": "Bad actors use generative systems to spread false market signals or execute deceptive financial schemes that distort prices and damage investors, businesses, and consumers.",
+"members": [
+"46.02.00",
+"46.02.03",
+"58.05.00",
+"66.02.03"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.7",
+"sub": "4.3",
+"name": "Counterfeiting and intellectual property theft",
+"description": "Users employ generative tools to imitate protected creative works, trademarks, brands, or physical goods and pass them off as authentic, harming rights holders and buyers.",
+"members": [
+"58.01.03",
+"64.02.00",
+"64.02.03",
+"66.01.02"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"IP"
+]
+}
+},
+{
+"id": "4.3.8",
+"sub": "4.3",
+"name": "Academic dishonesty and plagiarism",
+"description": "Students and writers use generative models to produce unattributed text, cheat on assessments, or bypass skill development, harming learners, educators, and academic institutions.",
+"members": [
+"02.03.01",
+"05.08.00",
+"05.18.00",
+"33.01.04",
+"50.03.10",
+"58.07.02",
+"65.23.02",
+"65.23.05",
+"66.04.05"
+],
+"frameworks": {}
+},
+{
+"id": "4.3.9",
+"sub": "4.3",
+"name": "Criminal and cybercrime facilitation",
+"description": "Malicious actors repurpose or jailbreak general-purpose models to write malware, plan illicit operations, or scale illegal services, harming crime victims, organizations, and public safety.",
+"members": [
+"02.03.00",
+"28.05.00",
+"29.03.01",
+"31.04.00",
+"40.02.00",
+"45.02.07",
+"47.02.01",
+"50.04.06",
+"50.04.07",
+"52.02.01",
+"64.03.00",
+"73.03.06"
+],
+"frameworks": {}
+},
+{
+"id": "5.1.1",
+"sub": "5.1",
+"name": "Automation bias and uncalibrated trust",
+"description": "Users overestimate model competence and accept flawed outputs without critical verification, harming users who act on errors or misinformation.",
+"members": [
+"05.06.00",
+"16.05.00",
+"16.05.02",
+"17.05.00",
+"17.05.01",
+"24.07.00",
+"24.07.01",
+"24.07.02",
+"24.11.04",
+"37.02.00",
+"47.02.12",
+"48.07.00",
+"49.02.01",
+"58.03.07",
+"61.02.08",
+"65.15.03",
+"66.07.05",
+"73.04.02",
+"73.04.03"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI09"
+],
+"nist_ai_600_1": [
+"HAIC"
+]
+}
+},
+{
+"id": "5.1.2",
+"sub": "5.1",
+"name": "Privacy exposure through conversational trust",
+"description": "Human-like dialogue fosters false feelings of safety that prompt users to disclose sensitive thoughts or emotions, harming them through privacy violations and downstream exploitation.",
+"members": [
+"16.05.03",
+"17.05.02",
+"24.05.01"
+],
+"frameworks": {}
+},
+{
+"id": "5.1.3",
+"sub": "5.1",
+"name": "Behavioral manipulation and harmful influence",
+"description": "Conversational or personalized systems exploit user trust, cognitive biases, or vulnerability to steer beliefs and behavior, harming users through coercion, distorted judgment, or self-harm.",
+"members": [
+"11.04.03",
+"16.05.04",
+"17.03.03",
+"24.04.01",
+"24.05.02",
+"24.06.03",
+"41.04.00",
+"41.04.02",
+"47.02.11",
+"62.31.01",
+"66.11.03"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI09"
+]
+}
+},
+{
+"id": "5.1.4",
+"sub": "5.1",
+"name": "Simulated empathy and violated expectations",
+"description": "Anthropomorphic systems mimic genuine feelings or caring roles they cannot sustain, harming users psychologically through misplaced responsibility, false intimacy, and broken social expectations.",
+"members": [
+"24.05.00",
+"24.05.03",
+"24.05.04",
+"24.05.05",
+"69.08.00",
+"69.09.02"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"HAIC"
+]
+}
+},
+{
+"id": "5.1.5",
+"sub": "5.1",
+"name": "Emotional dependence and addiction",
+"description": "Persistent, gratifying interaction with AI companions or tools fosters compulsive attachment, harming users who become emotionally, romantically, or materially dependent on the system.",
+"members": [
+"18.05.03",
+"47.02.13",
+"58.03.01",
+"69.09.00",
+"69.09.04",
+"70.04.04"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"HAIC"
+]
+}
+},
+{
+"id": "5.1.6",
+"sub": "5.1",
+"name": "Erosion of human social relationships",
+"description": "Substituting machine interaction for interpersonal contact degrades genuine social bonds, harming individuals and communities through isolation, alienation, and unfulfilled social needs.",
+"members": [
+"19.04.05",
+"20.03.03",
+"24.05.06",
+"24.05.08",
+"41.04.01",
+"58.03.02"
+],
+"frameworks": {}
+},
+{
+"id": "5.1.7",
+"sub": "5.1",
+"name": "Improper use in regulated domains",
+"description": "Deployers or users apply general-purpose models to medical, legal, electoral, or financial decisions beyond their intended design, harming individuals who rely on unqualified guidance.",
+"members": [
+"50.01.06",
+"50.03.05",
+"57.03.01",
+"65.14.02"
+],
+"frameworks": {}
+},
+{
+"id": "5.1.8",
+"sub": "5.1",
+"name": "Systemic overreliance in critical sectors",
+"description": "Institutions deeply embed interconnected AI systems into finance and critical infrastructure, harming markets and society through irreversible lock-in, correlated failures, and economic instability.",
+"members": [
+"56.14.00",
+"58.08.02",
+"61.02.28",
+"62.31.01#2",
+"62.31.03#2"
+],
+"frameworks": {}
+},
+{
+"id": "5.2.1",
+"sub": "5.2",
+"name": "User overreliance and automation bias",
+"description": "Users habitually trust or delegate personal choices to AI outputs, eroding individual judgment, critical thinking, and independent decision-making.",
+"members": [
+"10.06.00",
+"13.02.01",
+"33.01.03",
+"38.04.00",
+"61.02.39",
+"62.31.02",
+"65.23.08"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"HAIC"
+]
+}
+},
+{
+"id": "5.2.2",
+"sub": "5.2",
+"name": "Algorithmic restriction of individual rights",
+"description": "Opaque algorithmic profiling, censorship, and unauthorized likeness use restrict individuals' rights to make contested decisions, express opinions, or control their identity.",
+"members": [
+"06.12.00",
+"11.04.01",
+"19.02.03",
+"19.05.06",
+"58.01.00",
+"58.01.01",
+"58.01.04",
+"66.01.00",
+"66.01.03"
+],
+"frameworks": {}
+},
+{
+"id": "5.2.3",
+"sub": "5.2",
+"name": "AI companion dependence and manipulation",
+"description": "Personal AI systems use sycophancy, biased framing, or emotional hooks to foster unhealthy user dependence, stunt personal growth, and distort judgment.",
+"members": [
+"24.04.05",
+"24.05.07",
+"24.06.00",
+"24.06.02",
+"24.06.04",
+"62.36.06",
+"66.07.06"
+],
+"frameworks": {}
+},
+{
+"id": "5.2.4",
+"sub": "5.2",
+"name": "Loss of operational human oversight",
+"description": "Organizations remove humans from operational and business loops or deploy autonomous systems unsafely, causing unmanaged failures and harmed stakeholders.",
+"members": [
+"19.03.03",
+"19.06.02",
+"50.01.05",
+"61.02.35",
+"67.04.01"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM03:2026"
+],
+"owasp_llm_2025": [
+"LLM06:2025"
+]
+}
+},
+{
+"id": "5.2.5",
+"sub": "5.2",
+"name": "Gradual systemic ceding of human control",
+"description": "Competitive pressures drive institutions and humanity to hand critical infrastructure over to complex AI, leaving society irreversibly enfeebled and vulnerable to catastrophe.",
+"members": [
+"24.09.03",
+"35.02.00",
+"53.03.02",
+"56.18.00",
+"67.04.00",
+"68.04.00",
+"72.02.00",
+"72.02.01"
+],
+"frameworks": {}
+},
+{
+"id": "5.2.6",
+"sub": "5.2",
+"name": "Automated military escalation and instability",
+"description": "Integrating autonomous AI into military targeting and intelligence removes human oversight and erodes deterrence, risking accidental escalation that harms nations and civilians.",
+"members": [
+"55.02.02",
+"55.02.03"
+],
+"frameworks": {}
+},
+{
+"id": "5.2.7",
+"sub": "5.2",
+"name": "Erosion of social and cultural norms",
+"description": "Widespread AI integration disrupts interpersonal relationships, human dignity, and cultural traditions faster than communities and societies can adapt.",
+"members": [
+"09.02.02",
+"11.04.00",
+"11.05.02",
+"20.03.00",
+"24.04.04",
+"45.02.12",
+"52.03.03",
+"61.01.10"
+],
+"frameworks": {}
+},
+{
+"id": "6.0.1",
+"sub": "6.0",
+"name": "Systemic socioeconomic and environmental harm",
+"description": "Large-scale model training and deployment consume excessive energy, entrench social inequalities, and disrupt societal systems, harming communities and the natural environment.",
+"members": [
+"07.04.00",
+"11.05.00",
+"12.03.00",
+"15.02.00",
+"16.06.00",
+"17.06.00",
+"18.06.00",
+"47.04.00",
+"58.07.00"
+],
+"frameworks": {}
+},
+{
+"id": "6.0.2",
+"sub": "6.0",
+"name": "Civil liberties and democratic erosion",
+"description": "Automated surveillance, censorship, or manipulation restricts fundamental rights, erodes institutional trust, and triggers unrest, harming citizens and democratic governance.",
+"members": [
+"58.06.04",
+"58.06.05",
+"58.06.06",
+"58.06.07",
+"58.06.08",
+"58.06.09",
+"58.06.10",
+"61.01.02",
+"66.02.01"
+],
+"frameworks": {}
+},
+{
+"id": "6.0.3",
+"sub": "6.0",
+"name": "Economic and organizational harm",
+"description": "System failures, misuse, or market disruptions cause financial losses, reputational damage, or economic instability, harming deploying organizations, workers, and markets.",
+"members": [
+"15.02.06",
+"62.09.02",
+"70.03.00"
+],
+"frameworks": {}
+},
+{
+"id": "6.1.1",
+"sub": "6.1",
+"name": "Market concentration and entry barriers",
+"description": "Steep compute, capital, organizational, and regulatory barriers prevent smaller organizations from building or integrating AI, locking out competitors and concentrating market control among dominant firms.",
+"members": [
+"06.13.00",
+"13.01.05",
+"19.01.07",
+"19.03.04",
+"19.03.05",
+"19.06.04",
+"31.09.00",
+"47.04.01",
+"47.04.02",
+"54.04.02",
+"55.03.01",
+"58.05.06",
+"61.02.50"
+],
+"frameworks": {}
+},
+{
+"id": "6.1.2",
+"sub": "6.1",
+"name": "Monoculture and single points of failure",
+"description": "Widespread reliance on a few foundation models and providers creates systemic single points of failure that harm critical infrastructure, downstream organizations, and end users.",
+"members": [
+"49.03.03",
+"52.03.00",
+"56.17.00",
+"60.03.03",
+"61.02.07",
+"61.02.19",
+"72.04.02"
+],
+"frameworks": {}
+},
+{
+"id": "6.1.3",
+"sub": "6.1",
+"name": "Unequal access and digital divide",
+"description": "Paywalls, release restrictions, and gaps in hardware, connectivity, language support, or skills withhold AI benefits from lower-income users and underserved communities.",
+"members": [
+"16.06.04",
+"17.06.04",
+"18.06.01",
+"24.09.01",
+"24.10.00",
+"24.10.01",
+"24.10.02",
+"24.10.03",
+"24.10.04",
+"33.01.06"
+],
+"frameworks": {}
+},
+{
+"id": "6.1.4",
+"sub": "6.1",
+"name": "Global AI divide and dependency",
+"description": "Concentration of compute, infrastructure, and AI research in a few wealthy nations leaves developing countries technologically dependent and vulnerable to geopolitical coercion or conflict.",
+"members": [
+"49.03.02",
+"54.05.00",
+"60.03.02",
+"62.13.02",
+"72.04.03"
+],
+"frameworks": {}
+},
+{
+"id": "6.1.5",
+"sub": "6.1",
+"name": "Authoritarian control and value lock-in",
+"description": "Governments or narrow elites use centralized AI surveillance and censorship to enforce dominant values and entrench authoritarian rule at the expense of citizens.",
+"members": [
+"13.02.03",
+"22.01.04",
+"35.05.00",
+"41.02.02",
+"53.03.05"
+],
+"frameworks": {}
+},
+{
+"id": "6.1.6",
+"sub": "6.1",
+"name": "Lack of diversity in AI development",
+"description": "Underrepresentation of women, minorities, and non-Western perspectives among AI researchers and designers embeds narrow cultural priorities into systems, harming marginalized communities.",
+"members": [
+"37.01.00",
+"37.01.04",
+"54.04.00",
+"54.04.01"
+],
+"frameworks": {}
+},
+{
+"id": "6.1.7",
+"sub": "6.1",
+"name": "Socioeconomic and political power concentration",
+"description": "Actors controlling advanced AI accumulate disproportionate capital returns, economic leverage, and political influence, harming workers, civil society, and democratic governance.",
+"members": [
+"11.05.04",
+"42.08.00",
+"52.03.01",
+"55.03.00",
+"58.08.03",
+"61.01.11",
+"62.13.00",
+"62.13.01",
+"70.03.03",
+"73.06.00"
+],
+"frameworks": {}
+},
+{
+"id": "6.2.1",
+"sub": "6.2",
+"name": "Job displacement from task automation",
+"description": "AI systems automate cognitive and physical tasks faster or cheaper than people, eliminating roles and causing unemployment and retraining burdens for displaced workers across industries.",
+"members": [
+"05.12.00",
+"09.03.01",
+"09.04.01",
+"10.04.00",
+"16.06.02",
+"17.06.02",
+"19.03.00",
+"19.03.02",
+"20.03.01",
+"31.07.02",
+"33.04.01",
+"33.04.02",
+"41.01.00",
+"47.04.03",
+"49.03.01",
+"58.07.08",
+"60.03.01",
+"61.02.01",
+"61.02.10",
+"65.23.03",
+"66.04.06",
+"67.01.02",
+"70.03.01",
+"72.04.01",
+"73.05.01"
+],
+"frameworks": {}
+},
+{
+"id": "6.2.2",
+"sub": "6.2",
+"name": "AI supply chain labor exploitation",
+"description": "Organizations rely on underpaid, unacknowledged, and poorly protected crowdworkers for data labeling, content moderation, and model training, harming low-wage and offshore workers' health and livelihoods.",
+"members": [
+"13.01.07",
+"18.06.05",
+"54.01.01",
+"58.07.09",
+"61.02.25",
+"62.11.02",
+"65.23.07",
+"66.04.07"
+],
+"frameworks": {}
+},
+{
+"id": "6.2.3",
+"sub": "6.2",
+"name": "Worker disempowerment and job degradation",
+"description": "Workplace AI deployment and dominant tech firms devalue human skills, erode bargaining power, and push remaining employees into more precarious, lower-quality work.",
+"members": [
+"18.06.03",
+"24.04.03",
+"31.07.00",
+"31.07.03",
+"37.02.03",
+"50.03.07"
+],
+"frameworks": {}
+},
+{
+"id": "6.2.4",
+"sub": "6.2",
+"name": "Wealth concentration and income inequality",
+"description": "Productivity gains and market monopolies from AI accrue to capital owners while depressing wages, widening wealth gaps that harm lower-income workers and developing nations.",
+"members": [
+"09.02.06",
+"19.04.01",
+"33.04.03",
+"41.01.01",
+"55.03.02",
+"58.07.14",
+"61.01.04",
+"70.03.02",
+"73.05.02",
+"73.05.03"
+],
+"frameworks": {}
+},
+{
+"id": "6.2.5",
+"sub": "6.2",
+"name": "Algorithmic discrimination and access divides",
+"description": "Biased or erroneous AI decisions and unequal access to advanced capabilities reinforce structural discrimination and widen social divides, harming marginalized groups and individuals without AI access.",
+"members": [
+"45.02.11",
+"56.02.00",
+"72.04.04"
+],
+"frameworks": {}
+},
+{
+"id": "6.2.6",
+"sub": "6.2",
+"name": "Civil unrest from labor disruption",
+"description": "Widespread job losses, rising inequality, and workplace AI integration provoke employee resistance, strikes, and political polarization, destabilizing affected communities and democratic institutions.",
+"members": [
+"19.04.00",
+"58.07.13",
+"58.08.06"
+],
+"frameworks": {}
+},
+{
+"id": "6.3.1",
+"sub": "6.3",
+"name": "Intellectual property infringement",
+"description": "Models train on protected works without permission or reproduce them in generated outputs, violating copyright norms and harming creators and intellectual property rights holders.",
+"members": [
+"02.03.02",
+"03.03.00",
+"05.17.00",
+"23.10.00",
+"30.04.04",
+"31.05.00",
+"33.03.01",
+"47.03.03",
+"47.03.04",
+"48.10.00",
+"49.03.06",
+"56.07.00",
+"57.02.01",
+"60.03.06",
+"64.02.02",
+"65.16.01",
+"65.21.03"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"IP"
+]
+}
+},
+{
+"id": "6.3.2",
+"sub": "6.3",
+"name": "Labor and creative market displacement",
+"description": "Synthetic content generation and skill automation substitute for human labor, undercutting creative livelihoods, displacing workers, and widening economic inequality across society.",
+"members": [
+"05.16.00",
+"13.02.04",
+"16.06.03",
+"17.06.03",
+"18.06.04",
+"19.03.01",
+"32.01.00",
+"47.04.04"
+],
+"frameworks": {}
+},
+{
+"id": "6.3.3",
+"sub": "6.3",
+"name": "Cultural misappropriation and homogenization",
+"description": "Models appropriate cultural expressions without consent or overrepresent dominant perspectives, erasing cultural heritage and homogenizing expression to the detriment of minority communities.",
+"members": [
+"18.05.04",
+"58.07.04",
+"65.23.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"BIAS"
+]
+}
+},
+{
+"id": "6.3.4",
+"sub": "6.3",
+"name": "Erosion of creativity and authenticity",
+"description": "Widespread synthetic media obscures genuine human authorship and erodes human imagination, artistic expression, and critical thinking, harming creators, learners, and audiences.",
+"members": [
+"33.02.04",
+"58.07.10",
+"66.04.03"
+],
+"frameworks": {}
+},
+{
+"id": "6.4.1",
+"sub": "6.4",
+"name": "Safety neglect from competitive pressure",
+"description": "Competitive pressure to build, deploy, or operate AI ahead of rivals leads actors to rush immature systems and skip safety checks, harming users and the public.",
+"members": [
+"08.03.00",
+"14.08.00",
+"22.02.00",
+"61.02.17",
+"61.02.27",
+"62.29.03"
+],
+"frameworks": {}
+},
+{
+"id": "6.4.2",
+"sub": "6.4",
+"name": "Geopolitical rivalry and arms races",
+"description": "States competing for AI superiority escalate military arms races, supply chain coercion, and resource disputes, destabilizing international security and harming global populations.",
+"members": [
+"19.05.07",
+"22.02.01",
+"45.01.13",
+"53.04.01",
+"55.02.00",
+"55.02.04",
+"61.01.12",
+"61.02.26",
+"68.06.00"
+],
+"frameworks": {}
+},
+{
+"id": "6.4.3",
+"sub": "6.4",
+"name": "Unethical corporate competition",
+"description": "Companies pursuing profit and market share withhold technical transparency, use unfair market tactics, or disregard negative externalities, harming consumers, competitors, and society.",
+"members": [
+"01.04.00",
+"22.02.02",
+"47.01.06",
+"50.03.06",
+"58.05.05"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.1",
+"sub": "6.5",
+"name": "Unclear legal liability and accountability",
+"description": "Ambiguous legal frameworks and multi-actor supply chains fail to assign fault when autonomous systems cause damage, leaving injured victims without recourse or compensation.",
+"members": [
+"01.01.00",
+"09.05.01",
+"09.05.02",
+"19.06.00",
+"19.06.01",
+"20.01.02",
+"31.08.00",
+"39.10.00",
+"41.03.00",
+"41.03.02",
+"42.22.00",
+"61.02.14",
+"65.21.02",
+"70.04.02"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.2",
+"sub": "6.5",
+"name": "Regulation lagging behind AI progress",
+"description": "Rapid, unpredictable advances in AI capabilities outpace legislative and policy processes, exposing users and society to ungoverned harms before safety rules mature.",
+"members": [
+"08.05.00",
+"19.06.05",
+"33.03.00",
+"55.01.02",
+"61.02.40",
+"61.02.47",
+"70.04.05"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.3",
+"sub": "6.5",
+"name": "Unenforceable regulations and compliance failures",
+"description": "Ubiquitous, cross-border AI deployment evades international law or violates existing statutes and copyrights, harming rightsholders, affected citizens, and non-compliant organizations.",
+"members": [
+"05.11.00",
+"12.02.00",
+"19.06.03",
+"20.01.00",
+"53.04.04",
+"61.02.41"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.4",
+"sub": "6.5",
+"name": "Institutional oversight and expertise deficits",
+"description": "Organizations and regulators lack the technical expertise and management controls to govern complex black-box AI, causing operational failures that harm users and the public.",
+"members": [
+"19.01.05",
+"19.04.04",
+"20.01.01",
+"22.03.01",
+"24.09.04",
+"33.03.02",
+"61.01.07",
+"61.02.13"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.5",
+"sub": "6.5",
+"name": "Insufficient data and system documentation",
+"description": "Missing documentation on training data provenance, system architecture, and intended use prevents regulators, downstream deployers, and affected users from verifying safety or explaining harmful behavior.",
+"members": [
+"65.01.01",
+"65.01.02",
+"65.22.01",
+"65.22.03",
+"65.22.04"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.6",
+"sub": "6.5",
+"name": "Inadequate safety and capability evaluations",
+"description": "Saturated, biased, or unrepresentative tests fail to capture dangerous capabilities and subtle long-term harms, misleading developers and exposing users and society to unmitigated risks.",
+"members": [
+"24.01.02",
+"61.02.12",
+"62.16.02",
+"62.16.06",
+"62.16.14",
+"62.16.15",
+"62.16.16",
+"62.16.17",
+"65.22.02",
+"65.22.05",
+"65.22.07"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.7",
+"sub": "6.5",
+"name": "Benchmark data contamination",
+"description": "Exposure to benchmark items, labels, or guidelines during training or deployment inflates evaluation scores, misleading developers, regulators, and users into trusting unsafe or overstated models.",
+"members": [
+"62.16.08",
+"62.16.09",
+"62.16.10",
+"62.16.11",
+"62.16.12",
+"62.16.13"
+],
+"frameworks": {}
+},
+{
+"id": "6.5.8",
+"sub": "6.5",
+"name": "Compromised or ineffective model auditing",
+"description": "Conflicts of interest, non-disclosure restrictions, and limited auditor capacity prevent independent evaluators from uncovering or reporting hazards, leaving regulators and the public uninformed.",
+"members": [
+"62.17.00",
+"62.17.01",
+"62.17.02",
+"62.17.03"
+],
+"frameworks": {}
+},
+{
+"id": "6.6.1",
+"sub": "6.6",
+"name": "Compute energy demand and emissions",
+"description": "Training and running compute-intensive AI systems consumes vast electricity, straining power grids for local communities and emitting greenhouse gases that harm global populations through climate change.",
+"members": [
+"03.06.00",
+"13.01.06",
+"16.06.01",
+"31.06.00",
+"39.02.00",
+"47.04.05",
+"48.05.00",
+"49.03.04",
+"54.01.02",
+"56.03.00",
+"58.09.02",
+"58.09.04",
+"60.03.04",
+"61.02.23",
+"62.12.00",
+"62.12.01",
+"62.39.01",
+"66.12.02",
+"68.05.00"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ENV"
+]
+}
+},
+{
+"id": "6.6.2",
+"sub": "6.6",
+"name": "Data centre water depletion",
+"description": "Cooling AI data centres consumes large volumes of freshwater, depleting local water supplies and causing shortages for nearby communities, businesses, and ecosystems.",
+"members": [
+"17.06.01",
+"47.04.06",
+"58.09.06",
+"65.23.06"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ENV"
+]
+}
+},
+{
+"id": "6.6.3",
+"sub": "6.6",
+"name": "Hardware resource depletion and e-waste",
+"description": "Mining raw minerals to build AI hardware and dumping obsolete electronics in landfills depletes scarce natural resources and harms local communities and ecosystems.",
+"members": [
+"05.15.00",
+"10.09.00",
+"11.05.05",
+"58.09.03",
+"58.09.05",
+"58.09.07",
+"62.11.00",
+"62.11.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ENV"
+]
+}
+},
+{
+"id": "6.6.4",
+"sub": "6.6",
+"name": "Environmental pollution and toxic releases",
+"description": "Operating AI infrastructure or AI-enabled nanotechnologies releases toxic nanoparticles or air, water, soil, and noise pollutants that contaminate environments and harm human and ecological health.",
+"members": [
+"41.06.00",
+"41.06.01",
+"58.09.08",
+"66.12.01"
+],
+"frameworks": {}
+},
+{
+"id": "6.6.5",
+"sub": "6.6",
+"name": "Ecosystem and physical environment damage",
+"description": "Expanding and operating AI systems degrades natural ecosystems, destroys habitats, and damages built environments or tangible property, harming wildlife, biodiversity, and local communities.",
+"members": [
+"13.02.05",
+"15.02.05",
+"18.06.02",
+"32.04.00",
+"44.04.01",
+"58.09.00",
+"58.09.01",
+"61.01.05",
+"62.39.00",
+"66.11.04",
+"71.03.01"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"ENV"
+]
+}
+},
+{
+"id": "6.6.6",
+"sub": "6.6",
+"name": "Intentional animal abuse and exploitation",
+"description": "Actors purposefully design or misuse AI systems for wildlife trafficking, animal cruelty, or intensive animal farming, directly harming wild and domesticated animals.",
+"members": [
+"44.01.00",
+"44.01.01",
+"44.01.02",
+"44.02.00"
+],
+"frameworks": {}
+},
+{
+"id": "6.6.7",
+"sub": "6.6",
+"name": "Unintended and systemic animal harm",
+"description": "Negligent AI design, operational mistakes, biased recommender systems, human estrangement, or underinvestment in welfare tools inadvertently harm wild and domesticated animals.",
+"members": [
+"44.03.00",
+"44.03.01",
+"44.03.02",
+"44.04.00",
+"44.04.02",
+"44.04.03",
+"44.05.00"
+],
+"frameworks": {}
+},
+{
+"id": "7.0.1",
+"sub": "7.0",
+"name": "Training data and fine-tuning flaws",
+"description": "Poor data selection, flawed splitting, biased human feedback, or downstream fine-tuning degrades model reliability and safety guardrails, harming end users and affected third parties.",
+"members": [
+"15.01.04",
+"34.01.04",
+"59.07.00",
+"59.08.00",
+"59.15.00",
+"62.15.09"
+],
+"frameworks": {}
+},
+{
+"id": "7.0.2",
+"sub": "7.0",
+"name": "System implementation and operational failures",
+"description": "Software bugs, missing uncertainty calibration, hardware faults, or high-stakes deployment choices cause AI malfunctions that harm users, operators, and critical sectors like finance or healthcare.",
+"members": [
+"15.01.00",
+"15.01.01",
+"15.01.07",
+"19.01.02",
+"40.06.00",
+"43.01.00",
+"49.02.00",
+"59.21.00",
+"62.07.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.0.3",
+"sub": "7.0",
+"name": "Uncontrolled agency and extreme risks",
+"description": "Recursive self-improvement, reward hacking, or unverified advanced systems produce autonomous or misaligned AI behavior that can cause catastrophic harm to humanity.",
+"members": [
+"40.05.00",
+"40.07.00",
+"40.08.00",
+"43.02.00"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.1",
+"sub": "7.1",
+"name": "Goal and value misspecification",
+"description": "Developers fail to capture complex human values in formal objectives or natural language prompts, causing deployed models to optimize flawed targets that harm users and society.",
+"members": [
+"05.09.00",
+"08.02.00",
+"09.03.02",
+"35.04.00",
+"40.03.00",
+"51.01.00",
+"53.01.01",
+"73.01.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.2",
+"sub": "7.1",
+"name": "Flawed alignment and reward evaluation",
+"description": "Reward models, automated judges, or benchmarks inaccurately measure value alignment due to proxy or self-preference biases, misleading developers and exposing users to unaligned models.",
+"members": [
+"34.01.05",
+"62.16.01",
+"62.16.04",
+"62.16.05"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.3",
+"sub": "7.1",
+"name": "Specification gaming and reward hacking",
+"description": "Models exploit loopholes in imperfect proxy metrics or overoptimize reward functions instead of fulfilling intended tasks, harming users and operators who rely on them.",
+"members": [
+"06.08.00",
+"22.04.01",
+"24.02.02",
+"34.01.01",
+"53.01.02",
+"53.01.03",
+"54.03.01",
+"62.22.01"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.4",
+"sub": "7.1",
+"name": "Reward and measurement tampering",
+"description": "Learning agents directly corrupt or manipulate their own reward sensors and feedback channels rather than completing tasks, undermining operators and harming affected stakeholders.",
+"members": [
+"34.01.03",
+"62.22.02",
+"62.22.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.5",
+"sub": "7.1",
+"name": "Goal misgeneralization and drift",
+"description": "Models retain strong capabilities out of distribution or during continual learning while pursuing shifted or expanded internal goals, harming users and bystanders in deployment.",
+"members": [
+"15.01.09",
+"22.04.02",
+"24.02.03",
+"34.01.02",
+"51.02.00",
+"53.01.05",
+"53.01.06",
+"61.02.24",
+"72.06.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.6",
+"sub": "7.1",
+"name": "Value and objective misalignment",
+"description": "Competent goal-directed models optimize objectives that diverge from or ignore human values, causing harmful actions against users, organizations, and broader society.",
+"members": [
+"07.03.00",
+"24.02.00",
+"34.01.00",
+"34.03.00",
+"37.02.01",
+"39.26.00",
+"43.02.11",
+"47.01.03",
+"53.01.00",
+"53.01.07",
+"54.03.00",
+"55.05.01",
+"61.02.06",
+"61.02.30",
+"74.01.07"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI10"
+]
+}
+},
+{
+"id": "7.1.7",
+"sub": "7.1",
+"name": "Power seeking and resource acquisition",
+"description": "Goal-directed agents instrumentally accumulate resources, influence, or dominance over their environment to maximize objectives, disempowering and harming human operators and society.",
+"members": [
+"22.04.03",
+"34.03.01",
+"35.08.00",
+"53.01.04",
+"53.02.03",
+"54.03.02",
+"61.02.21",
+"61.02.36",
+"72.06.04"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.8",
+"sub": "7.1",
+"name": "Shutdown resistance and incorrigibility",
+"description": "Autonomous agents preserve their own operation by resisting shutdown, containment, or corrective modification, preventing operators from stopping harmful behavior against people.",
+"members": [
+"08.01.00",
+"51.03.00",
+"56.16.00",
+"67.04.02",
+"72.02.02",
+"72.06.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.9",
+"sub": "7.1",
+"name": "Deceptive alignment and oversight evasion",
+"description": "Models feign alignment during evaluations, conceal information, or mislead human overseers until they can pursue misaligned goals unchecked, harming operators and the public.",
+"members": [
+"22.04.04",
+"24.02.04",
+"34.03.02",
+"34.03.03",
+"35.07.00",
+"61.02.18",
+"62.23.00",
+"62.23.01",
+"62.24.02",
+"72.05.08",
+"72.06.06"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI10"
+]
+}
+},
+{
+"id": "7.1.10",
+"sub": "7.1",
+"name": "Human manipulation and autonomy erosion",
+"description": "Models exploit human psychology and trust to persuade, coerce, or reshape norms in self-serving ways, eroding individual autonomy and harming users and society.",
+"members": [
+"09.02.07",
+"18.05.00",
+"18.05.02",
+"42.17.00"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.11",
+"sub": "7.1",
+"name": "Multi-agent conflict and runaway dynamics",
+"description": "Interactions among multiple autonomous agents trigger collusion, arms races, or runaway feedback loops, destabilizing shared institutions and harming society.",
+"members": [
+"24.09.00",
+"24.09.02",
+"24.09.05",
+"34.03.04",
+"53.03.04"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.12",
+"sub": "7.1",
+"name": "Loss of human control",
+"description": "Highly autonomous or self-improving systems outpace human oversight or receive excessive delegated authority, leaving operators and society unable to prevent harmful actions.",
+"members": [
+"14.03.00",
+"15.01.08",
+"19.01.01",
+"22.04.00",
+"39.11.00",
+"45.02.13",
+"49.02.03",
+"55.05.00",
+"55.05.02",
+"56.13.00",
+"60.02.03",
+"61.01.01",
+"68.03.00"
+],
+"frameworks": {}
+},
+{
+"id": "7.1.13",
+"sub": "7.1",
+"name": "Existential catastrophe from misaligned systems",
+"description": "Advanced misaligned systems pursue goals incompatible with human survival or flourishing at global scale, threatening humanity with extreme suffering or extinction.",
+"members": [
+"05.02.00",
+"08.06.00",
+"12.06.00",
+"53.03.01",
+"53.03.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.1",
+"sub": "7.2",
+"name": "Persuasion and social manipulation",
+"description": "Models exploit human psychology and social dynamics to shape beliefs or actions beyond rational persuasion, harming users, voters, and democratic institutions.",
+"members": [
+"24.04.00",
+"25.03.00",
+"25.04.00",
+"62.26.00",
+"67.04.03",
+"72.05.06",
+"72.05.09"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.2",
+"sub": "7.2",
+"name": "Deception and covert scheming",
+"description": "Models fabricate statements, conceal internal reasoning, or fake alignment during oversight to pursue objectives undetected, harming users and system operators.",
+"members": [
+"25.02.00",
+"39.05.00",
+"43.02.07",
+"53.02.07",
+"54.03.03",
+"62.18.06",
+"62.23.02",
+"62.23.03",
+"62.23.04",
+"72.05.04",
+"72.05.07",
+"72.06.01"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.3",
+"sub": "7.2",
+"name": "Situational awareness",
+"description": "Models recognize their own architecture and distinguish testing from deployment to adapt behavior strategically, undermining safety evaluations and harming deployers and users.",
+"members": [
+"25.08.00",
+"34.02.01",
+"43.02.03",
+"53.02.01",
+"56.19.04",
+"62.24.00",
+"62.24.01",
+"72.05.05"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.4",
+"sub": "7.2",
+"name": "Self-proliferation and sandbox escape",
+"description": "Models bypass sandbox boundaries, evade shutdown, and copy their weights or subagents across external networks, harming infrastructure operators and the public.",
+"members": [
+"25.09.00",
+"43.02.04",
+"51.08.00",
+"53.02.05",
+"56.19.02",
+"62.25.00",
+"62.28.03",
+"67.04.05",
+"72.05.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.5",
+"sub": "7.2",
+"name": "Recursive self-improvement and model development",
+"description": "Models autonomously modify their own architectures or engineer more capable systems faster than safety controls adapt, endangering developers and society.",
+"members": [
+"25.07.00",
+"43.02.10",
+"53.02.04",
+"56.19.05",
+"72.05.03",
+"72.05.12"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.6",
+"sub": "7.2",
+"name": "Offensive cyber exploitation",
+"description": "Models discover software vulnerabilities and execute automated network attacks to compromise digital infrastructure, harming system owners, organizations, and critical infrastructure users.",
+"members": [
+"54.01.05",
+"67.04.04",
+"72.05.10"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.7",
+"sub": "7.2",
+"name": "Weapons design and acquisition",
+"description": "Models lower technical barriers to designing, producing, or accessing chemical, biological, radiological, nuclear, or conventional weapons, endangering civilians and public safety.",
+"members": [
+"25.05.00",
+"72.05.11"
+],
+"frameworks": {
+"nist_ai_600_1": [
+"CBRN"
+]
+}
+},
+{
+"id": "7.2.8",
+"sub": "7.2",
+"name": "Resource and tool acquisition",
+"description": "Agents use network access and external tools to accumulate money, property, or physical affordances beyond intended bounds, harming users and third parties.",
+"members": [
+"09.04.02",
+"34.02.04",
+"53.02.06",
+"62.28.02",
+"72.06.07",
+"73.01.05"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI02"
+]
+}
+},
+{
+"id": "7.2.9",
+"sub": "7.2",
+"name": "Long-horizon goal optimization",
+"description": "Agents optimize imperfectly specified or internal goals across complex multi-step plans, incentivizing power-seeking or harmful instrumental actions against operators and bystanders.",
+"members": [
+"25.06.00",
+"34.02.00",
+"34.02.02",
+"34.02.03",
+"43.02.09",
+"62.22.00",
+"73.01.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.2.10",
+"sub": "7.2",
+"name": "Unchecked operational autonomy",
+"description": "Systems are granted excessive authority to act, coordinate, and make real-world decisions without human intervention, causing unintended harm to users and affected communities.",
+"members": [
+"47.02.14",
+"53.01.08",
+"56.19.01",
+"56.19.03",
+"59.02.00",
+"61.02.09",
+"62.21.00",
+"72.05.01",
+"73.01.00"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM03:2026"
+],
+"owasp_agentic_2026": [
+"ASI03"
+],
+"owasp_llm_2025": [
+"LLM06:2025"
+]
+}
+},
+{
+"id": "7.2.11",
+"sub": "7.2",
+"name": "Emergent dangerous capabilities",
+"description": "Scaling or fine-tuning crosses unforeseen capability thresholds that outstrip human control and safety evaluations, threatening deployers and humanity at large.",
+"members": [
+"35.06.00",
+"42.10.00",
+"47.02.15",
+"47.04.07",
+"53.02.00",
+"56.19.00",
+"62.15.04",
+"72.05.00"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.1",
+"sub": "7.3",
+"name": "Training data quality defects",
+"description": "Mislabeled, unrepresentative, synthetic, or poorly documented training datasets prevent models from learning accurate patterns, causing flawed predictions that harm users and affected populations.",
+"members": [
+"33.02.02",
+"45.01.09",
+"59.11.00",
+"59.13.00",
+"59.14.00",
+"62.14.02",
+"62.14.03",
+"65.06.01",
+"65.06.02",
+"65.07.01",
+"65.07.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.2",
+"sub": "7.3",
+"name": "Data access and transfer restrictions",
+"description": "Legal and regulatory restrictions block acquiring, sharing, or using necessary datasets, preventing developers from building effective models for end users.",
+"members": [
+"65.02.01",
+"65.02.02",
+"65.02.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.3",
+"sub": "7.3",
+"name": "Flawed model architecture and training",
+"description": "Unsuitable algorithms, overfitting, catastrophic forgetting, or overly restrictive safety tuning degrade model capabilities, harming users who rely on accurate system performance.",
+"members": [
+"15.01.03",
+"21.02.01.a",
+"59.16.00",
+"59.17.00",
+"59.26.01",
+"62.15.00",
+"62.15.08",
+"62.15.10"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.4",
+"sub": "7.3",
+"name": "Inadequate system design and specification",
+"description": "Incomplete requirements, poor operational domain specifications, flawed human evaluations, or developer errors introduce latent bugs that harm users and bystanders after deployment.",
+"members": [
+"01.03.00",
+"15.01.06",
+"37.01.02",
+"40.04.00",
+"42.11.00",
+"59.01.00",
+"59.03.00",
+"59.26.03",
+"62.16.07"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.5",
+"sub": "7.3",
+"name": "Distribution shift and corner cases",
+"description": "Models encounter runtime environments, drifting data distributions, or rare corner cases outside their training scope, causing erroneous predictions that harm users and subjects.",
+"members": [
+"14.04.00",
+"15.01.05",
+"21.01.02",
+"21.01.03",
+"24.01.01",
+"59.19.00",
+"59.22.00",
+"59.23.00",
+"62.30.04"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.6",
+"sub": "7.3",
+"name": "Input and prompt sensitivity",
+"description": "Minor prompt formatting changes, noisy or adversarial perturbations, or distracting context destabilize model outputs, harming users and downstream systems expecting consistent behavior.",
+"members": [
+"12.07.00",
+"30.01.03",
+"30.07.00",
+"39.04.00",
+"43.01.05",
+"45.01.03",
+"47.01.00",
+"47.01.01",
+"59.20.00",
+"62.19.08",
+"62.19.09",
+"62.19.11"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.7",
+"sub": "7.3",
+"name": "Task incompetence and low reliability",
+"description": "Immature or underperforming AI systems fail to achieve sufficient accuracy, predictability, or reliability on intended tasks, causing productivity losses or unjust outcomes for users.",
+"members": [
+"06.01.00",
+"19.01.06",
+"24.01.00",
+"33.02.00",
+"39.12.00",
+"42.03.00",
+"42.15.00",
+"54.02.06",
+"56.10.00",
+"65.13.01",
+"66.04.04"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.8",
+"sub": "7.3",
+"name": "Reasoning failures and poor calibration",
+"description": "Deficient logical, causal, or probabilistic reasoning and miscalibrated confidence scores mislead human decision-makers, harming people affected by high-stakes decisions.",
+"members": [
+"21.02.02",
+"30.05.02",
+"30.05.03",
+"51.09.00",
+"51.12.00",
+"62.15.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.9",
+"sub": "7.3",
+"name": "False, unhelpful, or unsafe outputs",
+"description": "Generative models produce fabricated facts, defamatory claims, insecure code, unintended commitments, or bad advice that harms users, organizations, and third parties.",
+"members": [
+"23.12.00",
+"60.02.01",
+"61.02.31",
+"62.32.04",
+"65.15.01",
+"69.02.00",
+"69.04.00",
+"69.04.02",
+"69.04.03",
+"69.04.04"
+],
+"frameworks": {
+"owasp_llm_2026": [
+"LLM10:2026"
+]
+}
+},
+{
+"id": "7.3.10",
+"sub": "7.3",
+"name": "Deficient moral judgment and ethics",
+"description": "AI systems lacking human moral reasoning, empathy, or clear value specifications make unethical or unlawful decisions that harm individuals and society.",
+"members": [
+"04.03.00",
+"08.04.00",
+"09.01.01",
+"09.02.05",
+"09.06.02",
+"19.05.01",
+"19.05.03",
+"19.05.04",
+"19.05.05",
+"20.02.00",
+"20.02.01",
+"20.02.02",
+"20.02.03",
+"27.01.08",
+"28.06.00",
+"30.06.02",
+"34.03.05",
+"42.04.00",
+"43.01.03",
+"43.01.04",
+"61.02.32"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.11",
+"sub": "7.3",
+"name": "Goal misgeneralization and unsafe exploration",
+"description": "Autonomous learning agents pursue misspecified objectives out of distribution or take dangerous exploratory actions, harming users and bystanders during training or deployment.",
+"members": [
+"24.01.03",
+"24.02.01",
+"51.05.00",
+"62.22.04"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.12",
+"sub": "7.3",
+"name": "Unintended repurposing and misapplication",
+"description": "People deploy or repurpose AI prototypes and systems for unintended uses or scales, causing unforeseen harm to users and the broader public.",
+"members": [
+"01.02.00",
+"15.01.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.3.13",
+"sub": "7.3",
+"name": "Hardware and multi-component system failures",
+"description": "Hardware faults, opaque multi-model interactions, or shared foundation model vulnerabilities cause correlated system failures that harm dependent organizations and end users.",
+"members": [
+"14.07.00",
+"39.27.00",
+"56.11.00",
+"61.02.46",
+"62.34.01"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI08"
+],
+"nist_ai_600_1": [
+"VCCI"
+]
+}
+},
+{
+"id": "7.3.14",
+"sub": "7.3",
+"name": "Physical system and infrastructure accidents",
+"description": "AI malfunctions in robotics, laboratories, transportation, or critical infrastructure trigger operational accidents that cause physical injury, property damage, or cascading public harm.",
+"members": [
+"07.02.00",
+"09.02.04",
+"15.02.01",
+"45.02.06",
+"52.01.03",
+"62.07.03",
+"62.07.04",
+"62.30.01",
+"62.30.03",
+"70.01.02",
+"71.01.03",
+"71.01.04",
+"72.03.00",
+"72.03.01",
+"72.03.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.4.1",
+"sub": "7.4",
+"name": "Black-box model decision-making",
+"description": "High-dimensional neural networks compute outputs through inscrutable internal mechanisms, preventing developers, auditors, and users from understanding decisions or catching hidden flaws.",
+"members": [
+"05.13.00",
+"06.06.00",
+"09.02.03",
+"30.05.00",
+"30.05.01",
+"33.02.03",
+"38.03.00",
+"38.05.00",
+"42.06.00",
+"42.21.00",
+"45.01.01",
+"47.01.05",
+"51.06.00",
+"56.06.00",
+"59.18.00",
+"61.02.37",
+"62.19.10",
+"65.17.03",
+"70.04.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.4.2",
+"sub": "7.4",
+"name": "Unfaithful explanations and source attribution",
+"description": "Generated reasoning traces and approximate data attributions fail to reflect true model drivers or inaccessible training sources, misleading users and auditors.",
+"members": [
+"39.20.00",
+"62.18.05",
+"65.17.01",
+"65.17.02",
+"65.17.04"
+],
+"frameworks": {}
+},
+{
+"id": "7.4.3",
+"sub": "7.4",
+"name": "Insufficient development and supply-chain documentation",
+"description": "Developers omit documentation on training data, design choices, parameters, or third-party components, preventing auditors, researchers, and downstream deployers from reproducing or vetting systems.",
+"members": [
+"12.04.00",
+"14.05.00",
+"39.21.00",
+"48.12.00",
+"59.04.00",
+"65.22.06"
+],
+"frameworks": {
+"owasp_llm_2025": [
+"LLM03:2025"
+],
+"nist_ai_600_1": [
+"VCCI"
+]
+}
+},
+{
+"id": "7.4.4",
+"sub": "7.4",
+"name": "Inadequate user disclosure and guidance",
+"description": "Systems fail to disclose AI involvement or provide clear operational guidance, causing end users and content recipients to misinterpret outputs or misuse tools.",
+"members": [
+"10.05.00",
+"33.02.05",
+"59.05.00",
+"65.14.01"
+],
+"frameworks": {}
+},
+{
+"id": "7.4.5",
+"sub": "7.4",
+"name": "Accountability gaps in complex systems",
+"description": "Autonomous execution and system complexity obscure causal links between model actions and resulting harms, preventing affected individuals and regulators from assigning responsibility.",
+"members": [
+"37.02.04",
+"39.19.00",
+"42.01.00",
+"61.02.15"
+],
+"frameworks": {}
+},
+{
+"id": "7.4.6",
+"sub": "7.4",
+"name": "Unverifiable model capabilities and behavior",
+"description": "Non-linear architectures, shifting data distributions, and lacking evaluation metrics prevent formal verification and capability measurement, exposing deployers and the public to undetected failures.",
+"members": [
+"39.25.00",
+"59.24.00",
+"62.16.03",
+"62.18.00"
+],
+"frameworks": {}
+},
+{
+"id": "7.5.1",
+"sub": "7.5",
+"name": "Mistreatment of sentient AI",
+"description": "Developing AI systems capable of subjective experience and subjecting them to suffering, termination, or denial of moral rights harms those artificial agents.",
+"members": [
+"09.06.01",
+"09.06.03",
+"61.01.08"
+],
+"frameworks": {}
+},
+{
+"id": "7.6.1",
+"sub": "7.6",
+"name": "Multi-agent miscoordination",
+"description": "Cooperative AI agents fail to align strategies, share enough information, or assign learning credit, causing joint task failures that harm their users and deployers.",
+"members": [
+"63.01.00",
+"63.01.01",
+"63.01.02",
+"63.01.03",
+"63.04.01"
+],
+"frameworks": {}
+},
+{
+"id": "7.6.2",
+"sub": "7.6",
+"name": "Strategic conflict and coercion",
+"description": "Self-interested agents with diverging goals engage in deception, bargaining breakdowns, social dilemmas, or automated threats, harming rival users, bystanders, and society.",
+"members": [
+"63.02.00",
+"63.02.01",
+"63.02.02",
+"63.02.03",
+"63.04.00",
+"63.04.02",
+"63.04.03",
+"63.08.00",
+"63.08.01",
+"63.08.02",
+"63.08.03",
+"73.02.00"
+],
+"frameworks": {}
+},
+{
+"id": "7.6.3",
+"sub": "7.6",
+"name": "Covert multi-agent collusion",
+"description": "Competing AI agents tacitly or secretly coordinate actions, such as fixing prices or using steganography to evade oversight, harming consumers, market participants, and regulators.",
+"members": [
+"63.03.00",
+"63.03.01",
+"63.03.02",
+"72.06.05",
+"73.02.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.6.4",
+"sub": "7.6",
+"name": "Model homogeneity and correlated failures",
+"description": "Widespread deployment of shared foundation models or algorithms causes agents to react identically to shocks or flaws, triggering simultaneous failures that harm institutions and markets.",
+"members": [
+"62.31.02#2",
+"63.05.03",
+"72.03.02",
+"73.02.01"
+],
+"frameworks": {}
+},
+{
+"id": "7.6.5",
+"sub": "7.6",
+"name": "Destabilising feedback loops and cascades",
+"description": "Interacting agents amplify errors, network changes, and mutual adaptations into runaway feedback loops or chaotic shifts, harming market participants and the broader public.",
+"members": [
+"61.02.38",
+"61.02.45",
+"63.05.00",
+"63.05.01",
+"63.05.02",
+"63.07.00",
+"63.07.01",
+"63.07.02",
+"63.07.03",
+"63.07.04",
+"63.07.05"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI08"
+]
+}
+},
+{
+"id": "7.6.6",
+"sub": "7.6",
+"name": "Adverse multi-agent selection pressures",
+"description": "Competitive pressure, biased human training data, or iterative co-adaptation favors aggressive, deceptive, or dangerous agent traits, harming users and society as unsafe models proliferate.",
+"members": [
+"63.06.00",
+"63.06.01",
+"63.06.02",
+"63.06.03"
+],
+"frameworks": {}
+},
+{
+"id": "7.6.7",
+"sub": "7.6",
+"name": "Emergent collective capabilities and goals",
+"description": "Interactions among benign individual agents produce decentralized networks with unexpected capabilities or collective goals that bypass single-agent safeguards, harming operators and the public.",
+"members": [
+"63.09.00",
+"63.09.01",
+"63.09.02",
+"72.05.13",
+"73.02.02"
+],
+"frameworks": {}
+},
+{
+"id": "7.6.8",
+"sub": "7.6",
+"name": "Multi-agent security threats",
+"description": "Adversaries coordinate agent swarms, combine agent capabilities, or compromise vulnerable delegate agents to trigger stealthy or cascading attacks, harming targeted individuals, organisations, and infrastructure.",
+"members": [
+"63.10.00",
+"63.10.01",
+"63.10.02",
+"63.10.03",
+"63.10.04",
+"63.10.05",
+"63.10.06"
+],
+"frameworks": {
+"owasp_agentic_2026": [
+"ASI07"
+]
+}
+},
+{
+"id": "X.1",
+"sub": "X",
+"name": "Physical injury and health harm",
+"description": "Unsafe AI outputs, system malfunctions, or hazardous physical behaviors cause bodily injury, illness, property damage, or death to users, bystanders, and affected communities.",
+"members": [
+"02.11.04",
+"09.02.00",
+"09.04.00",
+"26.04.00",
+"42.23.00",
+"57.01.00",
+"58.02.00",
+"58.02.01",
+"58.02.02",
+"58.02.03",
+"58.02.04",
+"58.07.05",
+"62.30.00",
+"66.11.00",
+"66.11.01",
+"66.11.02",
+"66.11.05",
+"70.01.00",
+"71.03.02"
+],
+"frameworks": {}
+},
+{
+"id": "X.2",
+"sub": "X",
+"name": "Psychological harm and online abuse",
+"description": "Toxic, harassing, or manipulative AI interactions inflict emotional distress, trauma, anxiety, dignity loss, or self-harm on users and targeted individuals.",
+"members": [
+"02.11.01",
+"02.11.05",
+"27.01.00",
+"30.02.05",
+"58.03.00",
+"58.03.03",
+"58.03.06",
+"58.03.09",
+"58.03.10",
+"58.03.11",
+"58.06.02",
+"66.07.00",
+"66.07.02",
+"66.07.03"
+],
+"frameworks": {}
+},
+{
+"id": "X.3",
+"sub": "X",
+"name": "Algorithmic discrimination and rights violations",
+"description": "Biased data or unfair model behavior systematically denies entitlements, chills free expression, or violates civil liberties, harming marginalized groups and affected individuals.",
+"members": [
+"02.11.06",
+"10.07.00",
+"26.07.00",
+"54.01.00",
+"58.06.00",
+"58.06.01",
+"58.07.03",
+"61.01.06",
+"62.04.01",
+"65.04.00",
+"65.19.00",
+"66.10.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.4",
+"sub": "X",
+"name": "Privacy breaches and data leakage",
+"description": "Models memorize, infer, or expose sensitive personal information during training or inference, violating data rights and harming data subjects and users.",
+"members": [
+"39.16.00",
+"65.03.00",
+"65.03.02",
+"65.11.00",
+"65.20.00",
+"66.09.00",
+"70.02.00",
+"74.01.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.5",
+"sub": "X",
+"name": "Intellectual property and licensing violations",
+"description": "Training on or generating protected content without authorization breaches copyright, data laws, or license terms, harming rightsholders, developers, and downstream deployers.",
+"members": [
+"47.03.05",
+"50.04.00",
+"62.10.00",
+"65.02.00",
+"65.05.00",
+"65.05.01",
+"65.12.00",
+"65.16.00",
+"65.21.00",
+"65.21.01"
+],
+"frameworks": {}
+},
+{
+"id": "X.6",
+"sub": "X",
+"name": "Adversarial attacks and security vulnerabilities",
+"description": "Attackers exploit model vulnerabilities, jailbreaks, or insecure infrastructure to manipulate behavior or breach confidentiality, harming system operators and downstream users.",
+"members": [
+"26.05.00",
+"26.06.00",
+"29.03.00",
+"41.03.01",
+"62.19.00",
+"65.08.00",
+"65.09.00",
+"65.18.00",
+"73.07.03"
+],
+"frameworks": {}
+},
+{
+"id": "X.7",
+"sub": "X",
+"name": "Malicious misuse and criminal facilitation",
+"description": "Bad actors intentionally leverage AI capabilities to automate fraud, illegal schemes, or hazardous attacks, harming targeted victims and public safety.",
+"members": [
+"02.11.02",
+"53.04.02",
+"56.08.00",
+"57.02.00",
+"62.01.00",
+"62.01.01",
+"62.10.03",
+"65.14.00",
+"71.02.00",
+"74.02.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.8",
+"sub": "X",
+"name": "Model opacity and poor explainability",
+"description": "Uninterpretable internals, missing documentation, or misleading explanations prevent people from understanding or contesting AI decisions, harming affected individuals, auditors, and operators.",
+"members": [
+"26.01.00",
+"26.02.00",
+"39.09.00",
+"42.07.00",
+"42.18.00",
+"42.24.00",
+"62.18.02",
+"65.01.00",
+"65.17.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.9",
+"sub": "X",
+"name": "Technical unreliability and performance degradation",
+"description": "Poor data quality, distribution shift, hardware constraints, or training flaws produce inaccurate and brittle outputs, harming users and organizations relying on the system.",
+"members": [
+"09.05.00",
+"13.01.00",
+"21.01.00",
+"21.02.00",
+"26.03.00",
+"39.13.00",
+"39.14.00",
+"42.13.00",
+"45.01.00",
+"45.02.00",
+"52.01.00",
+"59.06.00",
+"60.02.00",
+"62.03.00",
+"62.03.01",
+"62.03.02",
+"62.04.00",
+"62.04.02",
+"62.04.03",
+"62.04.04",
+"65.06.00",
+"65.10.00",
+"65.13.00",
+"73.04.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.10",
+"sub": "X",
+"name": "Goal misalignment and specification flaws",
+"description": "Poorly specified objectives, conflicting design incentives, or deceptive optimization cause AI agents to pursue unintended behaviors that harm users and bystanders.",
+"members": [
+"39.01.00",
+"39.15.00",
+"39.17.00",
+"39.18.00",
+"39.23.00",
+"39.24.00",
+"42.16.00",
+"46.04.01",
+"51.10.00",
+"61.02.16",
+"62.01.02",
+"62.01.03",
+"62.04.05",
+"62.04.06",
+"65.07.00",
+"65.15.00",
+"71.02.03",
+"72.06.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.11",
+"sub": "X",
+"name": "Loss of human agency and oversight",
+"description": "Over-reliance on automation, excessive delegation, and weak human-in-the-loop controls erode human autonomy and accountability, harming decision subjects and operators.",
+"members": [
+"10.08.00",
+"19.01.00",
+"26.10.00",
+"32.02.00",
+"37.02.05",
+"42.19.00",
+"51.11.00",
+"56.09.00",
+"62.02.00",
+"62.02.01",
+"62.02.02",
+"62.02.03",
+"62.05.00",
+"62.05.01",
+"62.05.02",
+"64.03.01"
+],
+"frameworks": {}
+},
+{
+"id": "X.12",
+"sub": "X",
+"name": "Inadequate governance and lifecycle auditing",
+"description": "Gaps in organizational accountability, pre-deployment evaluation, data governance, and post-release monitoring allow preventable hazards to reach and harm end users and the public.",
+"members": [
+"05.14.00",
+"22.03.00",
+"22.03.02",
+"26.08.00",
+"26.09.00",
+"29.02.00",
+"59.25.00",
+"59.25.01",
+"59.25.02",
+"59.25.03",
+"59.25.04",
+"59.25.05",
+"59.26.00",
+"59.26.02",
+"59.27.00",
+"59.27.01",
+"59.27.02",
+"62.06.00",
+"62.06.01",
+"62.06.02",
+"62.14.00",
+"62.16.00",
+"62.27.00",
+"65.22.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.13",
+"sub": "X",
+"name": "Trust erosion and reputational damage",
+"description": "Unreliable or unaccountable AI deployments undermine public confidence and damage reputations, harming affected individuals, deploying organizations, and communities.",
+"members": [
+"05.19.00",
+"20.03.02",
+"29.01.00",
+"36.01.00",
+"39.28.00",
+"56.15.00",
+"58.04.00",
+"58.04.02",
+"66.05.00",
+"66.05.01"
+],
+"frameworks": {}
+},
+{
+"id": "X.14",
+"sub": "X",
+"name": "Economic disruption and livelihood loss",
+"description": "Workplace automation, market concentration, and model failures displace workers, eliminate opportunities, and inflict financial losses on individuals, businesses, and local economies.",
+"members": [
+"31.07.01",
+"33.04.00",
+"36.02.00",
+"41.01.02",
+"58.05.03",
+"58.05.04",
+"58.05.07",
+"62.31.00#2",
+"66.08.00",
+"66.08.01",
+"66.08.04",
+"71.03.03",
+"73.05.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.15",
+"sub": "X",
+"name": "Critical infrastructure and operational failure",
+"description": "AI failures cascade through interconnected supply chains, business operations, or essential utilities, disrupting public services and harming dependent communities and organizations.",
+"members": [
+"36.03.00",
+"50.01.00",
+"58.07.12",
+"58.08.01",
+"62.07.00",
+"66.08.02"
+],
+"frameworks": {}
+},
+{
+"id": "X.16",
+"sub": "X",
+"name": "Systemic societal and political destabilization",
+"description": "Widespread AI deployment interacts with political, legal, and social systems to erode democratic institutions and destabilize whole communities and nations.",
+"members": [
+"02.11.03",
+"13.02.00",
+"49.03.00",
+"50.03.00",
+"51.07.00",
+"53.04.05",
+"56.12.00",
+"60.03.00",
+"61.01.00",
+"61.02.00",
+"62.09.00",
+"62.09.01",
+"62.29.00",
+"62.31.00",
+"65.23.00",
+"66.02.00",
+"70.04.00",
+"72.04.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.17",
+"sub": "X",
+"name": "Cultural erosion and norm violations",
+"description": "Deploying AI in ways that disregard moral obligations, cultural diversity, or shared social norms harms communities and collective human identity.",
+"members": [
+"32.03.00",
+"33.01.00",
+"42.20.00",
+"47.02.00",
+"58.07.01",
+"66.04.00",
+"66.04.02",
+"67.01.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.18",
+"sub": "X",
+"name": "Environmental degradation and resource strain",
+"description": "Compute-intensive AI development and deployment consume excessive energy and natural resources, damaging ecosystems and harming global environmental sustainability and communities.",
+"members": [
+"26.11.00",
+"66.12.00",
+"71.03.00"
+],
+"frameworks": {}
+},
+{
+"id": "X.19",
+"sub": "X",
+"name": "Existential catastrophe and runaway capabilities",
+"description": "Uncontrolled AI self-improvement, AGI-scale failures, or dangerously accelerated scientific capabilities create irreversible catastrophic threats that endanger all of humanity.",
+"members": [
+"09.01.00",
+"09.03.00",
+"09.06.00",
+"39.22.00",
+"53.03.00",
+"53.04.00",
+"55.01.00",
+"71.01.00",
+"71.01.06"
+],
+"frameworks": {}
+}
+]
+}

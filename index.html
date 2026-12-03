@@ -8,9 +8,9 @@
 		<link rel="stylesheet" href="explore/shared.css?v=10" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="explore/ctext.js?v=1"></script>
-		<script src="explore/shared.js?v=13"></script>
+		<script src="explore/shared.js?v=15"></script>
 		<link rel="stylesheet" href="explore/navigator-home.css?v=10" />
-		<script src="explore/navigator-home.js?v=7"></script>
+		<script src="explore/navigator-home.js?v=10"></script>
 		<style>
 			/* search lives in the header on desktop and floats at the bottom on phones */
 			.top h1 {
@@ -273,6 +273,43 @@
 			.focus .ctext p {
 				margin: 0;
 				color: var(--ink);
+			}
+			/* how each framework names a risk or control */
+			.named {
+				display: grid;
+				grid-template-columns: minmax(120px, max-content) minmax(0, 1fr);
+				gap: 8px 24px;
+				margin: 0;
+			}
+			.named dt {
+				color: var(--muted);
+			}
+			.named dd {
+				margin: 0;
+				display: grid;
+				gap: 4px;
+			}
+			.named .nmd b {
+				font-weight: 600;
+				font-variant-numeric: tabular-nums;
+			}
+			.sec .named {
+				grid-template-columns: minmax(0, 1fr);
+				gap: 2px;
+			}
+			.sec .named dt {
+				margin-top: 8px;
+				font-size: 12px;
+			}
+			@media (max-width: 640px) {
+				.named {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 2px;
+				}
+				.named dt {
+					margin-top: 8px;
+					font-size: 12px;
+				}
 			}
 			/* control page: technical control as summary, owners, steps, targets, testing and evidence */
 			.spec {
@@ -595,84 +632,66 @@
 			const crumbsEl = Object.assign(document.createElement("nav"), { className: "crumbs" });
 			ui.chart.before(crumbsEl);
 			loadData().then((D) => {
-				const { risks, subs, subMap, papers, controls, controlMap, catalog } = D;
-				const riskMap = new Map(risks.map((r) => [r.id, r]));
+				const { risks: entries, entryMap, groups, groupMap, subs, subMap, papers, controls, controlMap, catalog } = D;
 				const paperMap = new Map(papers.map((p) => [p.id, p]));
 				const fams = Object.entries(catalog.families);
 
-				// framework items: "fw|id" -> { fw, id, controls }
-				const items = new Map();
-				for (const c of controls)
-					for (const fw of FW_ORDER)
-						for (const id of c.refs[fw] || []) {
-							const k = `${fw}|${id}`;
-							if (!items.has(k)) items.set(k, { fw, id, controls: [] });
-							items.get(k).controls.push(c);
-						}
-				const fwItems = (fw) => {
-					const order = Object.keys(catalog.frameworks[fw].items);
-					return [...items.values()].filter((it) => it.fw === fw).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || a.id.localeCompare(b.id, undefined, { numeric: true }));
+				// risk lists name risks; the other frameworks list controls and obligations
+				const RISK_FW = ["owasp_llm_2026", "owasp_llm_2025", "owasp_agentic_2026", "owasp_ml_2023", "nist_ai_600_1"];
+				const OBLIGATION_FW = FW_ORDER.filter((fw) => !RISK_FW.includes(fw));
+				const fwItemName = (fw, id) => {
+					const n = catalog.frameworks[fw]?.items?.[id];
+					return n && n !== id ? n : "";
 				};
-				const riskCache = new Map();
-				function risksOfItem(it) {
-					if (!riskCache.has(it)) {
-						const set = new Set(it.controls);
-						riskCache.set(it, risks.filter((r) => r.controls.some((c) => set.has(c))));
-					}
-					return riskCache.get(it);
-				}
 
 				// ---------- routing ----------
 				const href = (type, ...parts) => "#" + [type, ...parts.map(encodeURIComponent)].join("/");
 				const hrefOf = {
-					risk: (r) => href("risk", r.id),
+					risk: (g) => href("risk", g.id),
 					control: (c) => href("control", c.id),
-					item: (it) => href("fw", it.fw, it.id),
 					sub: (s) => href("sub", s.code),
 					paper: (p) => href("paper", p.id),
 				};
 				const LISTS = {
 					domain: ["Domains", `${subs.length} sub-domains`],
+					risk: ["Risks", `${groups.length} risks`],
 					control: ["Controls", `${controls.length} controls`],
-					framework: ["Frameworks", `${FW_ORDER.length} frameworks`],
 				};
-				const LIST_OF = { sub: "domain", paper: "domain", risk: "domain", control: "control", item: "framework" };
+				const LIST_OF = { sub: "domain", paper: "domain", risk: "risk", control: "control" };
 				function resolve(hash) {
 					const [type, ...rest] = hash.replace(/^#/, "").split("/").map(decodeURIComponent);
 					if (type === "credits") return { type: "credits" };
 					if (type === "by" && LISTS[rest[0]]) return { type: "list", obj: rest[0] };
-					if (type === "risk" && riskMap.has(rest[0])) return { type, obj: riskMap.get(rest[0]) };
+					if (type === "risk" && groupMap.has(rest[0])) return { type, obj: groupMap.get(rest[0]) };
+					// old links to a single MIT entry open the risk it now belongs to
+					if (type === "risk" && entryMap.get(rest[0])?.group) return { type: "redirect", to: hrefOf.risk(entryMap.get(rest[0]).group) };
 					if (type === "control" && controlMap.has(rest[0])) return { type, obj: controlMap.get(rest[0]) };
-					if (type === "fw" && items.has(`${rest[0]}|${rest[1]}`)) return { type: "item", obj: items.get(`${rest[0]}|${rest[1]}`) };
 					if (type === "sub" && subMap.has(rest[0])) return { type, obj: subMap.get(rest[0]) };
 					if (type === "paper" && paperMap.has(rest[0])) return { type, obj: paperMap.get(rest[0]) };
 					return null;
 				}
-				const itemName = (it) => fwItemLabel(catalog, it.fw, it.id);
 				const titleOf = {
-					risk: (r) => r.name,
+					risk: (g) => g.name,
 					control: (c) => `${c.id} ${c.name}`,
-					item: (it) => `${FW_LABEL[it.fw]} ${itemName(it)}`,
 					sub: (s) => `${s.code === "X" ? "" : s.code + " "}${s.name}`,
 					paper: (p) => p.ref,
 				};
 
 				// ---------- relations ----------
-				const rank = (list, c) => 1 / (list.indexOf(c) + 1);
-				function relatedRisks(r, n = 12) {
+				function relatedRisks(g, n = 10) {
 					const score = new Map();
-					for (const c of r.controls)
-						for (const s of c.risks) {
-							if (s === r) continue;
-							const e = score.get(s) || { s, v: 0, shared: [] };
-							e.v += rank(r.controls, c) * rank(s.controls, c);
-							e.shared.push(c);
-							score.set(s, e);
+					const top = g.controlStats.slice(0, 8);
+					const tw = d3.sum(top, (s) => s.w) || 1;
+					for (const st of top)
+						for (const o of st.c.groups) {
+							if (o.g === g) continue;
+							const ow = d3.sum(o.g.controlStats.slice(0, 8), (s) => s.w) || 1;
+							const e = score.get(o.g) || { g: o.g, v: 0, shared: [] };
+							e.v += (st.w / tw) * (o.w / ow);
+							e.shared.push(st.c);
+							score.set(o.g, e);
 						}
-					for (const e of score.values()) {
-						if (e.s.sub === r.sub && r.sub !== "X") e.v += 0.5;
-						if (e.s.entity === r.entity && e.s.intent === r.intent && e.s.timing === r.timing) e.v += 0.15;
-					}
+					for (const e of score.values()) if (e.g.sub === g.sub && g.sub !== "X") e.v += 0.15;
 					return [...score.values()].sort((a, b) => b.v - a.v).slice(0, n);
 				}
 				function pairedControls(c, n = 10) {
@@ -680,102 +699,99 @@
 					for (const r of c.risks) for (const o of r.controls) if (o !== c) cnt.set(o, (cnt.get(o) || 0) + 1);
 					return [...cnt].sort((a, b) => b[1] - a[1]).slice(0, n);
 				}
-				// risks per control within a set of risks
-				function controlCounts(rs) {
+				// controls across a set of entries, counted once per entry
+				function controlCounts(es) {
 					const cnt = new Map();
-					for (const r of rs) for (const c of r.controls) cnt.set(c, (cnt.get(c) || 0) + 1);
+					for (const r of es) for (const c of r.controls) cnt.set(c, (cnt.get(c) || 0) + 1);
 					return [...cnt].sort((a, b) => b[1] - a[1]);
 				}
-				function subCounts(rs) {
-					return [...d3.rollup(rs, (v) => v.length, (r) => r.sub)].map(([k, v]) => [subMap.get(k), v]).sort((a, b) => b[1] - a[1]);
+				function subCounts(es) {
+					return [...d3.rollup(es, (v) => v.length, (r) => r.sub)].map(([k, v]) => [subMap.get(k), v]).sort((a, b) => b[1] - a[1]);
 				}
-				function itemsOf(ctrls, fw) {
-					const set = new Set(ctrls);
-					return [...items.values()].filter((it) => (!fw || it.fw === fw) && it.controls.some((c) => set.has(c)));
+				// canonical risks reached by a set of entries, with how many entries each
+				function groupCounts(es) {
+					return [...d3.rollup(es.filter((e) => e.group), (v) => v.length, (e) => e.group)].sort((a, b) => b[1] - a[1]);
 				}
 
 				// ---------- list markup ----------
-				const swRisk = (r) => `<span class="sw" style="background:${dColor(r.domain)}"></span>`;
+				const swRisk = (g) => `<span class="sw" style="background:${dColor(g.domain)}"></span>`;
 				const swNone = `<span></span>`;
 				const swCtl = `<span class="sw" style="background:var(--ink2);border-radius:2px"></span>`;
-				const swFw = `<span class="sw" style="border:1.5px solid var(--ink2);transform:rotate(45deg) scale(.8)"></span>`;
 				const row = (h, sw, name, v = "", extra = "", cls = "") => `<a class="item ${cls}" href="${h}">${sw}<span class="nm">${name}</span><span class="v">${v}</span>${extra}</a>`;
 				const bar = (v, max) => `<span class="bar" style="width:${Math.max(2, (v / max) * 100)}%"></span>`;
 				const sec = (title, n, body, action = "") => `<section class="sec"><h3>${esc(title)}${n != null ? `<span class="n">${fmt(n)}</span>` : ""}${action}</h3>${body}</section>`;
-				const riskRow = (r, why = "") => row(hrefOf.risk(r), swRisk(r), esc(r.name), esc(r.paper.ref), why ? `<span class="why">${why}</span>` : "");
+				const riskRow = (g, v = fmt(g.entries.length), extra = "") => row(hrefOf.risk(g), swRisk(g), esc(g.name), v, extra);
 				const ctlRow = (c, v = "", extra = "", cls = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, v, extra, cls);
 				const subRow = (s, v = "", extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), v, extra);
-				const itemRow = (it, v = "", extra = "") => row(hrefOf.item(it), swFw, esc(itemName(it)), v, extra);
-				function fwBlock(its) {
-					return FW_ORDER.map((fw) => {
-						const list = its.filter((it) => it.fw === fw);
-						if (!list.length) return "";
-						return `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${list.map((it) => itemRow(it)).join("")}</div>`;
-					}).join("");
-				}
+				// a source entry opens in the drawer
+				const entryRow = (e) => `<a class="item" href="#" data-entry="${esc(e.id)}">${swNone}<span class="nm">${esc(e.name)}</span><span class="v">${esc(e.paper.ref)}</span></a>`;
 				const drawerSets = {};
-				function riskList(key, title, rs, n = 15, rowFn = riskRow) {
-					drawerSets[key] = [title, rs];
-					return sec(title, rs.length, rs.slice(0, n).map((r) => rowFn(r)).join(""), rs.length > n ? `<button data-all="${key}">All</button>` : "");
+				function riskList(key, title, gs, n = 15, rowFn = (g) => riskRow(g)) {
+					drawerSets[key] = [title, gs.flatMap((g) => g.entries)];
+					return sec(title, gs.length, gs.slice(0, n).map(rowFn).join(""));
+				}
+				// how each framework names something: "LLM01:2026 Prompt Injection"
+				function namedIn(refs, fws) {
+					const rows = fws
+						.filter((fw) => refs[fw]?.length)
+						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<span class="nmd"><b>${esc(id)}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</span>`).join("")}</dd>`)
+						.join("");
+					return rows ? `<dl class="named">${rows}</dl>` : "";
 				}
 
-				// ---------- start and list pages ----------
+				// ---------- list pages ----------
 				function listPage(kind) {
 					let body;
 					if (kind === "domain") {
 						body = DOMAIN_KEYS.map((k) => {
 							const ss = subs.filter((s) => s.domain === k);
-							const n = d3.sum(ss, (s) => s.risks.length);
-							const max = d3.max(ss, (s) => s.risks.length);
-							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${fmt(n)}</span></h3>${ss.map((s) => subRow(s, fmt(s.risks.length), bar(s.risks.length, max))).join("")}</section>`;
+							const n = d3.sum(ss, (s) => s.groups.length);
+							const max = d3.max(ss, (s) => s.groups.length) || 1;
+							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${fmt(n)}</span></h3>${ss.map((s) => subRow(s, fmt(s.groups.length), bar(s.groups.length, max))).join("")}</section>`;
 						}).join("");
-					} else if (kind === "control") {
+					} else if (kind === "risk") {
+						body = DOMAIN_KEYS.map((k) => {
+							const ss = subs.filter((s) => s.domain === k && s.groups.length);
+							const n = d3.sum(ss, (s) => s.groups.length);
+							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${fmt(n)}</span></h3>${ss
+								.map((s) => `<div class="fwgroup"><div class="fwn">${esc(titleOf.sub(s))}</div>${[...s.groups].sort((a, b) => b.entries.length - a.entries.length).map((g) => riskRow(g)).join("")}</div>`)
+								.join("")}</section>`;
+						}).join("");
+					} else {
 						body = fams
 							.map(([f, name]) => {
 								const cs = controls.filter((c) => c.family === f);
-								const max = d3.max(cs, (c) => c.risks.length);
-								return sec(name, cs.length, cs.map((c) => ctlRow(c, fmt(c.risks.length), bar(c.risks.length, max))).join(""));
+								const max = d3.max(cs, (c) => c.groups.length) || 1;
+								return sec(name, cs.length, cs.map((c) => ctlRow(c, fmt(c.groups.length), bar(c.groups.length, max))).join(""));
 							})
 							.join("");
-					} else {
-						body = FW_ORDER.map((fw, i) => {
-							const its = fwItems(fw);
-							return `<details ${i < 2 ? "open" : ""}><summary>${esc(FW_LABEL[fw])}<span class="n">${its.length}</span></summary>${its.map((it) => itemRow(it, fmt(risksOfItem(it).length))).join("")}</details>`;
-						}).join("");
 					}
 					return `<div class="page"><div class="blocks">${body}</div></div>`;
 				}
 
 				// ---------- detail pages ----------
 				const listsModel = {
-					risk(r) {
-						const rel = relatedRisks(r);
+					risk(g) {
+						const rel = relatedRisks(g);
+						const cs = g.controlStats.slice(0, 10);
+						const max = cs[0]?.n || 1;
 						return [
-							sec("Controls", r.controls.length, r.controls.map((c, i) => ctlRow(c, i ? "" : "primary", `<span class="why">${esc(c.objective)}</span>`, i ? "" : "primary")).join("")),
-							sec("Related risks", rel.length, rel.map((e) => riskRow(e.s, [e.shared.map((c) => c.id).join(", "), e.s.sub === r.sub && r.sub !== "X" ? "same sub-domain" : "", e.s.paper === r.paper ? "same source" : ""].filter(Boolean).join("  /  "))).join("")),
-							sec("Frameworks", null, fwBlock(itemsOf(r.controls))),
+							sec("Controls", g.controlStats.length, cs.map((st, i) => ctlRow(st.c, fmt(st.n), bar(st.n, max), i ? "" : "primary")).join("")),
+							sec("Related risks", rel.length, rel.map((e) => riskRow(e.g, fmt(e.g.entries.length), `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
 						];
 					},
 					sub(s) {
 						const cc = controlCounts(s.risks).slice(0, 12);
-						return [sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join("")), sec("Frameworks", null, fwBlock(itemsOf(cc.slice(0, 6).map((x) => x[0]))))];
+						return [sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join(""))];
 					},
 					control(c) {
 						const paired = pairedControls(c);
 						const bySub = subCounts(c.risks);
+						const named = namedIn(c.refs, OBLIGATION_FW);
 						return [
-							sec("Frameworks", null, fwBlock(itemsOf([c]))),
+							named ? sec("Named in frameworks", null, named) : "",
 							sec("Often paired with", paired.length, paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
 							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
-						];
-					},
-					item(it) {
-						const bySub = subCounts(risksOfItem(it));
-						const others = itemsOf(it.controls).filter((o) => o.fw !== it.fw && !(it.fw.startsWith("owasp_llm") && o.fw.startsWith("owasp_llm")));
-						return [
-							sec("Controls", it.controls.length, it.controls.map((c) => ctlRow(c, fmt(c.risks.length))).join("")),
-							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
-							sec("Equivalent items", others.length, fwBlock(others)),
 						];
 					},
 					paper(p) {
@@ -785,14 +801,22 @@
 					},
 				};
 				const riskSection = {
-					risk: (r) => (r.paper.risks.length > 1 ? riskList("sib", "Same source", r.paper.risks.filter((s) => s !== r), 10) : ""),
-					sub: (s) => riskList("sub", "Risks", s.risks),
-					control: (c) => {
-						const top = [...c.risks.filter((r) => r.controls[0] === c), ...c.risks.filter((r) => r.controls[0] !== c)];
-						return riskList("ctl", "Risks", top, 15, (r) => riskRow(r, r.controls[0] === c ? "primary control" : ""));
+					risk: (g) => {
+						drawerSets.src = [`${g.name}: sources`, g.entries];
+						return sec("Sources", g.entries.length, g.entries.slice(0, 15).map(entryRow).join(""), g.entries.length > 15 ? `<button data-all="src">All</button>` : "");
 					},
-					item: (it) => riskList("item", "Risks", risksOfItem(it)),
-					paper: (p) => riskList("paper", "Risks", p.risks, 20),
+					sub: (s) => riskList("sub", "Risks", [...s.groups].sort((a, b) => b.entries.length - a.entries.length), 40),
+					control: (c) => {
+						const gs = c.groups.slice(0, 20);
+						const max = gs[0]?.n || 1;
+						drawerSets.ctl = [`${c.id} ${c.name}`, c.risks];
+						return sec("Risks", c.groups.length, gs.map((o) => riskRow(o.g, fmt(o.n), bar(o.n, max))).join(""), c.groups.length > 20 ? `<button data-all="ctl">All sources</button>` : "");
+					},
+					paper: (p) => {
+						const gc = groupCounts(p.risks);
+						drawerSets.paper = [p.ref, p.risks];
+						return sec("Risks", gc.length, gc.map(([g, v]) => riskRow(g, fmt(v))).join(""), `<button data-all="paper">All sources</button>`);
+					},
 				};
 				// a control's technical control, split into summary, owners, steps, targets, testing and evidence
 				const CHECK = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -817,27 +841,29 @@
 					</div>`;
 				}
 				const head = {
-					risk: (r) => `<h2>${swRisk(r)}<span>${esc(r.name)}</span></h2>
-						<div class="meta"><a href="${hrefOf.paper(r.paper)}">${esc(r.paper.ref)}</a><a href="${hrefOf.sub(subMap.get(r.sub))}">${esc(r.subLabel)}</a><span>${esc(r.level)}</span><span>${esc(r.entity)}</span><span>${esc(r.intent)}</span><span>${esc(r.timing)}</span></div>
-						${r.description ? `<p>${esc(r.description)}</p>` : ""}
-						${r.controlText ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(r.controlText)}</div>` : ""}`,
+					risk: (g) => {
+						const named = namedIn(g.frameworks, RISK_FW);
+						return `<h2>${swRisk(g)}<span>${esc(g.name)}</span></h2>
+						<div class="meta"><a href="${hrefOf.sub(subMap.get(g.sub))}">${esc(g.subLabel)}</a><span>${esc(DOMAINS[g.domain])}</span><span>${fmt(g.entries.length)} sources</span></div>
+						${g.description ? `<p>${esc(g.description)}</p>` : ""}
+						${named ? `<div class="ctext"><h3>Named in frameworks</h3>${named}</div>` : ""}`;
+					},
 					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
-						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.risks.length)} risks</span></div>`,
+						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.groups.length)} risks</span><span>${fmt(s.risks.length)} sources</span></div>`,
 					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
 						<p>${esc(c.objective)}</p>
 						${c.spec ? specBlock(c.spec) : c.text ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(c.text)}</div>` : ""}`,
-					item: (it) => `<h2>${swFw}<span>${esc(itemName(it))}</span></h2>
-						<div class="meta"><a href="${esc(catalog.frameworks[it.fw].url)}" target="_blank" rel="noopener">${esc(FW_LABEL[it.fw])}</a><span>${fmt(it.controls.length)} controls</span><span>${fmt(risksOfItem(it).length)} risks</span></div>`,
 					paper: (p) => `<h2><span>${esc(p.ref)}</span></h2>
-						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} risks</span></div>
+						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} entries</span></div>
 						<p>${esc(p.title)}</p>`,
 				};
 
 				// ---------- search ----------
+				// framework ids and names find the risk or control they belong to
+				const fwText = (refs, fws) => fws.flatMap((fw) => (refs[fw] || []).map((id) => `${id} ${fwItemName(fw, id)}`)).join(" ");
 				const index = [
-					...risks.map((r) => ({ h: hrefOf.risk(r), t: r.name, k: r.paper.ref, s: `${r.name} ${r.id} ${r.paper.ref} ${r.category}`.toLowerCase(), w: 3 })),
-					...controls.map((c) => ({ h: hrefOf.control(c), t: `${c.id} ${c.name}`, k: "Control", s: `${c.id} ${c.name}`.toLowerCase(), w: 0 })),
-					...[...items.values()].map((it) => ({ h: hrefOf.item(it), t: itemName(it), k: FW_LABEL[it.fw], s: `${it.id} ${itemName(it)} ${FW_LABEL[it.fw]}`.toLowerCase(), w: 1 })),
+					...groups.map((g) => ({ h: hrefOf.risk(g), t: g.name, k: g.subLabel, s: `${g.name} ${g.id} ${fwText(g.frameworks, RISK_FW)} ${g.entries.map((e) => e.name).join(" ")}`.toLowerCase(), w: 1 })),
+					...controls.map((c) => ({ h: hrefOf.control(c), t: `${c.id} ${c.name}`, k: "Control", s: `${c.id} ${c.name} ${fwText(c.refs, OBLIGATION_FW)}`.toLowerCase(), w: 0 })),
 					...subs.map((s) => ({ h: hrefOf.sub(s), t: titleOf.sub(s), k: "Sub-domain", s: titleOf.sub(s).toLowerCase(), w: 0 })),
 					...papers.map((p) => ({ h: hrefOf.paper(p), t: p.ref, k: "Source", s: `${p.ref} ${p.title}`.toLowerCase(), w: 2 })),
 				];
@@ -847,7 +873,7 @@
 				function makeFinder(host, cls = "") {
 					const finder = document.createElement("div");
 					finder.className = `finder ${cls}`;
-					finder.innerHTML = `<label class="glass">${ICON}<input type="search" placeholder="Search" aria-label="Search risks, controls, framework items and sources" autocomplete="off" enterkeyhint="go"></label><div class="results"></div>`;
+					finder.innerHTML = `<label class="glass">${ICON}<input type="search" placeholder="Search" aria-label="Search risks, controls, frameworks and sources" autocomplete="off" enterkeyhint="go"></label><div class="results"></div>`;
 					host(finder);
 					const input = finder.querySelector("input");
 					const results = finder.querySelector(".results");
@@ -858,7 +884,7 @@
 						const words = q.split(/\s+/);
 						const hits = index
 							.filter((x) => words.every((w) => x.s.includes(w)))
-							.sort((a, b) => a.w - b.w || (b.s.startsWith(q) ? 1 : 0) - (a.s.startsWith(q) ? 1 : 0))
+							.sort((a, b) => (b.t.toLowerCase().includes(q) ? 1 : 0) - (a.t.toLowerCase().includes(q) ? 1 : 0) || a.w - b.w || (b.s.startsWith(q) ? 1 : 0) - (a.s.startsWith(q) ? 1 : 0))
 							.slice(0, 14);
 						hi = 0;
 						results.innerHTML = hits.length ? hits.map((x, i) => `<a href="${x.h}" class="${i ? "" : "hi"}"><span>${esc(trunc(x.t, 70))}</span><span class="k">${esc(x.k)}</span></a>`).join("") : `<a><span class="k">No matches</span></a>`;
@@ -890,7 +916,7 @@
 				makeFinder((el) => document.querySelector(".top nav").before(el));
 
 				// ---------- home ----------
-				const homeCtx = { risks, subs, subMap, papers, controls, controlMap, catalog, items, fwItems, risksOfItem, hrefOf, titleOf, itemName, LISTS, makeFinder, finders };
+				const homeCtx = { risks: entries, groups, subs, subMap, papers, controls, controlMap, catalog, hrefOf, titleOf, LISTS, makeFinder, finders };
 
 				// ---------- render ----------
 				let lastList = null;
@@ -917,11 +943,19 @@
 				function detail(f) {
 					ui.chart.innerHTML = `<div class="page"><section class="focus">${head[f.type](f.obj)}</section><div class="below">${listsModel[f.type](f.obj).join("")}${riskSection[f.type](f.obj)}</div></div>`;
 					ui.chart.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => drawer.open(...drawerSets[b.dataset.all])));
+					ui.chart.querySelectorAll("[data-entry]").forEach(
+						(el) =>
+							(el.onclick = (e) => {
+								e.preventDefault();
+								const en = entryMap.get(el.dataset.entry);
+								drawer.open(en.name, [en]);
+							})
+					);
 				}
 				function creditsPage() {
 					const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 					const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
-					const mapped = risks.filter((r) => r.controls.length).length;
+					const mapped = entries.filter((r) => r.controls.length).length;
 					return `<div class="credits">
 						<section>
 							<h2>Data aggregation</h2>
@@ -960,6 +994,7 @@
 					drawer.close();
 					closeResults();
 					const f = resolve(location.hash);
+					if (f?.type === "redirect") return location.replace(f.to);
 					crumbs(f);
 					if (!f) {
 						trail.length = 0;
