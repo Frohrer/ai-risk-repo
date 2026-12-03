@@ -803,7 +803,8 @@
 				const riskSection = {
 					risk: (g) => {
 						drawerSets.src = [`${g.name}: sources`, g.entries];
-						return sec("Sources", g.entries.length, g.entries.slice(0, 15).map(entryRow).join(""), g.entries.length > 15 ? `<button data-all="src">All</button>` : "");
+						const named = namedIn(g.frameworks, RISK_FW);
+						return (named ? sec("Framework representation", null, named) : "") + sec("Sources", g.entries.length, g.entries.slice(0, 15).map(entryRow).join(""), g.entries.length > 15 ? `<button data-all="src">All</button>` : "");
 					},
 					sub: (s) => riskList("sub", "Risks", [...s.groups].sort((a, b) => b.entries.length - a.entries.length), 40),
 					control: (c) => {
@@ -841,13 +842,9 @@
 					</div>`;
 				}
 				const head = {
-					risk: (g) => {
-						const named = namedIn(g.frameworks, RISK_FW);
-						return `<h2>${swRisk(g)}<span>${esc(g.name)}</span></h2>
+					risk: (g) => `<h2>${swRisk(g)}<span>${esc(g.name)}</span></h2>
 						<div class="meta"><a href="${hrefOf.sub(subMap.get(g.sub))}">${esc(g.subLabel)}</a><span>${esc(DOMAINS[g.domain])}</span><span>${fmt(g.entries.length)} sources</span></div>
-						${g.description ? `<p>${esc(g.description)}</p>` : ""}
-						${named ? `<div class="ctext"><h3>Framework representation</h3>${named}</div>` : ""}`;
-					},
+						${g.description ? `<p>${esc(g.description)}</p>` : ""}`,
 					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
 						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.groups.length)} risks</span><span>${fmt(s.risks.length)} sources</span></div>`,
 					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
