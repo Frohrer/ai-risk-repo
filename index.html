@@ -8,7 +8,7 @@
 		<link rel="stylesheet" href="explore/shared.css?v=10" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="explore/ctext.js?v=1"></script>
-		<script src="explore/shared.js?v=15"></script>
+		<script src="explore/shared.js?v=16"></script>
 		<link rel="stylesheet" href="explore/navigator-home.css?v=10" />
 		<script src="explore/navigator-home.js?v=10"></script>
 		<style>
@@ -282,6 +282,12 @@
 				margin: 0;
 				display: grid;
 				gap: 4px;
+			}
+			.named .nmd {
+				text-decoration: none;
+			}
+			.named .nmd:hover {
+				text-decoration: underline;
 			}
 			.named .nmd b {
 				font-weight: 600;
@@ -637,6 +643,7 @@
 					const n = catalog.frameworks[fw]?.items?.[id];
 					return n && n !== id ? n : "";
 				};
+				const fwItemUrl = (fw, id) => catalog.frameworks[fw]?.links?.[id] || catalog.frameworks[fw]?.url;
 
 				// ---------- routing ----------
 				const href = (type, ...parts) => "#" + [type, ...parts.map(encodeURIComponent)].join("/");
@@ -728,7 +735,7 @@
 				function namedIn(refs, fws) {
 					const rows = fws
 						.filter((fw) => refs[fw]?.length)
-						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<span class="nmd"><b>${esc(id)}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</span>`).join("")}</dd>`)
+						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<a class="nmd" href="${esc(fwItemUrl(fw, id))}" target="_blank" rel="noopener"><b>${esc(id)}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</a>`).join("")}</dd>`)
 						.join("");
 					return rows ? `<dl class="named">${rows}</dl>` : "";
 				}

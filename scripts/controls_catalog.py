@@ -611,6 +611,32 @@ KEYMAP = {
 }
 
 
+def slug(s):
+    return "-".join("".join(ch if ch.isalnum() else " " for ch in s.lower()).split())
+
+
+def item_link(fw, iid, name):
+    """The page or section a framework item lives on; None falls back to the framework url."""
+    n = iid[-7:-5] if ":" in iid else iid[-2:]
+    if fw == "owasp_llm_2026":
+        return f"https://genai.owasp.org/llm2026/llm{n}2026-{slug(name)}/"
+    if fw == "owasp_llm_2025":
+        return f"https://genai.owasp.org/llmrisk/llm{n}{'' if n == '01' else '2025'}-{slug(name)}/"
+    if fw == "owasp_agentic_2026":
+        return f"https://genai.owasp.org/agentic-applications-2026/asi{n}-{slug(name)}/"
+    if fw == "owasp_ml_2023":
+        return f"https://mltop10.info/{iid.replace(':', '_')}-{name.replace(' ', '_')}.html"
+    if fw == "owasp_aix":
+        return f"https://owaspai.org/goto/{''.join(ch for ch in iid.lower() if ch.isalnum())}/"
+    if fw == "mitre_atlas":
+        return f"https://atlas.mitre.org/mitigations/{iid}"
+    if fw == "nist_ai_rmf":
+        return f"https://airc.nist.gov/airmf-resources/playbook/{iid.split()[0].lower()}/"
+    if fw == "eu_ai_act":
+        return f"https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-{iid.split()[-1]}"
+    return None
+
+
 def build():
     controls = []
     seen = set()
@@ -633,7 +659,13 @@ def build():
             "id": cid, "family": cid.split("-")[0], "name": name, "objective": objective,
             "type": ctype, "lifecycle": lifecycle, "refs": out,
         })
-    return {"version": "2026-12-01", "families": FAMILIES, "frameworks": FRAMEWORKS, "controls": controls}
+    frameworks = {}
+    for fw, f in FRAMEWORKS.items():
+        # NIST AI RMF lists no items; its subcategories come from the controls' refs
+        ids = f["items"] or {v: v for c in controls for v in c["refs"].get(fw, [])}
+        links = {iid: u for iid, name in ids.items() if (u := item_link(fw, iid, name))}
+        frameworks[fw] = {**f, "links": dict(sorted(links.items()))} if links else f
+    return {"version": "2026-12-01", "families": FAMILIES, "frameworks": frameworks, "controls": controls}
 
 
 if __name__ == "__main__":
