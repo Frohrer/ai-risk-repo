@@ -220,12 +220,6 @@
 				background: var(--ink2);
 				opacity: 0.5;
 			}
-			.item.primary .nm b {
-				background: var(--ink);
-				color: var(--surface);
-				border-radius: 4px;
-				padding: 0 4px;
-			}
 			.fwgroup {
 				margin-bottom: 8px;
 			}
@@ -776,7 +770,7 @@
 						const cs = g.controlStats.slice(0, 10);
 						const max = cs[0]?.n || 1;
 						return [
-							sec("Controls", null, cs.map((st, i) => ctlRow(st.c, fmt(st.n), bar(st.n, max), i ? "" : "primary")).join("")),
+							sec("Controls", null, cs.map((st) => ctlRow(st.c, fmt(st.n), bar(st.n, max))).join("")),
 							sec("Related risks", null, rel.map((e) => riskRow(e.g, fmt(e.g.entries.length), `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
 						];
 					},
