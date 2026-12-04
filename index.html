@@ -242,6 +242,9 @@
 				font-size: 12px;
 				margin: 6px 0 2px;
 			}
+			.sec h3 + .fwgroup .fwn {
+				margin-top: 11px;
+			}
 
 			/* detail */
 			.focus h2 {
@@ -255,6 +258,13 @@
 			.focus h2 .sw {
 				width: 12px;
 				height: 12px;
+			}
+			/* sections sit 28px apart everywhere, the page header counts as one */
+			.focus {
+				margin-bottom: 28px;
+			}
+			.focus > :last-child {
+				margin-bottom: 0;
 			}
 			.focus .meta {
 				display: flex;
@@ -315,6 +325,9 @@
 				margin-top: 8px;
 				font-size: 12px;
 			}
+			.sec .named dt:first-child {
+				margin-top: 5px;
+			}
 			@media (max-width: 640px) {
 				.named {
 					grid-template-columns: minmax(0, 1fr);
@@ -335,12 +348,13 @@
 				overflow: visible;
 			}
 			.spec {
-				margin: 24px 0 8px;
+				margin: 28px 0 0;
 			}
+			/* same heading as .sec; 11px stands in for the 6px margin plus the 5px row padding of list items */
 			.spec h3 {
-				font-size: 15px;
+				font-size: 14px;
 				font-weight: 600;
-				margin: 0 0 14px;
+				margin: 0 0 11px;
 			}
 			.sp-own {
 				list-style: none;
@@ -353,12 +367,12 @@
 			.sp-grid {
 				display: grid;
 				grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-				gap: 24px 40px;
+				gap: 28px 40px;
 				align-items: start;
 			}
 			.sp-side {
 				display: grid;
-				gap: 24px;
+				gap: 28px;
 			}
 			.sp-steps {
 				list-style: none;
