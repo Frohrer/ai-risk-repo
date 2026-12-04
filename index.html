@@ -159,12 +159,6 @@
 				gap: 8px;
 				align-items: center;
 			}
-			.sec h3 .n,
-			.blocks summary .n {
-				color: var(--muted);
-				font-weight: 400;
-				font-variant-numeric: tabular-nums;
-			}
 			.blocks summary {
 				cursor: pointer;
 				list-style: none;
@@ -731,7 +725,7 @@
 				const swCtl = `<span class="sw" style="background:var(--ink2);border-radius:2px"></span>`;
 				const row = (h, sw, name, v = "", extra = "", cls = "") => `<a class="item ${cls}" href="${h}">${sw}<span class="nm">${name}</span><span class="v">${v}</span>${extra}</a>`;
 				const bar = (v, max) => `<span class="bar" style="width:${Math.max(2, (v / max) * 100)}%"></span>`;
-				const sec = (title, n, body, action = "") => `<section class="sec"><h3>${esc(title)}${n != null ? `<span class="n">${fmt(n)}</span>` : ""}${action}</h3>${body}</section>`;
+				const sec = (title, body, action = "") => `<section class="sec"><h3>${esc(title)}${action}</h3>${body}</section>`;
 				const riskRow = (g, v = fmt(g.entries.length), extra = "") => row(hrefOf.risk(g), swRisk(g), esc(g.name), v, extra);
 				const ctlRow = (c, v = "", extra = "", cls = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, v, extra, cls);
 				const subRow = (s, v = "", extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), v, extra);
@@ -740,7 +734,7 @@
 				const drawerSets = {};
 				function riskList(key, title, gs, n = 15, rowFn = (g) => riskRow(g)) {
 					drawerSets[key] = [title, gs.flatMap((g) => g.entries)];
-					return sec(title, gs.length, gs.slice(0, n).map(rowFn).join(""));
+					return sec(title, gs.slice(0, n).map(rowFn).join(""));
 				}
 				// how each framework names something: "LLM01:2026 Prompt Injection"
 				const idLabel = (fw, id) =>
@@ -765,15 +759,13 @@
 					if (kind === "domain") {
 						body = DOMAIN_KEYS.map((k) => {
 							const ss = subs.filter((s) => s.domain === k);
-							const n = d3.sum(ss, (s) => s.groups.length);
 							const max = d3.max(ss, (s) => s.groups.length) || 1;
-							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${fmt(n)}</span></h3>${ss.map((s) => subRow(s, fmt(s.groups.length), bar(s.groups.length, max))).join("")}</section>`;
+							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}</h3>${ss.map((s) => subRow(s, fmt(s.groups.length), bar(s.groups.length, max))).join("")}</section>`;
 						}).join("");
 					} else if (kind === "risk") {
 						body = DOMAIN_KEYS.map((k) => {
 							const ss = subs.filter((s) => s.domain === k && s.groups.length);
-							const n = d3.sum(ss, (s) => s.groups.length);
-							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}<span class="n">${fmt(n)}</span></h3>${ss
+							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}</h3>${ss
 								.map((s) => `<div class="fwgroup"><div class="fwn">${esc(titleOf.sub(s))}</div>${[...s.groups].sort((a, b) => b.entries.length - a.entries.length).map((g) => riskRow(g)).join("")}</div>`)
 								.join("")}</section>`;
 						}).join("");
@@ -782,7 +774,7 @@
 							.map(([f, name]) => {
 								const cs = controls.filter((c) => c.family === f);
 								const max = d3.max(cs, (c) => c.groups.length) || 1;
-								return sec(name, cs.length, cs.map((c) => ctlRow(c, fmt(c.groups.length), bar(c.groups.length, max))).join(""));
+								return sec(name, cs.map((c) => ctlRow(c, fmt(c.groups.length), bar(c.groups.length, max))).join(""));
 							})
 							.join("");
 					}
@@ -796,47 +788,47 @@
 						const cs = g.controlStats.slice(0, 10);
 						const max = d3.max(cs, (st) => st.n) || 1;
 						return [
-							sec("Controls", null, cs.map((st) => ctlRow(st.c, fmt(st.n), bar(st.n, max))).join("")),
-							sec("Related risks", null, rel.map((e) => riskRow(e.g, fmt(e.g.entries.length), `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
+							sec("Controls", cs.map((st) => ctlRow(st.c, fmt(st.n), bar(st.n, max))).join("")),
+							sec("Related risks", rel.map((e) => riskRow(e.g, fmt(e.g.entries.length), `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
 						];
 					},
 					sub(s) {
 						const cc = controlCounts(s.risks).slice(0, 12);
-						return [sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join(""))];
+						return [sec("Top controls", cc.map(([c, v]) => ctlRow(c, pct(v / s.risks.length), bar(v, cc[0][1]))).join(""))];
 					},
 					control(c) {
 						const paired = pairedControls(c);
 						const bySub = subCounts(c.risks);
 						const named = namedIn(c.refs, OBLIGATION_FW);
 						return [
-							named ? sec("Framework representation", null, named) : "",
-							sec("Often paired with", paired.length, paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
-							sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
+							named ? sec("Framework representation", named) : "",
+							sec("Often paired with", paired.map(([o, v]) => ctlRow(o, fmt(v), bar(v, paired[0][1]))).join("")),
+							sec("Sub-domains", bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")),
 						];
 					},
 					paper(p) {
 						const bySub = subCounts(p.risks);
 						const cc = controlCounts(p.risks).slice(0, 10);
-						return [sec("Sub-domains", bySub.length, bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")), sec("Top controls", cc.length, cc.map(([c, v]) => ctlRow(c, fmt(v), bar(v, cc[0][1]))).join(""))];
+						return [sec("Sub-domains", bySub.map(([s, v]) => subRow(s, fmt(v), bar(v, bySub[0][1]))).join("")), sec("Top controls", cc.map(([c, v]) => ctlRow(c, fmt(v), bar(v, cc[0][1]))).join(""))];
 					},
 				};
 				const riskSection = {
 					risk: (g) => {
 						drawerSets.src = [`${g.name}: sources`, g.entries];
 						const named = namedIn(g.frameworks, RISK_FW);
-						return (named ? sec("Framework representation", null, named) : "") + sec("Sources", null, g.entries.slice(0, 15).map(entryRow).join(""), g.entries.length > 15 ? `<button data-all="src">All</button>` : "");
+						return (named ? sec("Framework representation", named) : "") + sec("Sources", g.entries.slice(0, 15).map(entryRow).join(""), g.entries.length > 15 ? `<button data-all="src">All</button>` : "");
 					},
 					sub: (s) => riskList("sub", "Risks", [...s.groups].sort((a, b) => b.entries.length - a.entries.length), 40),
 					control: (c) => {
 						const gs = c.groups.slice(0, 20);
 						const max = d3.max(gs, (o) => o.n) || 1;
 						drawerSets.ctl = [`${c.id} ${c.name}`, c.risks];
-						return sec("Risks", c.groups.length, gs.map((o) => riskRow(o.g, fmt(o.n), bar(o.n, max))).join(""), c.groups.length > 20 ? `<button data-all="ctl">All sources</button>` : "");
+						return sec("Risks", gs.map((o) => riskRow(o.g, fmt(o.n), bar(o.n, max))).join(""), c.groups.length > 20 ? `<button data-all="ctl">All sources</button>` : "");
 					},
 					paper: (p) => {
 						const gc = groupCounts(p.risks);
 						drawerSets.paper = [p.ref, p.risks];
-						return sec("Risks", gc.length, gc.map(([g, v]) => riskRow(g, fmt(v))).join(""), `<button data-all="paper">All sources</button>`);
+						return sec("Risks", gc.map(([g, v]) => riskRow(g, fmt(v))).join(""), `<button data-all="paper">All sources</button>`);
 					},
 				};
 				// a control's technical control: owners, steps, targets, testing and evidence
