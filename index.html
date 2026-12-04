@@ -881,9 +881,9 @@
 				// framework ids and names find the risk or control they belong to
 				const fwText = (refs, fws) => fws.flatMap((fw) => (refs[fw] || []).map((id) => `${id} ${fwItemName(fw, id)}`)).join(" ");
 				const index = [
-					...groups.map((g) => ({ h: hrefOf.risk(g), t: g.name, k: g.subLabel, s: `${g.name} ${g.id} ${fwText(g.frameworks, RISK_FW)} ${g.entries.map((e) => e.name).join(" ")}`.toLowerCase(), w: 1 })),
+					...groups.map((g) => ({ h: hrefOf.risk(g), t: g.name, k: "Risk", s: `${g.name} ${g.id} ${fwText(g.frameworks, RISK_FW)} ${g.entries.map((e) => e.name).join(" ")}`.toLowerCase(), w: 1 })),
 					...controls.map((c) => ({ h: hrefOf.control(c), t: `${c.id} ${c.name}`, k: "Control", s: `${c.id} ${c.name} ${fwText(c.refs, OBLIGATION_FW)}`.toLowerCase(), w: 0 })),
-					...subs.map((s) => ({ h: hrefOf.sub(s), t: titleOf.sub(s), k: "Sub-domain", s: titleOf.sub(s).toLowerCase(), w: 0 })),
+					...subs.map((s) => ({ h: hrefOf.sub(s), t: titleOf.sub(s), k: s.code.endsWith(".0") ? "Domain" : "Sub-domain", s: titleOf.sub(s).toLowerCase(), w: 0 })),
 					...papers.map((p) => ({ h: hrefOf.paper(p), t: p.ref, k: "Source", s: `${p.ref} ${p.title}`.toLowerCase(), w: 2 })),
 				];
 				const ICON = `<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>`;
