@@ -25,6 +25,19 @@
 				max-width: 520px;
 				margin: 0 auto;
 			}
+			/* equal side columns keep the search on the page's center line */
+			@media (min-width: 641px) {
+				.top {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr) minmax(0, 520px) minmax(0, 1fr);
+				}
+				.top .finder {
+					width: 100%;
+				}
+				.top nav {
+					justify-self: end;
+				}
+			}
 			.glass {
 				display: flex;
 				align-items: center;
