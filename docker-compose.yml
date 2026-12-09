@@ -5,6 +5,12 @@ services:
       - "8087:80"
     volumes:
       - ./:/usr/share/nginx/html:ro
+  api:
+    build: ./api
+    ports:
+      - "8789:8789"
+    volumes:
+      - ./api:/api
   tools:
     build: ./scripts
     profiles: ["tools"]

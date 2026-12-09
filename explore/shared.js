@@ -202,7 +202,7 @@ function shell() {
 	);
 	document.body.insertAdjacentHTML(
 		"beforeend",
-		`<footer class="site-foot"><a href="${ROOT}#credits">Credits</a><a href="${ROOT}table.html">Table</a><a href="https://github.com/Frohrer/ai-risk-repo">Source</a><a href="https://airisk.mit.edu/">MIT AI Risk Repository</a></footer>`
+		`<footer class="site-foot"><a href="${ROOT}#credits">Credits</a><a href="${ROOT}#community">Community</a><a href="${ROOT}table.html">Table</a><a href="https://github.com/Frohrer/ai-risk-repo">Source</a><a href="https://airisk.mit.edu/">MIT AI Risk Repository</a></footer>`
 	);
 	return { chart: document.getElementById("chart") };
 }

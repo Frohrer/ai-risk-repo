@@ -1,0 +1,18 @@
+{
+	"name": "airiskrepo-api",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "airiskrepo",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"vars": {
+		"ALLOWED_ORIGINS": "https://airiskrepo.com,https://www.airiskrepo.com,http://localhost:8087"
+	}
+	// secrets: TURNSTILE_SECRET, ADMIN_KEY, IP_SALT (see .dev.vars.example)
+}

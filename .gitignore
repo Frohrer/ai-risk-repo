@@ -2,3 +2,5 @@
 output.csv
 input.csv
 technical_control.py
+api/.wrangler
+api/.dev.vars

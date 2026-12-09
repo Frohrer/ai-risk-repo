@@ -1,0 +1,4 @@
+# local only: Cloudflare's always-pass Turnstile test secret and throwaway keys
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+ADMIN_KEY=local-admin
+IP_SALT=local-salt

@@ -8,7 +8,9 @@
 		<link rel="stylesheet" href="explore/shared.css?v=10" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="explore/ctext.js?v=1"></script>
-		<script src="explore/shared.js?v=16"></script>
+		<script src="explore/shared.js?v=17"></script>
+		<link rel="stylesheet" href="explore/community.css?v=1" />
+		<script src="explore/community.js?v=1"></script>
 		<link rel="stylesheet" href="explore/navigator-home.css?v=10" />
 		<script src="explore/navigator-home.js?v=10"></script>
 		<style>
@@ -650,6 +652,7 @@
 				function resolve(hash) {
 					const [type, ...rest] = hash.replace(/^#/, "").split("/").map(decodeURIComponent);
 					if (type === "credits") return { type: "credits" };
+					if (type === "community") return { type: "community", admin: rest[0] === "admin" };
 					if (type === "by" && LISTS[rest[0]]) return { type: "list", obj: rest[0] };
 					if (type === "risk" && groupMap.has(rest[0])) return { type, obj: groupMap.get(rest[0]) };
 					// old links to a single MIT entry open the risk it now belongs to
@@ -905,6 +908,7 @@
 				function crumbs(f) {
 					const parts = [`<a href="#">Home</a>`];
 					if (f?.type === "credits") parts.push(`<span class="cur">Credits</span>`);
+					else if (f?.type === "community") parts.push(`<span class="cur">Community</span>`);
 					else if (f?.type === "list") parts.push(`<span class="cur">${LISTS[f.obj][0]}</span>`);
 					else if (f) {
 						const list = lastList || LIST_OF[f.type];
@@ -923,6 +927,11 @@
 				}
 				function detail(f) {
 					ui.chart.innerHTML = `<div class="page"><section class="focus">${head[f.type](f.obj)}</section><div class="below">${listsModel[f.type](f.obj).join("")}${riskSection[f.type](f.obj)}</div></div>`;
+					if (f.type === "control") {
+						const host = Object.assign(document.createElement("section"), { className: "cm", id: "community" });
+						ui.chart.querySelector(".focus").append(host);
+						COMMUNITY.control(host, f.obj, homeCtx);
+					}
 					ui.chart.querySelectorAll("[data-entry]").forEach(
 						(el) =>
 							(el.onclick = (e) => {
@@ -987,6 +996,11 @@
 						trail.length = 0;
 						ui.chart.innerHTML = creditsPage();
 						document.title = "Credits | AI Risk Repository";
+					} else if (f.type === "community") {
+						HOME.leave();
+						trail.length = 0;
+						COMMUNITY.page(ui.chart, homeCtx, f.admin);
+						document.title = "Community | AI Risk Repository";
 					} else if (f.type === "list") {
 						HOME.leave();
 						trail.length = 0;
