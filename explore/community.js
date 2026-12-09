@@ -2,9 +2,9 @@
 // Backend: api/ (Cloudflare Worker + D1). Needs shared.js (esc).
 const COMMUNITY = (() => {
 	const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-	const API = LOCAL ? "http://localhost:8789" : "https://airiskrepo-api.fred-883.workers.dev";
+	const API = LOCAL ? "http://localhost:8789" : "https://airiskrepo-api.admin747.workers.dev";
 	// Cloudflare's always-pass test key locally
-	const SITE_KEY = LOCAL ? "1x00000000000000000000AA" : "0x4AAAAAAGoVkJq_wuIVOSrz";
+	const SITE_KEY = LOCAL ? "1x00000000000000000000AA" : "0x4AAAAAAGoWXGn8fin7Q9R-";
 	const KEY_STORE = "airiskrepo-admin-key";
 
 	const adminKey = () => localStorage.getItem(KEY_STORE) || "";

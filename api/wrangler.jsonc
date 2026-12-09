@@ -7,7 +7,7 @@
 		{
 			"binding": "DB",
 			"database_name": "airiskrepo",
-			"database_id": "7e48bf35-2587-420b-a3d0-671bb770c65b",
+			"database_id": "b9c5abdd-2572-4e1a-98b1-b685561f9e72",
 			"migrations_dir": "migrations"
 		}
 	],
