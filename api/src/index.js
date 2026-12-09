@@ -170,10 +170,12 @@ function clientHash(req, env) {
 
 async function isAdmin(req, env) {
 	const auth = req.headers.get("authorization") || "";
-	if (!env.ADMIN_KEY || !auth.startsWith("Bearer ")) return false;
-	// compare fixed-length digests so the check takes the same time for any input
-	const [a, b] = await Promise.all([hmac("admin", auth.slice(7)), hmac("admin", env.ADMIN_KEY)]);
-	return crypto.subtle.timingSafeEqual(enc.encode(a), enc.encode(b));
+	if (!env.ADMIN_KEY_HASH || !auth.startsWith("Bearer ")) return false;
+	// the Worker holds only the key's SHA-256; fixed-length digests compare in constant time
+	const digest = await crypto.subtle.digest("SHA-256", enc.encode(auth.slice(7)));
+	const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+	const want = env.ADMIN_KEY_HASH.toLowerCase();
+	return hex.length === want.length && crypto.subtle.timingSafeEqual(enc.encode(hex), enc.encode(want));
 }
 
 async function verifyTurnstile(req, env, token) {

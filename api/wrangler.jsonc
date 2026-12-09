@@ -7,12 +7,12 @@
 		{
 			"binding": "DB",
 			"database_name": "airiskrepo",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "7e48bf35-2587-420b-a3d0-671bb770c65b",
 			"migrations_dir": "migrations"
 		}
 	],
 	"vars": {
 		"ALLOWED_ORIGINS": "https://airiskrepo.com,https://www.airiskrepo.com,http://localhost:8087"
 	}
-	// secrets: TURNSTILE_SECRET, ADMIN_KEY, IP_SALT (see .dev.vars.example)
+	// secrets: TURNSTILE_SECRET, ADMIN_KEY_HASH, IP_SALT (see .dev.vars.example)
 }

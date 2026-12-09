@@ -56,7 +56,7 @@ To deploy, with a Cloudflare API token that can edit Workers and D1:
 export CLOUDFLARE_API_TOKEN=...
 docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler d1 create airiskrepo   # copy database_id into api/wrangler.jsonc
 docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler d1 migrations apply DB --remote
-docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler secret put TURNSTILE_SECRET   # also ADMIN_KEY and IP_SALT
+docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler secret put TURNSTILE_SECRET   # also IP_SALT, and ADMIN_KEY_HASH (sha256 hex of the admin key)
 docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler deploy
 ```
 
