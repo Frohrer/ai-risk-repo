@@ -1,10 +1,17 @@
-// Community versions of technical controls: submit, vote, moderate.
+// Community notes on technical controls: submit, vote, moderate.
 //
-// GET    /submissions?control=GOV-01   accepted submissions for one control (all statuses for admin)
-// GET    /submissions                  latest accepted submissions (all statuses for admin)
-// POST   /submissions                  { control, body, author?, token }  token = Turnstile response
-// POST   /submissions/:id/vote         { value: 1 | -1 | 0 }               accepted only; 0 removes the vote
-// PATCH  /submissions/:id              { status }                          admin only
+// Public, from airiskrepo.com:
+// GET    /submissions?control=GOV-01     accepted notes for one control
+// GET    /submissions                    latest accepted notes
+// POST   /submissions                    { control, body, author?, token }  token = Turnstile response
+// POST   /submissions/:id/vote           { value: 1 | -1 | 0 }               accepted only; 0 removes the vote
+//
+// Admin, on admin.airiskrepo.com behind Cloudflare Access:
+// GET    /                               moderation page
+// GET    /admin/submissions              every note, any status
+// PATCH  /admin/submissions/:id          { status }
+
+import ADMIN_PAGE from "./admin.html";
 
 const CONTROL_ID = /^[A-Z]{3}-\d{2}$/;
 const BODY_MIN = 40;
@@ -39,38 +46,55 @@ export default {
 async function route(req, env) {
 	const url = new URL(req.url);
 	const parts = url.pathname.split("/").filter(Boolean);
+
+	if (parts.length === 0 || parts[0] === "admin") {
+		if (!(await isAdmin(req, env))) throw new HttpError(parts.length ? 401 : 404, parts.length ? "unauthorized" : "not found");
+		if (parts.length === 0 && req.method === "GET") return new Response(ADMIN_PAGE, { headers: { "content-type": "text/html; charset=utf-8" } });
+		if (parts[1] === "submissions" && parts.length === 2 && req.method === "GET") return listAll(env);
+		if (parts[1] === "submissions" && parts.length === 3 && req.method === "PATCH") return moderate(req, env, toId(parts[2]));
+		throw new HttpError(404, "not found");
+	}
+
 	if (parts[0] !== "submissions") throw new HttpError(404, "not found");
 	if (parts.length === 1 && req.method === "GET") return list(req, env, url);
 	if (parts.length === 1 && req.method === "POST") return create(req, env);
-	const id = Number(parts[1]);
-	if (!Number.isInteger(id) || id < 1) throw new HttpError(404, "not found");
-	if (parts.length === 3 && parts[2] === "vote" && req.method === "POST") return vote(req, env, id);
-	if (parts.length === 2 && req.method === "PATCH") return moderate(req, env, id);
+	if (parts.length === 3 && parts[2] === "vote" && req.method === "POST") return vote(req, env, toId(parts[1]));
 	throw new HttpError(404, "not found");
 }
 
+function toId(s) {
+	const id = Number(s);
+	if (!Number.isInteger(id) || id < 1) throw new HttpError(404, "not found");
+	return id;
+}
+
+const COLUMNS = "s.id, s.control_id AS control, s.body, s.author, s.status, s.score, s.created_at AS created";
+
+// only accepted notes are public
 async function list(req, env, url) {
 	const control = url.searchParams.get("control");
-	const admin = await isAdmin(req, env);
 	const voter = await clientHash(req, env);
-	const where = [];
+	const where = ["s.status = 'accepted'"];
 	const args = [voter];
 	if (control) {
 		if (!CONTROL_ID.test(control)) throw new HttpError(400, "bad control");
 		where.push("s.control_id = ?");
 		args.push(control);
 	}
-	// nothing is public until the admin accepts it
-	if (!admin) where.push("s.status = 'accepted'");
-	const sql = `SELECT s.id, s.control_id AS control, s.body, s.author, s.status, s.score, s.created_at AS created,
-			COALESCE(v.value, 0) AS mine
+	const { results } = await env.DB.prepare(
+		`SELECT ${COLUMNS}, COALESCE(v.value, 0) AS mine
 		FROM submissions s LEFT JOIN votes v ON v.submission_id = s.id AND v.voter = ?
-		${where.length ? "WHERE " + where.join(" AND ") : ""}
-		ORDER BY ${control ? "s.status = 'accepted' DESC, s.score DESC," : ""} s.id DESC
-		LIMIT 200`;
-	const { results } = await env.DB.prepare(sql)
+		WHERE ${where.join(" AND ")}
+		ORDER BY ${control ? "s.score DESC," : ""} s.id DESC
+		LIMIT 200`
+	)
 		.bind(...args)
 		.all();
+	return json({ submissions: results });
+}
+
+async function listAll(env) {
+	const { results } = await env.DB.prepare(`SELECT ${COLUMNS} FROM submissions s ORDER BY s.status = 'pending' DESC, s.id DESC LIMIT 500`).all();
 	return json({ submissions: results });
 }
 
@@ -91,13 +115,8 @@ async function create(req, env) {
 		.first("n");
 	if (recent >= DAILY_LIMIT) throw new HttpError(429, "daily limit reached");
 
-	const row = await env.DB.prepare(
-		`INSERT INTO submissions (control_id, body, author, submitter) VALUES (?, ?, ?, ?)
-		RETURNING id, control_id AS control, body, author, status, score, created_at AS created, 0 AS mine`
-	)
-		.bind(control, body, author, submitter)
-		.first();
-	return json({ submission: row }, 201);
+	const { id } = await env.DB.prepare("INSERT INTO submissions (control_id, body, author, submitter) VALUES (?, ?, ?, ?) RETURNING id").bind(control, body, author, submitter).first();
+	return json({ id }, 201);
 }
 
 async function vote(req, env, id) {
@@ -119,7 +138,6 @@ async function vote(req, env, id) {
 }
 
 async function moderate(req, env, id) {
-	if (!(await isAdmin(req, env))) throw new HttpError(401, "unauthorized");
 	const { status } = await readJson(req);
 	if (!STATUSES.includes(status)) throw new HttpError(400, "bad status");
 	const row = await env.DB.prepare("UPDATE submissions SET status = ? WHERE id = ? RETURNING id, status").bind(status, id).first();
@@ -147,8 +165,8 @@ function corsHeaders(req, env) {
 	if (!origin || !allowed.includes(origin)) return {};
 	return {
 		"access-control-allow-origin": origin,
-		"access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
-		"access-control-allow-headers": "content-type, authorization",
+		"access-control-allow-methods": "GET, POST, OPTIONS",
+		"access-control-allow-headers": "content-type",
 		"access-control-max-age": "86400",
 		vary: "origin",
 	};
@@ -168,14 +186,42 @@ function clientHash(req, env) {
 	return hmac(env.IP_SALT, req.headers.get("cf-connecting-ip") || "unknown");
 }
 
+// ---------- Cloudflare Access ----------
+
+const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
+const decodeJson = (s) => JSON.parse(new TextDecoder().decode(b64url(s)));
+
+let certCache = { at: 0, keys: [] };
+async function accessKey(env, kid) {
+	const find = () => certCache.keys.find((k) => k.kid === kid);
+	const age = Date.now() - certCache.at;
+	// refetch hourly, or after a key rotation (at most once a minute)
+	if (age > 3600_000 || (!find() && age > 60_000)) {
+		const res = await fetch(`${env.ACCESS_TEAM_DOMAIN}/cdn-cgi/access/certs`);
+		certCache = { at: Date.now(), keys: (await res.json()).keys || [] };
+	}
+	const jwk = find();
+	return jwk ? crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]) : null;
+}
+
+// a request is admin only with a valid Access token for this app; LOCAL_ADMIN is for wrangler dev
 async function isAdmin(req, env) {
-	const auth = req.headers.get("authorization") || "";
-	if (!env.ADMIN_KEY_HASH || !auth.startsWith("Bearer ")) return false;
-	// the Worker holds only the key's SHA-256; fixed-length digests compare in constant time
-	const digest = await crypto.subtle.digest("SHA-256", enc.encode(auth.slice(7)));
-	const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-	const want = env.ADMIN_KEY_HASH.toLowerCase();
-	return hex.length === want.length && crypto.subtle.timingSafeEqual(enc.encode(hex), enc.encode(want));
+	if (env.LOCAL_ADMIN === "true") return true;
+	const jwt = req.headers.get("cf-access-jwt-assertion");
+	if (!jwt || !env.ACCESS_AUD || !env.ACCESS_TEAM_DOMAIN) return false;
+	const [h, p, s] = jwt.split(".");
+	if (!h || !p || !s) return false;
+	try {
+		const header = decodeJson(h);
+		const claims = decodeJson(p);
+		if (header.alg !== "RS256") return false;
+		const key = await accessKey(env, header.kid);
+		if (!key || !(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(s), enc.encode(`${h}.${p}`)))) return false;
+		const now = Date.now() / 1000;
+		return [].concat(claims.aud).includes(env.ACCESS_AUD) && claims.iss === env.ACCESS_TEAM_DOMAIN && claims.exp > now && (claims.nbf ?? 0) <= now;
+	} catch {
+		return false;
+	}
 }
 
 async function verifyTurnstile(req, env, token) {

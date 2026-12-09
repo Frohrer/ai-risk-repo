@@ -1,18 +1,14 @@
-// Community versions of technical controls: listed and submitted on each control page, voted on everywhere.
-// Backend: api/ (Cloudflare Worker + D1). Needs shared.js (esc).
+// Community notes on technical controls: listed and submitted on each control page, voted on everywhere.
+// Backend and moderation (admin.airiskrepo.com): api/. Needs shared.js (esc).
 const COMMUNITY = (() => {
 	const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 	const API = LOCAL ? "http://localhost:8789" : "https://airiskrepo-api.admin747.workers.dev";
 	// Cloudflare's always-pass test key locally
 	const SITE_KEY = LOCAL ? "1x00000000000000000000AA" : "0x4AAAAAAGoWXGn8fin7Q9R-";
-	const KEY_STORE = "airiskrepo-admin-key";
-
-	const adminKey = () => localStorage.getItem(KEY_STORE) || "";
 
 	async function call(path, method = "GET", body) {
 		const headers = {};
 		if (body) headers["content-type"] = "application/json";
-		if (adminKey()) headers.authorization = `Bearer ${adminKey()}`;
 		const res = await fetch(API + path, { method, headers, body: body && JSON.stringify(body) });
 		const out = await res.json().catch(() => ({}));
 		if (!res.ok) throw new Error(out.error || `error ${res.status}`);
@@ -42,12 +38,7 @@ const COMMUNITY = (() => {
 
 	function item(s, ctx, showControl) {
 		const c = showControl && ctx.controlMap.get(s.control);
-		const admin = adminKey()
-			? `<span class="cm-mod">${["pending", "accepted", "rejected"]
-					.map((st) => `<button type="button" class="btn${s.status === st ? " on" : ""}" data-status="${st}">${st[0].toUpperCase() + st.slice(1)}</button>`)
-					.join("")}</span>`
-			: "";
-		return `<article class="cm-item${s.status === "rejected" ? " rejected" : ""}" data-id="${s.id}">
+		return `<article class="cm-item" data-id="${s.id}">
 			<div class="cm-vote" data-mine="${s.mine}">
 				<button type="button" class="up" data-v="1" aria-label="Upvote">${UP}</button>
 				<span class="score">${s.score}</span>
@@ -59,13 +50,12 @@ const COMMUNITY = (() => {
 				<div class="cm-meta">
 					<span>${esc(s.author || "Anonymous")}</span>
 					<span>${esc(s.created.slice(0, 10))}</span>
-					${admin}
 				</div>
 			</div>
 		</article>`;
 	}
 
-	// long versions fold to a few lines until opened
+	// long notes fold to a few lines until opened
 	function clamp(list) {
 		list.querySelectorAll(".cm-body:not(.measured)").forEach((b) => {
 			b.classList.add("measured", "clamp");
@@ -74,7 +64,7 @@ const COMMUNITY = (() => {
 		});
 	}
 
-	// votes, folding and moderation buttons inside a list
+	// votes and folding inside a list
 	function wire(list) {
 		list.onclick = async (e) => {
 			const btn = e.target.closest("button");
@@ -85,19 +75,14 @@ const COMMUNITY = (() => {
 				btn.textContent = open ? "More" : "Less";
 				return;
 			}
+			if (!btn.dataset.v) return;
 			btn.disabled = true;
 			try {
-				if (btn.dataset.v) {
-					const box = el.querySelector(".cm-vote");
-					const v = Number(btn.dataset.v);
-					const out = await call(`/submissions/${el.dataset.id}/vote`, "POST", { value: Number(box.dataset.mine) === v ? 0 : v });
-					box.dataset.mine = out.mine;
-					box.querySelector(".score").textContent = out.score;
-				} else if (btn.dataset.status) {
-					const out = await call(`/submissions/${el.dataset.id}`, "PATCH", { status: btn.dataset.status });
-					el.querySelectorAll("[data-status]").forEach((b) => b.classList.toggle("on", b.dataset.status === out.status));
-					el.classList.toggle("rejected", out.status === "rejected");
-				}
+				const box = el.querySelector(".cm-vote");
+				const v = Number(btn.dataset.v);
+				const out = await call(`/submissions/${el.dataset.id}/vote`, "POST", { value: Number(box.dataset.mine) === v ? 0 : v });
+				box.dataset.mine = out.mine;
+				box.querySelector(".score").textContent = out.score;
 			} catch (err) {
 				el.querySelector(".cm-meta").insertAdjacentHTML("beforeend", `<span class="cm-err">${esc(err.message)}</span>`);
 			} finally {
@@ -106,7 +91,7 @@ const COMMUNITY = (() => {
 		};
 	}
 
-	// the control's current requirement as plain text, to start a new version from
+	// the control's current requirement as plain text, to start a note from
 	function currentText(c) {
 		const sp = c.spec;
 		if (!sp) return c.text || "";
@@ -122,10 +107,10 @@ const COMMUNITY = (() => {
 
 	// ---------- control page ----------
 	async function control(host, c, ctx) {
-		host.innerHTML = `<h3>Community versions</h3>
+		host.innerHTML = `<h3>Community notes</h3>
 			<div class="cm-list"><div class="cm-empty">Loading…</div></div>
 			<form class="cm-form">
-				<textarea name="body" rows="8" maxlength="8000" placeholder="Your version" required></textarea>
+				<textarea name="body" rows="8" maxlength="8000" placeholder="Your note" required></textarea>
 				<div class="cm-row">
 					<input name="author" maxlength="80" placeholder="Name" autocomplete="name" />
 					<button type="button" class="btn cm-start">Start from current</button>
@@ -140,7 +125,7 @@ const COMMUNITY = (() => {
 		wire(list);
 
 		const show = (subs) => {
-			list.innerHTML = subs.length ? subs.map((s) => item(s, ctx)).join("") : `<div class="cm-empty">No versions</div>`;
+			list.innerHTML = subs.length ? subs.map((s) => item(s, ctx)).join("") : `<div class="cm-empty">No notes</div>`;
 			clamp(list);
 		};
 		call(`/submissions?control=${encodeURIComponent(c.id)}`)
@@ -191,38 +176,17 @@ const COMMUNITY = (() => {
 	}
 
 	// ---------- community page ----------
-	function page(host, ctx, admin) {
+	function page(host, ctx) {
 		host.innerHTML = `<div class="page cm-page">
-			<h2>Community</h2>
-			${
-				admin
-					? `<form class="cm-key"><input type="password" name="key" placeholder="Admin key" autocomplete="off" /><button class="btn">${adminKey() ? "Update" : "Save"}</button>${
-							adminKey() ? `<button type="button" class="btn cm-forget">Forget</button>` : ""
-						}</form>`
-					: ""
-			}
+			<h2>Community notes</h2>
 			<div class="cm-list"><div class="cm-empty">Loading…</div></div>
 		</div>`;
 		const list = host.querySelector(".cm-list");
 		wire(list);
-		const key = host.querySelector(".cm-key");
-		if (key) {
-			key.onsubmit = (e) => {
-				e.preventDefault();
-				localStorage.setItem(KEY_STORE, key.key.value);
-				page(host, ctx, admin);
-			};
-			const forget = key.querySelector(".cm-forget");
-			if (forget)
-				forget.onclick = () => {
-					localStorage.removeItem(KEY_STORE);
-					page(host, ctx, admin);
-				};
-		}
 		call("/submissions")
 			.then(({ submissions: subs }) => {
 				const known = subs.filter((s) => ctx.controlMap.has(s.control));
-				list.innerHTML = known.length ? known.map((s) => item(s, ctx, true)).join("") : `<div class="cm-empty">No submissions</div>`;
+				list.innerHTML = known.length ? known.map((s) => item(s, ctx, true)).join("") : `<div class="cm-empty">No notes</div>`;
 				clamp(list);
 			})
 			.catch(() => (list.innerHTML = `<div class="cm-empty">Unavailable</div>`));

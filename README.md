@@ -39,14 +39,14 @@ python3 -I scripts/control_text.py
 docker compose up -d web
 ```
 
-## Community versions
+## Community notes
 
-Anyone can submit their own version of a control's technical requirement on its page. Nothing is public until it is accepted at `#community/admin` (the admin key is kept in the browser's local storage). Accepted versions can be voted on, one vote per IP.
+Anyone can submit a note on a control's technical requirement from its page. Nothing is public until accepted at [admin.airiskrepo.com](https://admin.airiskrepo.com/), which sits behind Cloudflare Access; the Worker also checks the Access token on every admin request. Accepted notes can be voted on, one vote per IP.
 
 The backend in `api/` is a Cloudflare Worker with a D1 database, on the free tier. Submissions need a Turnstile challenge and are limited to 10 per IP per day. IPs are stored only as a keyed hash.
 
 ```bash
-# run locally at http://localhost:8789 with Turnstile test keys (admin key: local-admin)
+# run locally: API at http://localhost:8789, moderation page at http://localhost:8789/ (Turnstile test keys, no Access)
 docker compose up -d api web
 ```
 
@@ -54,12 +54,10 @@ To deploy, with a Cloudflare API token that can edit Workers and D1:
 
 ```bash
 export CLOUDFLARE_API_TOKEN=...
-docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler d1 create airiskrepo   # copy database_id into api/wrangler.jsonc
 docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler d1 migrations apply DB --remote
-docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler secret put TURNSTILE_SECRET   # also IP_SALT, and ADMIN_KEY_HASH (sha256 hex of the admin key)
 docker compose run --rm -e CLOUDFLARE_API_TOKEN api wrangler deploy
 ```
 
-Set the Turnstile site key and the Worker URL at the top of `explore/community.js`.
+`TURNSTILE_SECRET` and `IP_SALT` are Worker secrets (`wrangler secret put`). `ACCESS_AUD` in `api/wrangler.jsonc` is the Access application's audience tag.
 
 Bump `DATA_VERSION` in `explore/shared.js` and the `?v=` query strings in `script.js` after changing data, so the CDN serves the new files.

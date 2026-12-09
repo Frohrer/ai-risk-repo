@@ -1,4 +1,4 @@
-/* community versions of a control: on control pages and the community page */
+/* community notes on a control: on control pages and the community page */
 .cm {
 	margin-top: 40px;
 	max-width: 80ch;
@@ -25,9 +25,6 @@
 }
 .cm-item:first-child {
 	border-top: 0;
-}
-.cm-item.rejected {
-	opacity: 0.45;
 }
 .cm-vote {
 	display: flex;
@@ -110,19 +107,6 @@
 .cm-err {
 	color: #c0392b;
 }
-.cm-mod {
-	display: flex;
-	gap: 4px;
-}
-.cm-mod .btn {
-	padding: 1px 8px;
-	font-size: 12px;
-}
-.btn.on {
-	background: var(--ink);
-	color: var(--surface);
-	border-color: var(--ink);
-}
 
 /* form */
 .cm-form {
@@ -132,24 +116,13 @@
 }
 .cm-form textarea,
 .cm-form input,
-.cm-key input {
-	width: 100%;
-	font: inherit;
-	color: var(--ink);
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: 8px;
-	padding: 8px 10px;
-	outline: none;
-}
 .cm-form textarea {
 	resize: vertical;
 	min-height: 140px;
 	line-height: 1.5;
 }
 .cm-form textarea:focus,
-.cm-form input:focus,
-.cm-key input:focus {
+.cm-form input:focus {
 	border-color: var(--axis);
 }
 .cm-row {
@@ -188,14 +161,6 @@
 .cm-page h2 {
 	font-size: 22px;
 	margin: 0 0 16px;
-}
-.cm-key {
-	display: flex;
-	gap: 8px;
-	margin-bottom: 16px;
-}
-.cm-key input {
-	max-width: 280px;
 }
 @media (max-width: 640px) {
 	.cm-row {

@@ -3,6 +3,7 @@
 	"main": "src/index.js",
 	"compatibility_date": "2026-12-01",
 	"workers_dev": true,
+	"routes": [{ "pattern": "admin.airiskrepo.com", "custom_domain": true }],
 	"d1_databases": [
 		{
 			"binding": "DB",
@@ -12,7 +13,9 @@
 		}
 	],
 	"vars": {
-		"ALLOWED_ORIGINS": "https://airiskrepo.com,https://www.airiskrepo.com,http://localhost:8087"
+		"ALLOWED_ORIGINS": "https://airiskrepo.com,https://www.airiskrepo.com,http://localhost:8087",
+		"ACCESS_TEAM_DOMAIN": "https://frohrer.cloudflareaccess.com",
+		"ACCESS_AUD": "fce4b427f85d56670d79f106223427f6ff7644c58dda4abb8f6c929e1f5653fc"
 	}
-	// secrets: TURNSTILE_SECRET, ADMIN_KEY_HASH, IP_SALT (see .dev.vars.example)
+	// secrets: TURNSTILE_SECRET, IP_SALT (see .dev.vars.example)
 }
