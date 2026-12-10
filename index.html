@@ -796,11 +796,7 @@
 						return (named ? sec("Framework representation", named) : "") + sec("Sources", g.entries.map(entryRow).join(""));
 					},
 					sub: (s) => sec("Risks", [...s.groups].sort((a, b) => b.entries.length - a.entries.length).map((g) => riskRow(g)).join("")),
-					control: (c) => {
-						const gs = c.groups.slice(0, 20);
-						const max = d3.max(gs, (o) => o.n) || 1;
-						return sec("Risks", gs.map((o) => riskRow(o.g, bar(o.n, max))).join(""));
-					},
+					control: (c) => sec("Risks", c.groups.slice(0, 20).map((o) => riskRow(o.g)).join("")),
 					paper: (p) => {
 						const gc = groupCounts(p.risks);
 						return sec("Risks", gc.map(([g]) => riskRow(g)).join(""));
