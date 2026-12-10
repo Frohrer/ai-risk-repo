@@ -737,8 +737,7 @@
 					if (kind === "domain") {
 						body = DOMAIN_KEYS.map((k) => {
 							const ss = subs.filter((s) => s.domain === k);
-							const max = d3.max(ss, (s) => s.groups.length) || 1;
-							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}</h3>${ss.map((s) => subRow(s, bar(s.groups.length, max))).join("")}</section>`;
+							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}</h3>${ss.map((s) => subRow(s)).join("")}</section>`;
 						}).join("");
 					} else if (kind === "risk") {
 						body = DOMAIN_KEYS.map((k) => {
