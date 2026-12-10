@@ -50,3 +50,17 @@ jobs:
             data/control-text-cache/**
             data/aggregate-cache/**
             LICENSE
+
+      # Bunny keeps pages at the edge for 30 days, so a deploy is not visible until the pull zone is purged.
+      # Needs a repository secret BUNNY_API_KEY: a scoped Bunny API key with the PullZone.Purge permission.
+      - name: Purge Bunny cache
+        env:
+          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
+        run: |
+          if [ -z "$BUNNY_API_KEY" ]; then
+            echo "::warning::BUNNY_API_KEY is not set, so the CDN cache was not purged"
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST \
+            -H "AccessKey: $BUNNY_API_KEY" -H "Content-Type: application/json" -d '{}' \
+            https://api.bunny.net/pullzone/2482605/purgeCache
