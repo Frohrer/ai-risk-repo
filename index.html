@@ -213,13 +213,6 @@
 				color: var(--muted);
 				font-size: 12px;
 			}
-			.item .bar {
-				grid-column: 2 / -1;
-				height: 3px;
-				border-radius: 2px;
-				background: var(--ink2);
-				opacity: 0.5;
-			}
 			.fwgroup {
 				margin-bottom: 8px;
 			}
@@ -708,7 +701,6 @@
 				const swNone = `<span></span>`;
 				const swCtl = `<span class="sw" style="background:var(--ink2);border-radius:2px"></span>`;
 				const row = (h, sw, name, extra = "") => `<a class="item" href="${h}">${sw}<span class="nm">${name}</span>${extra}</a>`;
-				const bar = (v, max) => `<span class="bar" style="width:${Math.max(2, (v / max) * 100)}%"></span>`;
 				const sec = (title, body) => `<section class="sec"><h3>${esc(title)}</h3>${body}</section>`;
 				const riskRow = (g, extra = "") => row(hrefOf.risk(g), swRisk(g), esc(g.name), extra);
 				const ctlRow = (c, extra = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, extra);
@@ -761,16 +753,13 @@
 				const listsModel = {
 					risk(g) {
 						const rel = relatedRisks(g);
-						const cs = g.controlStats.slice(0, 10);
-						const max = d3.max(cs, (st) => st.n) || 1;
 						return [
-							sec("Controls", cs.map((st) => ctlRow(st.c, bar(st.n, max))).join("")),
+							sec("Controls", g.controls.slice(0, 10).map((c) => ctlRow(c)).join("")),
 							sec("Related risks", rel.map((e) => riskRow(e.g, `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
 						];
 					},
 					sub(s) {
-						const cc = controlCounts(s.risks).slice(0, 12);
-						return [sec("Top controls", cc.map(([c, v]) => ctlRow(c, bar(v, cc[0][1]))).join(""))];
+						return [sec("Top controls", controlCounts(s.risks).slice(0, 12).map(([c]) => ctlRow(c)).join(""))];
 					},
 					control(c) {
 						const paired = pairedControls(c);
@@ -778,14 +767,15 @@
 						const named = namedIn(c.refs, OBLIGATION_FW);
 						return [
 							named ? sec("Framework representation", named) : "",
-							sec("Often paired with", paired.map(([o, v]) => ctlRow(o, bar(v, paired[0][1]))).join("")),
-							sec("Sub-domains", bySub.map(([s, v]) => subRow(s, bar(v, bySub[0][1]))).join("")),
+							sec("Often paired with", paired.map(([o]) => ctlRow(o)).join("")),
+							sec("Sub-domains", bySub.map(([s]) => subRow(s)).join("")),
 						];
 					},
 					paper(p) {
-						const bySub = subCounts(p.risks);
-						const cc = controlCounts(p.risks).slice(0, 10);
-						return [sec("Sub-domains", bySub.map(([s, v]) => subRow(s, bar(v, bySub[0][1]))).join("")), sec("Top controls", cc.map(([c, v]) => ctlRow(c, bar(v, cc[0][1]))).join(""))];
+						return [
+							sec("Sub-domains", subCounts(p.risks).map(([s]) => subRow(s)).join("")),
+							sec("Top controls", controlCounts(p.risks).slice(0, 10).map(([c]) => ctlRow(c)).join("")),
+						];
 					},
 				};
 				const riskSection = {
