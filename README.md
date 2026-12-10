@@ -40,3 +40,11 @@ docker compose up -d web
 ```
 
 Bump `DATA_VERSION` in `explore/shared.js` and the `?v=` query strings in `script.js` after changing data, so the CDN serves the new files.
+
+## Deploying
+
+Every push to `main` uploads the site to Bunny over FTP and then purges pull zone `2482605`. The purge needs the repository secret `BUNNY_API_KEY`, a scoped Bunny API key with the `PullZone.Purge` permission.
+
+## License
+
+The code is under the [MIT License](LICENSE). The controls, risks and mappings in `data/` are under [CC BY 4.0](data/LICENSE). `csv.csv` is the MIT AI Risk Repository's database and stays under its own CC BY 4.0 license.

@@ -1,0 +1,19 @@
+The data in this directory (controls.json, risks.json, risk-controls.json and
+control-text.json) is Copyright (c) 2026 Frederic Rohrer and licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: "AI Risk Repository, airiskrepo.com, by Frederic Rohrer".
+
+It is derived from the MIT AI Risk Repository (https://airisk.mit.edu/), which
+is itself licensed under CC BY 4.0. csv.csv in the repository root is that
+database converted to CSV and remains under its original license:
+
+Slattery, P., Saeri, A. K., Grundy, E. A. C., Graham, J., Noetel, M., Uuk, R.,
+Dao, J., Pour, S., Casper, S., & Thompson, N. (2024). The AI Risk Repository:
+A meta-review, database, and taxonomy of risks from artificial intelligence.
+arXiv:2408.12622
+
+Framework names and identifiers (OWASP, MITRE ATLAS, NIST, ISO/IEC, EU AI Act)
+belong to their publishers and are used here as references only.
