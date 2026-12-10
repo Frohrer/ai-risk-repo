@@ -1,5 +1,0 @@
-# local only: Cloudflare's always-pass Turnstile test secret and throwaway keys
-TURNSTILE_SECRET=1x0000000000000000000000000000000AA
-# moderation page at http://localhost:8789/ without Cloudflare Access
-LOCAL_ADMIN=true
-IP_SALT=local-salt

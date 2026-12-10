@@ -45,7 +45,6 @@ jobs:
             README.md
             docker-compose.yml
             scripts/**
-            api/**
             data/raw/**
             data/mapping-cache/**
             data/control-text-cache/**
