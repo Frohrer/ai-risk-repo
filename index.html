@@ -750,9 +750,7 @@
 					} else {
 						body = fams
 							.map(([f, name]) => {
-								const cs = controls.filter((c) => c.family === f);
-								const max = d3.max(cs, (c) => c.groups.length) || 1;
-								return sec(name, cs.map((c) => ctlRow(c, bar(c.groups.length, max))).join(""));
+								return sec(name, controls.filter((c) => c.family === f).map((c) => ctlRow(c)).join(""));
 							})
 							.join("");
 					}
