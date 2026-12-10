@@ -233,8 +233,6 @@ function initializeDataTable() {
 				}
 			});
 
-			console.log("Domains:", domains);
-
 			// Create subdomain filter
 			const subDomainSelect = $('<select><option value="">All Sub-domains</option></select>')
 				.appendTo($(api.column(8).header()).empty())
@@ -274,8 +272,6 @@ function initializeDataTable() {
 }
 
 function updateSubDomainFilter(api, selectedDomain) {
-	console.log("Updating subdomain filter for domain:", selectedDomain);
-
 	const subDomainColumn = api.column(8);
 	const subDomainSelect = $(subDomainColumn.header()).find("select");
 
@@ -294,8 +290,6 @@ function updateSubDomainFilter(api, selectedDomain) {
 		subDomains = api.column(8).data().unique().sort().toArray();
 	}
 
-	console.log("Subdomains:", subDomains);
-
 	subDomains.forEach((subDomain) => {
 		if (subDomain) {
 			subDomainSelect.append('<option value="' + subDomain + '">' + subDomain + "</option>");
@@ -308,12 +302,12 @@ function updateSubDomainFilter(api, selectedDomain) {
 
 function loadCSV() {
 	Promise.all([
-		fetch("csv.csv?v=4.0-4").then((r) => r.text()),
-		fetch("data/controls.json?v=4.0-4").then((r) => r.json()),
-		fetch("data/risk-controls.json?v=4.0-4")
+		fetch("csv.csv?v=4.1-2").then((r) => r.text()),
+		fetch("data/controls.json?v=4.1-2").then((r) => r.json()),
+		fetch("data/risk-controls.json?v=4.1-2")
 			.then((r) => r.json())
 			.catch(() => ({ mappings: {} })),
-		fetch("data/control-text.json?v=4.0-4")
+		fetch("data/control-text.json?v=4.1-2")
 			.then((r) => r.json())
 			.catch(() => ({ texts: {} })),
 	])
