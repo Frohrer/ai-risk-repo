@@ -15,8 +15,8 @@
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="explore/ctext.js?v=1"></script>
 		<script src="explore/shared.js?v=23"></script>
-		<link rel="stylesheet" href="explore/navigator-home.css?v=20" />
-		<script src="explore/navigator-home.js?v=21"></script>
+		<link rel="stylesheet" href="explore/navigator-home.css?v=21" />
+		<script src="explore/navigator-home.js?v=22"></script>
 		<style>
 			/* search lives in the header on desktop and floats at the bottom on phones */
 			.top h1 {
@@ -963,7 +963,7 @@
 				makeFinder((el) => document.querySelector(".top nav").before(el));
 
 				// ---------- home ----------
-				const homeCtx = { risks: entries, groups, subs, subMap, papers, controls, controlMap, catalog, techniques, fwItems, hrefOf, titleOf, LISTS, makeFinder, finders };
+				const homeCtx = { risks: entries, groups, subs, papers, controls, catalog, atlas, techniques, fwItems, titleOf, LISTS, makeFinder, finders };
 
 				// ---------- render ----------
 				let lastList = null;
