@@ -24,7 +24,7 @@ function causal(v) {
 // site root, from this script's own URL (it lives in /explore/)
 const ROOT = new URL("../", document.currentScript.src).href;
 
-const DATA_VERSION = "4.2-2";
+const DATA_VERSION = "4.2-3";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
@@ -223,7 +223,7 @@ const drawer = (() => {
 function shell() {
 	document.body.insertAdjacentHTML(
 		"afterbegin",
-		`<header class="top"><h1><a href="${ROOT}">AI Risk Repository</a></h1><nav><a href="${ROOT}#assessment">Assessment</a></nav></header>
+		`<header class="top"><h1><a href="${ROOT}">AI Risk Repository</a></h1><nav></nav></header>
 		<div id="chart"><div class="loading">Loading…</div></div>`
 	);
 	document.body.insertAdjacentHTML(
@@ -254,45 +254,6 @@ function fwItemLabel(catalog, fw, id) {
 	if (fw === "owasp_aix") return id;
 	return name && name !== id ? `${id} ${name}` : id;
 }
-
-// ---------- assessment ----------
-// the visitor's own status and note per control, kept in this browser only
-const STATUS = { implemented: "Implemented", partial: "Partial", missing: "Missing", na: "Not applicable" };
-const ASSESS = (() => {
-	const KEY = "airr-assessment";
-	let data = {};
-	try {
-		data = JSON.parse(localStorage.getItem(KEY)) || {};
-	} catch {}
-	const save = () => {
-		try {
-			localStorage.setItem(KEY, JSON.stringify(data));
-		} catch {}
-	};
-	return {
-		status: (id) => data[id]?.status || "",
-		note: (id) => data[id]?.note || "",
-		any: () => Object.values(data).some((x) => x.status),
-		set(id, patch) {
-			const x = { ...data[id], ...patch };
-			if (x.status || x.note) data[id] = x;
-			else delete data[id];
-			save();
-		},
-		// replaces everything; unknown controls and statuses are dropped
-		load(controls, known) {
-			data = {};
-			for (const [id, x] of Object.entries(controls || {})) {
-				if (!known.has(id) || !x || typeof x !== "object") continue;
-				const status = Object.hasOwn(STATUS, x.status) ? x.status : "";
-				const note = typeof x.note === "string" ? x.note.slice(0, 2000) : "";
-				if (status || note) data[id] = { status, note };
-			}
-			save();
-		},
-		all: () => data,
-	};
-})();
 
 // ---------- clipboard ----------
 async function copyText(text) {

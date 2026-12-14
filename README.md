@@ -2,8 +2,6 @@
 
 Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html`) for browsing the [MIT AI Risk Repository](https://airisk.mit.edu/) (CC BY 4.0) by domain, risk, control, [MITRE ATLAS](https://atlas.mitre.org/) attack technique and framework item, a searchable table (`table.html`), and a catalog of technical controls mapped to every risk.
 
-The Assessment page (`#assessment`) records a status and a note per control in the visitor's browser (`localStorage`, nothing is sent anywhere), shows how many framework items and ATLAS techniques are covered, and exports to CSV or JSON.
-
 ## Data
 
 | File | What it is |
