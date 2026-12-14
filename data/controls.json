@@ -571,7 +571,14 @@
      "Art. 9",
      "Art. 27"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0048",
+    "AML.T0048.000",
+    "AML.T0048.001",
+    "AML.T0048.002",
+    "AML.T0048.003"
+   ]
   },
   {
    "id": "GOV-03",
@@ -626,6 +633,7 @@
     "iso_42001": [
      "A.2.2",
      "A.9.2",
+     "A.9.3",
      "A.9.4"
     ],
     "eu_ai_act": [
@@ -730,6 +738,28 @@
     ],
     "eu_ai_act": [
      "Art. 43"
+    ]
+   }
+  },
+  {
+   "id": "GOV-09",
+   "family": "GOV",
+   "name": "AI in the security programme",
+   "objective": "Bring AI systems into the existing security programme: asset register, threat modelling, risk treatment, security testing and incident handling.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "SEC PROGRAM"
+    ],
+    "nist_ai_rmf": [
+     "GOVERN 1.2"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
     ]
    }
   },
@@ -1126,7 +1156,10 @@
     "nist_ai_600_1": [
      "SEC"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0076"
+   ]
   },
   {
    "id": "SUP-04",
@@ -1169,7 +1202,10 @@
     "eu_ai_act": [
      "Art. 25"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0111"
+   ]
   },
   {
    "id": "SUP-05",
@@ -1209,7 +1245,43 @@
     "iso_42001": [
      "A.10.3"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0110",
+    "AML.T0110.001",
+    "AML.T0011.002"
+   ]
+  },
+  {
+   "id": "SUP-06",
+   "family": "SUP",
+   "name": "AI-suggested dependency verification",
+   "objective": "Resolve every package, URL and command an AI assistant suggests against approved registries before use, and block names that are missing, newly registered or unvetted.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM04:2026",
+     "LLM07:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM03:2025",
+     "LLM09:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI04"
+    ],
+    "nist_ai_600_1": [
+     "CONF",
+     "VCCI"
+    ]
+   },
+   "techniques": [
+    "AML.T0060"
+   ]
   },
   {
    "id": "MOD-01",
@@ -1281,7 +1353,8 @@
      "EVASION ROBUST MODEL",
      "POISON ROBUST MODEL",
      "ADVERSARIAL ROBUST DISTILLATION",
-     "MODEL ENSEMBLE"
+     "MODEL ENSEMBLE",
+     "MORE TRAINDATA"
     ],
     "nist_ai_rmf": [
      "MEASURE 2.7"
@@ -1468,6 +1541,28 @@
     ],
     "iso_42001": [
      "A.4.5"
+    ]
+   }
+  },
+  {
+   "id": "MOD-09",
+   "family": "MOD",
+   "name": "Engineering discipline for model development",
+   "objective": "Put model code, data pipelines, configuration and experiments under the same version control, review, testing and design documentation as production software.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "train"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "DEV PROGRAM"
+    ],
+    "iso_42001": [
+     "A.6.2.3"
+    ],
+    "eu_ai_act": [
+     "Art. 17"
     ]
    }
   },
@@ -1782,7 +1877,10 @@
     "eu_ai_act": [
      "Art. 15"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0123"
+   ]
   },
   {
    "id": "INP-02",
@@ -1817,7 +1915,10 @@
     "nist_ai_600_1": [
      "SEC"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0134"
+   ]
   },
   {
    "id": "INP-03",
@@ -1912,6 +2013,35 @@
    }
   },
   {
+   "id": "INP-06",
+   "family": "INP",
+   "name": "Prefilled prompt confirmation",
+   "objective": "Treat a prompt supplied by a link, deep link or shared conversation as untrusted: show it unsent and run nothing until the user confirms.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM01:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM01:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI01"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   },
+   "techniques": [
+    "AML.T0131",
+    "AML.T0011.003"
+   ]
+  },
+  {
    "id": "OUT-01",
    "family": "OUT",
    "name": "Harmful content filtering",
@@ -2004,7 +2134,10 @@
     "eu_ai_act": [
      "Art. 15"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0067.001"
+   ]
   },
   {
    "id": "OUT-04",
@@ -2175,7 +2308,13 @@
     "eu_ai_act": [
      "Art. 15"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0036",
+    "AML.T0037",
+    "AML.T0075",
+    "AML.T0089"
+   ]
   },
   {
    "id": "AGT-02",
@@ -2251,7 +2390,12 @@
     "nist_ai_600_1": [
      "SEC"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0105",
+    "AML.T0097",
+    "AML.T0112"
+   ]
   },
   {
    "id": "AGT-04",
@@ -2402,6 +2546,62 @@
    }
   },
   {
+   "id": "AGT-09",
+   "family": "AGT",
+   "name": "Agent-created resource teardown",
+   "objective": "Record every account, token, host, channel and file an agent creates outside its sandbox, and revoke or delete them when the task's authorisation ends.",
+   "type": "corrective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI03",
+     "ASI10"
+    ],
+    "mitre_atlas": [
+     "AML.M0043"
+    ],
+    "nist_ai_rmf": [
+     "MANAGE 2.4"
+    ]
+   }
+  },
+  {
+   "id": "AGT-10",
+   "family": "AGT",
+   "name": "Secrets isolation from agents",
+   "objective": "Keep API keys, tokens and session cookies out of agent configuration, memory and readable files, and inject them at the tool boundary from a secrets manager.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy",
+    "operate"
+   ],
+   "refs": {
+    "owasp_llm_2026": [
+     "LLM08:2026"
+    ],
+    "owasp_llm_2025": [
+     "LLM07:2025"
+    ],
+    "owasp_agentic_2026": [
+     "ASI03"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   },
+   "techniques": [
+    "AML.T0055",
+    "AML.T0083",
+    "AML.T0113",
+    "AML.T0091.001"
+   ]
+  },
+  {
    "id": "ACC-01",
    "family": "ACC",
    "name": "Model endpoint access control",
@@ -2495,7 +2695,10 @@
     "nist_ai_600_1": [
      "SEC"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0084.000"
+   ]
   },
   {
    "id": "ACC-04",
@@ -2548,6 +2751,29 @@
      "INFO"
     ]
    }
+  },
+  {
+   "id": "ACC-06",
+   "family": "ACC",
+   "name": "Exposed AI service discovery",
+   "objective": "Continuously scan owned address space, cloud accounts and repositories for model servers, vector stores, notebooks and agent endpoints reachable without authentication, and close them.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ]
+   },
+   "techniques": [
+    "AML.T0132",
+    "AML.T0006.002",
+    "AML.T0000.003"
+   ]
   },
   {
    "id": "RUN-01",
@@ -2635,7 +2861,10 @@
     "nist_ai_600_1": [
      "SEC"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0149"
+   ]
   },
   {
    "id": "RUN-04",
@@ -2710,6 +2939,37 @@
      "Art. 15"
     ]
    }
+  },
+  {
+   "id": "RUN-06",
+   "family": "RUN",
+   "name": "Accelerator isolation and hardware integrity",
+   "objective": "Run sensitive models on single-tenant or confidential-computing accelerators, clear device memory between workloads, and verify hardware and firmware supply.",
+   "type": "preventive",
+   "lifecycle": [
+    "deploy",
+    "operate"
+   ],
+   "refs": {
+    "owasp_aix": [
+     "CONF COMPUTE"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
+    ],
+    "eu_ai_act": [
+     "Art. 15"
+    ]
+   },
+   "techniques": [
+    "AML.T0150",
+    "AML.T0151",
+    "AML.T0152",
+    "AML.T0153"
+   ]
   },
   {
    "id": "MON-01",
@@ -2827,7 +3087,14 @@
      "Art. 55",
      "Art. 73"
     ]
-   }
+   },
+   "techniques": [
+    "AML.T0048",
+    "AML.T0048.000",
+    "AML.T0048.001",
+    "AML.T0048.002",
+    "AML.T0048.003"
+   ]
   },
   {
    "id": "MON-05",
@@ -2849,6 +3116,27 @@
     ],
     "iso_42001": [
      "A.8.3"
+    ]
+   }
+  },
+  {
+   "id": "MON-06",
+   "family": "MON",
+   "name": "AI decoys and honeytokens",
+   "objective": "Deploy decoy AI endpoints, agent tools, credentials and documents that no legitimate user touches, and alert on any interaction.",
+   "type": "detective",
+   "lifecycle": [
+    "operate"
+   ],
+   "refs": {
+    "mitre_atlas": [
+     "AML.M0039"
+    ],
+    "nist_ai_rmf": [
+     "MEASURE 2.7"
+    ],
+    "nist_ai_600_1": [
+     "SEC"
     ]
    }
   },
@@ -3026,6 +3314,36 @@
    }
   },
   {
+   "id": "HUM-07",
+   "family": "HUM",
+   "name": "Faithful action display",
+   "objective": "Show the exact tool call, target and parameters wherever a user approves or reviews an agent action, never a model-written summary, and keep chat history tamper-evident.",
+   "type": "preventive",
+   "lifecycle": [
+    "design",
+    "operate"
+   ],
+   "refs": {
+    "owasp_agentic_2026": [
+     "ASI09"
+    ],
+    "owasp_aix": [
+     "OVERSIGHT"
+    ],
+    "nist_ai_600_1": [
+     "HAIC"
+    ],
+    "eu_ai_act": [
+     "Art. 14"
+    ]
+   },
+   "techniques": [
+    "AML.T0067.002",
+    "AML.T0067.003",
+    "AML.T0092"
+   ]
+  },
+  {
    "id": "SOC-01",
    "family": "SOC",
    "name": "Energy and emissions accounting",
@@ -3116,5 +3434,29 @@
     ]
    }
   }
+ ],
+ "outside": [
+  "AML.T0000.000",
+  "AML.T0000.001",
+  "AML.T0000.002",
+  "AML.T0002.002",
+  "AML.T0008.000",
+  "AML.T0008.001",
+  "AML.T0008.002",
+  "AML.T0008.003",
+  "AML.T0008.004",
+  "AML.T0008.005",
+  "AML.T0016.000",
+  "AML.T0016.001",
+  "AML.T0016.003",
+  "AML.T0016.004",
+  "AML.T0017",
+  "AML.T0017.000",
+  "AML.T0017.002",
+  "AML.T0017.004",
+  "AML.T0065",
+  "AML.T0066",
+  "AML.T0087",
+  "AML.T0146"
  ]
 }

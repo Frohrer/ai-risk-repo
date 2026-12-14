@@ -242,7 +242,7 @@ C = [
     ("GOV-04", "Acceptable-use policy enforcement",
      "Define prohibited and restricted uses and enforce them technically through terms, gating and runtime policy checks.",
      "preventive", ["deploy", "operate"],
-     dict(atlas=["AML.M0021"], aix=["CHECK COMPLIANCE"], rmf=["GOVERN 1.2", "MAP 3.3"], iso=["A.2.2", "A.9.2", "A.9.4"], eu=["Art. 5"])),
+     dict(atlas=["AML.M0021"], aix=["CHECK COMPLIANCE"], rmf=["GOVERN 1.2", "MAP 3.3"], iso=["A.2.2", "A.9.2", "A.9.3", "A.9.4"], eu=["Art. 5"])),
     ("GOV-05", "Capability thresholds and deployment gates",
      "Pre-commit to capability thresholds that require stronger safeguards, delayed release or halting development when crossed.",
      "preventive", ["train", "deploy"],
@@ -259,6 +259,10 @@ C = [
      "Have qualified independent parties assess the system and its controls against stated requirements.",
      "detective", ["deploy", "operate"],
      dict(rmf=["MEASURE 1.3", "MEASURE 4.2"], eu=["Art. 43"])),
+    ("GOV-09", "AI in the security programme",
+     "Bring AI systems into the existing security programme: asset register, threat modelling, risk treatment, security testing and incident handling.",
+     "preventive", ["design", "operate"],
+     dict(aix=["SEC PROGRAM"], rmf=["GOVERN 1.2"], g600=["SEC"])),
     # ---------------- Data
     ("DAT-01", "Dataset provenance and lineage",
      "Record the source, licence, collection method and transformations of every dataset used for training, tuning or retrieval.",
@@ -309,6 +313,10 @@ C = [
      "Allow-list tools, plugins and MCP servers after review, pin versions and re-review on change.",
      "preventive", ["deploy"],
      dict(llm=["LLM03", "LLM04"], asi=["ASI02", "ASI04"], atlas=["AML.M0028"], aix=["SUPPLY CHAIN MANAGE"], rmf=["MAP 4.2"], g600=["VCCI", "SEC"], iso=["A.10.3"])),
+    ("SUP-06", "AI-suggested dependency verification",
+     "Resolve every package, URL and command an AI assistant suggests against approved registries before use, and block names that are missing, newly registered or unvetted.",
+     "preventive", ["deploy", "operate"],
+     dict(llm=["LLM04", "LLM07"], asi=["ASI04"], g600=["CONF", "VCCI"])),
     # ---------------- Model development
     ("MOD-01", "Safety alignment training",
      "Fine-tune models to refuse harmful requests and follow a written behaviour specification, using RLHF, constitutional or similar methods.",
@@ -317,7 +325,7 @@ C = [
     ("MOD-02", "Adversarial robustness hardening",
      "Train and harden models against evasion, jailbreak and poisoning attacks using adversarial training and robust architectures.",
      "preventive", ["train"],
-     dict(llm=["LLM01", "LLM05"], ml=["ML01", "ML02", "ML10"], atlas=["AML.M0003", "AML.M0006"], aix=["TRAIN ADVERSARIAL", "EVASION ROBUST MODEL", "POISON ROBUST MODEL", "ADVERSARIAL ROBUST DISTILLATION", "MODEL ENSEMBLE"], rmf=["MEASURE 2.7"], g600=["SEC"], iso=["A.6.1.3"], eu=["Art. 15"])),
+     dict(llm=["LLM01", "LLM05"], ml=["ML01", "ML02", "ML10"], atlas=["AML.M0003", "AML.M0006"], aix=["TRAIN ADVERSARIAL", "EVASION ROBUST MODEL", "POISON ROBUST MODEL", "ADVERSARIAL ROBUST DISTILLATION", "MODEL ENSEMBLE", "MORE TRAINDATA"], rmf=["MEASURE 2.7"], g600=["SEC"], iso=["A.6.1.3"], eu=["Art. 15"])),
     ("MOD-03", "Hazardous capability removal",
      "Filter or unlearn hazardous knowledge such as weapons synthesis and offensive cyber techniques from model weights.",
      "preventive", ["data", "train"],
@@ -342,6 +350,10 @@ C = [
      "Choose the smallest adequate model and use distillation, quantisation and efficient inference to cut energy use.",
      "preventive", ["design", "train"],
      dict(aix=["SMALL MODEL"], rmf=["MEASURE 2.12"], g600=["ENV"], iso=["A.4.5"])),
+    ("MOD-09", "Engineering discipline for model development",
+     "Put model code, data pipelines, configuration and experiments under the same version control, review, testing and design documentation as production software.",
+     "preventive", ["design", "train"],
+     dict(aix=["DEV PROGRAM"], iso=["A.6.2.3"], eu=["Art. 17"])),
     # ---------------- Evaluation
     ("EVL-01", "Adversarial red teaming",
      "Run structured internal and external red teaming for jailbreaks, prompt injection, misuse and harmful outputs before each release.",
@@ -400,6 +412,10 @@ C = [
      "Classify requests for weapons, cyberattack, fraud, abuse or other prohibited intent and block or escalate them.",
      "preventive", ["operate"],
      dict(atlas=["AML.M0020"], rmf=["MEASURE 2.6", "MANAGE 1.3"], g600=["CBRN", "DVH", "ODA"], eu=["Art. 55"])),
+    ("INP-06", "Prefilled prompt confirmation",
+     "Treat a prompt supplied by a link, deep link or shared conversation as untrusted: show it unsent and run nothing until the user confirms.",
+     "preventive", ["design", "operate"],
+     dict(llm=["LLM01"], asi=["ASI01"], g600=["SEC"])),
     # ---------------- Output
     ("OUT-01", "Harmful content filtering",
      "Filter generated text, images, audio and video for violence, hate, sexual content, self-harm and CSAM before release.",
@@ -466,6 +482,14 @@ C = [
      "Monitor agent plans, tool calls and goals for drift, deception or rogue behaviour against the assigned task.",
      "detective", ["operate"],
      dict(asi=["ASI01", "ASI10"], atlas=["AML.M0024", "AML.M0038"], aix=["MONITOR USE"], rmf=["MEASURE 2.4", "MANAGE 4.1"], iso=["A.6.2.6"])),
+    ("AGT-09", "Agent-created resource teardown",
+     "Record every account, token, host, channel and file an agent creates outside its sandbox, and revoke or delete them when the task's authorisation ends.",
+     "corrective", ["operate"],
+     dict(asi=["ASI03", "ASI10"], atlas=["AML.M0043"], rmf=["MANAGE 2.4"])),
+    ("AGT-10", "Secrets isolation from agents",
+     "Keep API keys, tokens and session cookies out of agent configuration, memory and readable files, and inject them at the tool boundary from a secrets manager.",
+     "preventive", ["deploy", "operate"],
+     dict(llm=["LLM08"], asi=["ASI03"], rmf=["MEASURE 2.7"], g600=["SEC"])),
     # ---------------- Access
     ("ACC-01", "Model endpoint access control",
      "Authenticate and authorise every call to model, fine-tuning and retrieval endpoints.",
@@ -487,6 +511,10 @@ C = [
      "Verify identity and purpose before granting access to high-risk capabilities such as biology tools or bulk generation.",
      "preventive", ["deploy"],
      dict(atlas=["AML.M0019"], rmf=["MANAGE 1.3"], g600=["CBRN", "INFO"])),
+    ("ACC-06", "Exposed AI service discovery",
+     "Continuously scan owned address space, cloud accounts and repositories for model servers, vector stores, notebooks and agent endpoints reachable without authentication, and close them.",
+     "detective", ["operate"],
+     dict(rmf=["MEASURE 2.7"], g600=["SEC"])),
     # ---------------- Runtime
     ("RUN-01", "Resource quotas and DoS protection",
      "Enforce per-user token, cost and concurrency quotas and validate input size to prevent denial of service and runaway spend.",
@@ -508,6 +536,10 @@ C = [
      "Scan and patch model servers, frameworks, agents and dependencies, and include AI components in penetration tests.",
      "preventive", ["operate"],
      dict(llm=["LLM04"], asi=["ASI04"], ml=["ML06"], atlas=["AML.M0016"], aix=["SECDEV PROGRAM", "DEV SECURITY"], rmf=["MEASURE 2.7"], g600=["SEC"], eu=["Art. 15"])),
+    ("RUN-06", "Accelerator isolation and hardware integrity",
+     "Run sensitive models on single-tenant or confidential-computing accelerators, clear device memory between workloads, and verify hardware and firmware supply.",
+     "preventive", ["deploy", "operate"],
+     dict(aix=["CONF COMPUTE"], rmf=["MEASURE 2.7"], g600=["SEC"], eu=["Art. 15"])),
     # ---------------- Monitoring
     ("MON-01", "AI telemetry logging",
      "Log prompts, outputs, tool calls and decisions with tamper-evident, access-controlled retention.",
@@ -529,6 +561,10 @@ C = [
      "Let users and affected people flag harmful or wrong outputs and route reports to owners with response targets.",
      "detective", ["operate"],
      dict(rmf=["GOVERN 5.1", "MEASURE 3.3", "MANAGE 4.1"], g600=["HAIC"], iso=["A.8.3"])),
+    ("MON-06", "AI decoys and honeytokens",
+     "Deploy decoy AI endpoints, agent tools, credentials and documents that no legitimate user touches, and alert on any interaction.",
+     "detective", ["operate"],
+     dict(atlas=["AML.M0039"], rmf=["MEASURE 2.7"], g600=["SEC"])),
     # ---------------- Human oversight and transparency
     ("HUM-01", "Meaningful human oversight",
      "Design review and override points where qualified people can understand, question and reverse consequential decisions.",
@@ -554,6 +590,10 @@ C = [
      "Give affected people an explanation of decisions and a route to appeal to a human.",
      "corrective", ["operate"],
      dict(rmf=["MANAGE 4.1"], g600=["BIAS"], iso=["A.8.3"], eu=["Art. 86"])),
+    ("HUM-07", "Faithful action display",
+     "Show the exact tool call, target and parameters wherever a user approves or reviews an agent action, never a model-written summary, and keep chat history tamper-evident.",
+     "preventive", ["design", "operate"],
+     dict(asi=["ASI09"], aix=["OVERSIGHT"], g600=["HAIC"], eu=["Art. 14"])),
     # ---------------- Societal and environmental
     ("SOC-01", "Energy and emissions accounting",
      "Measure and report energy, water and carbon for training and inference and set reduction targets.",
@@ -571,6 +611,38 @@ C = [
      "Share incidents, vulnerabilities and dangerous-capability findings with peers, CERTs and authorities through coordinated disclosure.",
      "detective", ["operate"],
      dict(atlas=["AML.M0042"], rmf=["GOVERN 4.3"], iso=["A.8.5"], eu=["Art. 73"])),
+]
+
+# ATLAS links a technique to a control only through its mitigations, and lists none for about 40 techniques.
+# These are this catalog's own links for those; the site shows them apart from ATLAS's.
+TECHNIQUES = {
+    "GOV-02": ["AML.T0048", "AML.T0048.000", "AML.T0048.001", "AML.T0048.002", "AML.T0048.003"],
+    "MON-04": ["AML.T0048", "AML.T0048.000", "AML.T0048.001", "AML.T0048.002", "AML.T0048.003"],
+    "SUP-03": ["AML.T0076"],
+    "SUP-04": ["AML.T0111"],
+    "SUP-05": ["AML.T0110", "AML.T0110.001", "AML.T0011.002"],
+    "SUP-06": ["AML.T0060"],
+    "INP-01": ["AML.T0123"],
+    "INP-02": ["AML.T0134"],
+    "INP-06": ["AML.T0131", "AML.T0011.003"],
+    "OUT-03": ["AML.T0067.001"],
+    "AGT-01": ["AML.T0036", "AML.T0037", "AML.T0075", "AML.T0089"],
+    "AGT-03": ["AML.T0105", "AML.T0097", "AML.T0112"],
+    "AGT-10": ["AML.T0055", "AML.T0083", "AML.T0113", "AML.T0091.001"],
+    "ACC-03": ["AML.T0084.000"],
+    "ACC-06": ["AML.T0132", "AML.T0006.002", "AML.T0000.003"],
+    "RUN-03": ["AML.T0149"],
+    "RUN-06": ["AML.T0150", "AML.T0151", "AML.T0152", "AML.T0153"],
+    "HUM-07": ["AML.T0067.002", "AML.T0067.003", "AML.T0092"],
+}
+
+# Techniques carried out on the attacker's own systems before any contact: nothing in a defender's environment applies.
+OUTSIDE = [
+    "AML.T0000.000", "AML.T0000.001", "AML.T0000.002", "AML.T0002.002",
+    "AML.T0008.000", "AML.T0008.001", "AML.T0008.002", "AML.T0008.003", "AML.T0008.004", "AML.T0008.005",
+    "AML.T0016.000", "AML.T0016.001", "AML.T0016.003", "AML.T0016.004",
+    "AML.T0017", "AML.T0017.000", "AML.T0017.002", "AML.T0017.004",
+    "AML.T0065", "AML.T0066", "AML.T0087", "AML.T0146",
 ]
 
 KEYMAP = {
@@ -626,14 +698,21 @@ def build():
         controls.append({
             "id": cid, "family": cid.split("-")[0], "name": name, "objective": objective,
             "type": ctype, "lifecycle": lifecycle, "refs": out,
+            **({"techniques": TECHNIQUES[cid]} if cid in TECHNIQUES else {}),
         })
+    # every technique is either reached by a control or listed as outside, never both
+    known = {t["id"] for t in ATLAS["techniques"]}
+    reached = {t for c in controls for t in c.get("techniques", [])}
+    reached |= {t for c in controls for m in c["refs"].get("mitre_atlas", []) for t in ATLAS["mitigations"][m]["techniques"]}
+    assert TECHNIQUES.keys() <= seen and reached <= known, reached - known
+    assert set(OUTSIDE) == known - reached, (sorted(set(OUTSIDE) & reached), sorted(known - reached - set(OUTSIDE)))
     frameworks = {}
     for fw, f in FRAMEWORKS.items():
         # NIST AI RMF lists no items; its subcategories come from the controls' refs
         ids = f["items"] or {v: v for c in controls for v in c["refs"].get(fw, [])}
         links = {iid: u for iid, name in ids.items() if (u := item_link(fw, iid, name))}
         frameworks[fw] = {**f, "links": dict(sorted(links.items()))} if links else f
-    return {"version": "2026-12-14", "families": FAMILIES, "frameworks": frameworks, "controls": controls}
+    return {"version": "2026-12-14", "families": FAMILIES, "frameworks": frameworks, "controls": controls, "outside": OUTSIDE}
 
 
 if __name__ == "__main__":

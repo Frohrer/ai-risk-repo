@@ -24,7 +24,7 @@ function causal(v) {
 // site root, from this script's own URL (it lives in /explore/)
 const ROOT = new URL("../", document.currentScript.src).href;
 
-const DATA_VERSION = "4.2-1";
+const DATA_VERSION = "4.2-2";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
@@ -36,7 +36,7 @@ function loadData() {
 		d3.json(`${ROOT}data/atlas.json?v=${DATA_VERSION}`).catch(() => ({ tactics: [], techniques: [], mitigations: {}, studies: {} })),
 		d3.json(`${ROOT}data/tools.json?v=${DATA_VERSION}`).catch(() => ({ tools: [] })),
 	]).then(([rows, catalog, mapping, ctext, agg, atlas, toolset]) => {
-		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], techniques: [], tools: [], text: ctext.controls?.[c.id] || "", spec: ctext.control_specs?.[c.id] || null }]));
+		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, own: c.techniques || [], risks: [], techniques: [], tools: [], text: ctext.controls?.[c.id] || "", spec: ctext.control_specs?.[c.id] || null }]));
 		for (const t of toolset.tools) for (const id of t.controls) controlMap.get(id)?.tools.push(t);
 		const papers = new Map();
 		for (const r of rows) {
@@ -112,12 +112,15 @@ function loadData() {
 		});
 		for (const c of controlMap.values()) c.groups.sort((a, b) => b.w - a.w);
 		const groupMap = new Map(groups.map((g) => [g.id, g]));
-		// ATLAS techniques: a control reaches a technique through the ATLAS mitigations it cites
-		const techMap = new Map(atlas.techniques.map((t) => [t.id, { ...t, subs: [], mitigations: [], controls: [] }]));
+		// ATLAS techniques: a control reaches a technique through the ATLAS mitigations it cites, or through the catalog's own links (c.own)
+		// for techniques ATLAS lists no mitigation for; catalog.outside are techniques carried out on the attacker's own systems
+		const techMap = new Map(atlas.techniques.map((t) => [t.id, { ...t, subs: [], mitigations: [], own: [], controls: [], outside: false }]));
+		for (const tid of catalog.outside || []) if (techMap.has(tid)) techMap.get(tid).outside = true;
 		for (const t of techMap.values()) if (t.parent) techMap.get(t.parent)?.subs.push(t);
 		for (const [mid, m] of Object.entries(atlas.mitigations)) for (const tid of Object.keys(m.techniques)) techMap.get(tid)?.mitigations.push(mid);
 		for (const c of controlMap.values()) {
-			const tids = new Set((c.refs.mitre_atlas || []).flatMap((mid) => Object.keys(atlas.mitigations[mid]?.techniques || {})));
+			for (const tid of c.own) techMap.get(tid)?.own.push(c);
+			const tids = new Set([...(c.refs.mitre_atlas || []).flatMap((mid) => Object.keys(atlas.mitigations[mid]?.techniques || {})), ...c.own]);
 			c.techniques = [...tids].map((tid) => techMap.get(tid)).filter(Boolean).sort((a, b) => b.cases.length - a.cases.length || d3.ascending(a.id, b.id));
 			for (const t of c.techniques) t.controls.push(c);
 		}

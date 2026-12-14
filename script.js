@@ -302,12 +302,12 @@ function updateSubDomainFilter(api, selectedDomain) {
 
 function loadCSV() {
 	Promise.all([
-		fetch("csv.csv?v=4.2-1").then((r) => r.text()),
-		fetch("data/controls.json?v=4.2-1").then((r) => r.json()),
-		fetch("data/risk-controls.json?v=4.2-1")
+		fetch("csv.csv?v=4.2-2").then((r) => r.text()),
+		fetch("data/controls.json?v=4.2-2").then((r) => r.json()),
+		fetch("data/risk-controls.json?v=4.2-2")
 			.then((r) => r.json())
 			.catch(() => ({ mappings: {} })),
-		fetch("data/control-text.json?v=4.2-1")
+		fetch("data/control-text.json?v=4.2-2")
 			.then((r) => r.json())
 			.catch(() => ({ texts: {} })),
 	])

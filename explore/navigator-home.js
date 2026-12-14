@@ -7,14 +7,14 @@ const HOME = (() => {
 
 	// copied by "Copy agent prompt": tells a coding agent how to use this repository's data on a codebase
 	const SITE = "https://airiskrepo.com";
-	const AGENT_PROMPT = `Review this codebase for AI risks using the AI Risk Repository (${SITE}). It maps 1,835 risks from the MIT AI Risk Repository to 83 technical controls, each cross-referenced to MITRE ATLAS attack techniques, OWASP LLM Top 10, OWASP Agentic Top 10, OWASP ML Top 10, OWASP AI Exchange, MITRE ATLAS, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001 and the EU AI Act.
+	const AGENT_PROMPT = `Review this codebase for AI risks using the AI Risk Repository (${SITE}). It maps 1,835 risks from the MIT AI Risk Repository to 93 technical controls, each cross-referenced to MITRE ATLAS attack techniques, OWASP LLM Top 10, OWASP Agentic Top 10, OWASP ML Top 10, OWASP AI Exchange, MITRE ATLAS, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001 and the EU AI Act.
 
 Reference data (fetch as needed):
 - Control catalog: ${SITE}/data/controls.json (families, and per control: id, name, objective, type, lifecycle, framework refs)
 - Implementation guidance: ${SITE}/data/control-text.json ("controls" maps each control id to how to build, test and evidence it; "texts" holds per-risk guidance)
 - Risk taxonomy: ${SITE}/data/risks.json (canonical risks by sub-domain, the MIT entries in each, and how OWASP and NIST name them)
 - Entry to control mapping: ${SITE}/data/risk-controls.json (MIT entry id to control ids, most relevant first)
-- Attack techniques: ${SITE}/data/atlas.json (MITRE ATLAS tactics and techniques, and under "mitigations" the techniques each AML.M id addresses; a control covers a technique through the AML.M ids in its mitre_atlas refs)
+- Attack techniques: ${SITE}/data/atlas.json (MITRE ATLAS tactics and techniques, and under "mitigations" the techniques each AML.M id addresses; a control covers a technique through the AML.M ids in its mitre_atlas refs, or directly through its "techniques" list in controls.json, whose "outside" list names the techniques an attacker carries out on their own systems)
 - Open-source tools: ${SITE}/data/tools.json (tools that help implement or test a control, by control id)
 - MIT risk entries: ${SITE}/csv.csv
 - Human-readable page per control: ${SITE}/#control/<ID>

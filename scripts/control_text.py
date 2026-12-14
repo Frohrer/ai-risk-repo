@@ -8,12 +8,15 @@ Runs on the host (opencode is a host CLI). Stdlib only:
 
 Generated batches are cached in data/control-text-cache/ so reruns only fill gaps.
 Each catalog control in data/controls.json also gets an implementation paragraph, written the same way.
+A control that already has a paragraph in data/control-text.json keeps it and its display fields; delete its
+entries there to have it rewritten. "control_models" records which model wrote each control's paragraph.
 
 Each control paragraph is then split into display fields (summary, owners, steps, targets, testing, evidence)
 using only what the paragraph says.
 
 Writes data/control-text.json: {"model", "generated", "texts": {uid: {"text", "source": "2024" | "llm"}},
-"controls": {id: text}, "control_specs": {id: {summary, owners, steps, targets, testing, evidence}}}.
+"controls": {id: text}, "control_specs": {id: {summary, owners, steps, targets, testing, evidence}},
+"control_models": {id: model}}.
 """
 
 import argparse
@@ -176,6 +179,14 @@ def main():
         ctl = {c["id"]: c for c in json.load(f)["controls"]}
     with open(os.path.join(ROOT, "data", "risk-controls.json"), encoding="utf-8") as f:
         mapping = json.load(f)["mappings"]
+    out_path = os.path.join(ROOT, "data", "control-text.json")
+    prev = {}
+    if os.path.exists(out_path):
+        with open(out_path, encoding="utf-8") as f:
+            prev = json.load(f)
+    kept = {c: t for c, t in prev.get("controls", {}).items() if c in ctl}
+    kept_specs = {c: v for c, v in prev.get("control_specs", {}).items() if c in kept}
+    models = {c: prev.get("control_models", {}).get(c, prev.get("model", args.model)) for c in kept}
 
     old = old_texts()
     texts = {}
@@ -211,9 +222,10 @@ def main():
         prim = [uid_name[u] for u, ids in mapping.items() if ids and ids[0] == c["id"] and u in uid_name][:5]
         return f'{c["id"]} | {c["name"]} | {c["objective"]} | {c["type"]}, {", ".join(c["lifecycle"])} | example risks: {"; ".join(prim) or "none"}'
     cids = list(ctl)
+    new = [c for c in cids if c not in kept]
     cpaths = []
-    for i in range(0, len(cids), 12):
-        b = cids[i : i + 12]
+    for i in range(0, len(new), 12):
+        b = new[i : i + 12]
         prompt = CONTROL_PROMPT.format(examples=examples, controls="\n".join(cline(ctl[c]) for c in b))
         h = hashlib.sha1((args.model + prompt).encode()).hexdigest()[:12]
         path = os.path.join(CACHE, f"c-{h}.json")
@@ -238,15 +250,17 @@ def main():
             with open(path, encoding="utf-8") as f:
                 for uid, t in json.load(f).items():
                     texts.setdefault(uid, {"text": t, "source": "llm"})
-    ctexts = {}
+    ctexts = dict(kept)
     for path in cpaths:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 ctexts.update(json.load(f))
+    models.update({c: args.model for c in ctexts if c not in kept})
     # split each control paragraph into display fields, 8 controls per batch
     spec_jobs, spaths = [], []
-    for i in range(0, len(cids), 8):
-        b = [c for c in cids[i : i + 8] if c in ctexts]
+    unsplit = [c for c in cids if c in ctexts and c not in kept_specs]
+    for i in range(0, len(unsplit), 8):
+        b = unsplit[i : i + 8]
         prompt = SPEC_PROMPT.format(controls="\n\n".join(f"{c} | {ctl[c]['name']} | {ctexts[c]}" for c in b))
         h = hashlib.sha1((args.model + prompt).encode()).hexdigest()[:12]
         path = os.path.join(CACHE, f"s-{h}.json")
@@ -263,7 +277,7 @@ def main():
             except Exception as e:  # noqa: BLE001
                 failed += 1
                 print(f"[spec {i}/{len(spec_jobs)}] FAILED {e}", flush=True)
-    specs = {}
+    specs = dict(kept_specs)
     for path in spaths:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
@@ -276,8 +290,9 @@ def main():
         "texts": dict(sorted(texts.items(), key=lambda kv: order.get(kv[0], 1e9))),
         "controls": {c: ctexts[c] for c in cids if c in ctexts},
         "control_specs": {c: specs[c] for c in cids if c in specs},
+        "control_models": {c: models[c] for c in cids if c in ctexts},
     }
-    with open(os.path.join(ROOT, "data", "control-text.json"), "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=0, ensure_ascii=False)
     print(f"{len(texts)}/{len(risks)} risks, {len(out['controls'])}/{len(cids)} controls and {len(out['control_specs'])} specs; {failed} batches failed", flush=True)
     raise SystemExit(1 if failed else 0)

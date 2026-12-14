@@ -6,17 +6,17 @@
 		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
 		<link rel="alternate icon" href="favicon.ico" sizes="32x32" />
 		<title>AI Risk Repository</title>
-		<meta name="description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls, 235 MITRE ATLAS techniques and 10 frameworks." />
+		<meta name="description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 93 technical controls, 235 MITRE ATLAS techniques and 10 frameworks." />
 		<meta property="og:title" content="AI Risk Repository" />
-		<meta property="og:description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls, 235 MITRE ATLAS techniques and 10 frameworks." />
+		<meta property="og:description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 93 technical controls, 235 MITRE ATLAS techniques and 10 frameworks." />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://airiskrepo.com/" />
 		<link rel="stylesheet" href="explore/shared.css?v=20" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="explore/ctext.js?v=1"></script>
-		<script src="explore/shared.js?v=20"></script>
+		<script src="explore/shared.js?v=21"></script>
 		<link rel="stylesheet" href="explore/navigator-home.css?v=20" />
-		<script src="explore/navigator-home.js?v=20"></script>
+		<script src="explore/navigator-home.js?v=21"></script>
 		<style>
 			/* search lives in the header on desktop and floats at the bottom on phones */
 			.top h1 {
@@ -817,7 +817,7 @@
 				const applicable = (cs) => cs.filter((c) => ASSESS.status(c.id) !== "na");
 				const implemented = (cs) => cs.filter((c) => ASSESS.status(c.id) === "implemented");
 				const coverV = (cs) => (!cs.length ? `<span class="v">No control</span>` : ASSESS.any() && applicable(cs).length ? `<span class="v">${implemented(cs).length}/${applicable(cs).length}</span>` : "");
-				const techRow = (t, extra = "") => row(hrefOf.technique(t), swTech, `<b>${t.id}</b>${esc(t.name)}`, coverV(t.controls) + extra);
+				const techRow = (t, extra = "") => row(hrefOf.technique(t), swTech, `<b>${t.id}</b>${esc(t.name)}`, (t.outside ? `<span class="v">Outside your environment</span>` : coverV(t.controls)) + extra);
 				const fwRow = (it) => row(hrefOf.fw(it), swNone, `<b>${esc(idLabel(it.fw, it.id))}</b>${esc(it.name)}`, coverV(it.controls));
 				const outRow = (url, name) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${swNone}<span class="nm">${name}</span></a>`;
 				const subRow = (s, extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), extra);
@@ -897,8 +897,10 @@
 							const it = fwItems.get(`mitre_atlas/${m}`);
 							return `<div class="fwgroup"><a class="fwn" href="${hrefOf.fw(it)}">${esc(titleOf.fw(it))}</a><p class="how">${esc(atlas.mitigations[m].techniques[t.id])}</p>${it.controls.map((c) => ctlRow(c)).join("") || `<div class="item">${swNone}<span class="v">No control</span></div>`}</div>`;
 						});
+						// the catalog's own links, where ATLAS lists no mitigation
+						const own = t.own.length ? `<div class="fwgroup"><div class="fwn">Catalog mapping</div>${t.own.map((c) => ctlRow(c)).join("")}</div>` : "";
 						return [
-							t.mitigations.length ? sec("Controls", byMitigation.join("")) : "",
+							t.mitigations.length || own ? sec("Controls", byMitigation.join("") + own) : "",
 							t.subs.length ? sec("Sub-techniques", t.subs.map((t) => techRow(t)).join("")) : "",
 							t.cases.length ? sec("Case studies", t.cases.map((id) => outRow(`https://atlas.mitre.org/studies/${id}`, esc(atlas.studies[id]))).join("")) : "",
 						];
@@ -966,7 +968,7 @@
 						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} entries</span></div>
 						<p>${esc(p.title)}</p>`,
 					technique: (t) => `<h2>${swTech}<span>${esc(titleOf.technique(t))}</span></h2>
-						<div class="meta">${t.parent ? `<a href="${hrefOf.technique(techMap.get(t.parent))}">${esc(techMap.get(t.parent).name)}</a>` : ""}${t.tactics.map((id) => `<span>${esc(tacticName.get(id))}</span>`).join("")}<span>${esc(t.maturity)}</span><a href="https://atlas.mitre.org/techniques/${esc(t.id)}" target="_blank" rel="noopener">MITRE ATLAS</a></div>
+						<div class="meta">${t.parent ? `<a href="${hrefOf.technique(techMap.get(t.parent))}">${esc(techMap.get(t.parent).name)}</a>` : ""}${t.tactics.map((id) => `<span>${esc(tacticName.get(id))}</span>`).join("")}<span>${esc(t.maturity)}</span>${t.outside ? "<span>Outside your environment</span>" : ""}<a href="https://atlas.mitre.org/techniques/${esc(t.id)}" target="_blank" rel="noopener">MITRE ATLAS</a></div>
 						<p>${esc(t.description)}</p>`,
 					fw: (it) => `<h2><span>${esc(titleOf.fw(it))}</span></h2>
 						<div class="meta"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(catalog.frameworks[it.fw].name)}</a></div>`,

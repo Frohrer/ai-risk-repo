@@ -9,7 +9,7 @@ The Assessment page (`#assessment`) records a status and a note per control in t
 | File | What it is |
 |---|---|
 | `csv.csv` | MIT AI Risk Database v4 (updated 2025-12-03), converted from `data/raw/mit-ai-risk.xlsx` |
-| `data/controls.json` | 83 technical controls in 13 families, each cross-referenced to OWASP LLM Top 10 (2026 and 2025), OWASP Agentic Top 10 (2026), OWASP ML Top 10, OWASP AI Exchange, MITRE ATLAS, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001 Annex A and the EU AI Act, with a link to each item's page where the framework publishes one |
+| `data/controls.json` | 93 technical controls in 13 families, each cross-referenced to OWASP LLM Top 10 (2026 and 2025), OWASP Agentic Top 10 (2026), OWASP ML Top 10, OWASP AI Exchange, MITRE ATLAS, NIST AI RMF, NIST AI 600-1, ISO/IEC 42001 Annex A and the EU AI Act, with a link to each item's page where the framework publishes one. A control's `techniques` are the catalog's own links to ATLAS techniques that ATLAS lists no mitigation for; `outside` lists the techniques an attacker carries out on their own systems |
 | `data/risks.json` | The canonical risks: MIT entries grouped by sub-domain, with the OWASP and NIST AI 600-1 items that name each one |
 | `data/risk-controls.json` | Each MIT entry (by `Ev_ID`) mapped to 2-5 controls, most relevant first |
 | `data/control-text.json` | The technical control requirements for each risk and each control |
@@ -29,17 +29,19 @@ docker compose run --rm tools python scripts/convert.py data/raw/mit-ai-risk.xls
 
 # 3. rebuild the control catalog after editing scripts/controls_catalog.py
 #    (for a new ATLAS release, first save it from https://github.com/mitre-atlas/atlas-data/tree/main/dist/v6
-#    as data/raw/atlas.yaml and run scripts/atlas.py; the catalog takes its ATLAS mitigation names from the result)
+#    as data/raw/atlas.yaml and run scripts/atlas.py; the catalog takes its ATLAS mitigation names from the result.
+#    The build fails unless every ATLAS technique is reached by a control or listed in OUTSIDE)
 docker compose run --rm tools python scripts/atlas.py
 docker compose run --rm tools python scripts/controls_catalog.py
 
-# 4. map risks to controls (cached per batch in data/mapping-cache/)
+# 4. map risks to controls (cached per batch in data/mapping-cache/; a changed catalog remaps every risk)
 python3 -I scripts/map_controls.py
 
 # 5. group the entries into canonical risks (cached per sub-domain in data/aggregate-cache/)
 python3 -I scripts/aggregate_risks.py
 
-# 6. update the technical control text (cached per batch in data/control-text-cache/)
+# 6. update the technical control text (cached per batch in data/control-text-cache/;
+#    a control that already has text keeps it)
 python3 -I scripts/control_text.py
 
 # 7. preview at http://localhost:8087
