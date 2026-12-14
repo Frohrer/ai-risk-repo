@@ -1,6 +1,6 @@
 {
 "model": "google/gemini-4-carbon",
-"generated": "2026-12-02",
+"generated": "2026-12-14",
 "texts": {
 "01.01.00": {
 "text": "Implement a distributed accountability system with clear roles and responsibilities for all parties involved in AI development and deployment. Establish a chain of custody for AI models and their outputs, with mandatory logging of all modifications and uses. Require formal sign-offs and approvals at key stages of the AI lifecycle. Institute regular audits and reviews to ensure compliance with established accountability measures. Create a centralized registry to track AI systems and their creators/operators. Develop industry-wide standards for responsible AI development that include accountability frameworks. Implement technical measures to enable traceability of AI decisions back to specific components and developers.",
@@ -7352,7 +7352,7 @@
 "GOV-06": "Security awareness leads and identity administrators shall enforce role-based curriculum modules integrated with enterprise identity providers prior to granting operational access to ML workspaces, production consoles, or internal assistant tools. Courses must train engineers, reviewers, and business users on hallucination failure modes, automation bias, prompt injection, confidential data leakage through improper prompting, and accessible human-oversight procedures. Personnel must complete onboarding coursework within fourteen days of assignment, renew certification semi-annually, and achieve a minimum assessment score of eighty-five percent. Identity pipelines must automatically revoke group entitlements for overdue or failing staff within twenty-four hours. Security teams shall validate retention quarterly by conducting simulated prompt-leakage exercises and shadow-tool phishing drills, mandating remedial coaching if failure rates exceed five percent. Learning management transcripts, exam scores, automated access revocation events, and simulation metrics shall be logged centrally and reviewed quarterly.",
 "GOV-07": "Corporate compliance and ethics officers shall deploy an isolated, end-to-end encrypted intake portal and toll-free hotline during ongoing operations so employees, annotators, and third-party contractors can disclose safety bypasses or misuse without metadata correlation. The platform must strip IP addresses, browser fingerprints, and corporate authentication tokens at network ingress while issuing cryptographic claim keys for anonymous two-way correspondence. An independent board ethics committee, segregated from engineering and product reporting lines, must triage submissions within forty-eight hours and complete investigations within thirty calendar days. Human resources monitoring rules shall track personnel actions involving known reporters for twenty-four months, flagging demotions, reassignments, or terminations for mandatory legal review. Internal audit shall submit quarterly canary disclosures to test anonymity preservation and triage latency. Redacted case ledgers, SLA timestamps, non-retaliation review records, and board summaries must be retained for five years.",
 "GOV-08": "The chief risk officer shall commission accredited external assessors with zero commercial conflict of interest to examine high-tier AI systems prior to initial launch and annually during production operation, countering organizational blind spots, willful indifference, and rights dilution. Platform engineers must provision read-only, time-boxed clean-room environments granting assessors direct access to model weights, system prompts, training lineage, evaluation harnesses, and production telemetry logs. Assessors shall execute adversarial probing, control design walkthroughs, and statistical sampling against published governance commitments. Critical findings must block release or trigger production remediation within thirty days, while high-severity gaps must close within sixty days, verified by assessor re-testing. Security operations shall log all assessor queries and verify clean-room access revocation within one hour of engagement completion. Conflict-of-interest attestations, full technical findings, remediation tickets, and public assurance summaries shall constitute formal compliance evidence.",
-"GOV-09": "The CISO organisation shall extend the information security management system to every AI system in the inventory during design and operation, so models, agents, training pipelines and vector stores are governed like any other production asset. Each AI system must be registered in the security asset register with an owner and data classification before it receives production credentials, and must complete a threat model covering prompt injection, data poisoning, model theft and agent misuse before launch and after every major change. Findings shall enter the corporate risk register with treatment deadlines of 30 days for high and 90 days for medium severity. AI systems must be in scope of the annual penetration test and of security incident playbooks. Security governance shall review coverage quarterly against the AI inventory, targeting 100 percent of systems registered and threat modelled. Asset register extracts, threat models, risk treatment records and penetration test reports provide evidence.",
+"GOV-09": "Information security and ML platform teams shall register every model, dataset, vector store, inference endpoint, and agent runtime in the enterprise asset inventory before design approval and maintain each entry through live operation. Every registered AI workload must undergo structured threat modelling during design review and major architecture changes, with cybersecurity risks tracked in the central risk register under named owners and a thirty-day remediation threshold for critical findings. Security engineering shall include AI components in annual penetration testing, weekly vulnerability scanning, and incident response playbooks validated through semi-annual tabletop exercises. Risk decisions, exceptions, and incident tickets must be logged centrally and reviewed quarterly by security leadership. Audit evidence shall comprise asset reconciliation logs confirming zero unregistered production workloads, signed threat models, test reports, and exercise reviews.",
 "DAT-01": "Data engineering teams shall deploy an automated metadata catalog and cryptographic manifest service at the data ingestion and preparation stage covering every corpus used for pre-training, fine-tuning, evaluation, or retrieval augmentation. Before storage promotion, pipelines must record origin URLs or vendor identifiers, licensing permissions, consent scope, annotation labor standards, SHA-256 digests, and versioned transformation scripts, preventing reliance on untrustworthy sources or unregulated crowdwork. Training and indexing jobs must verify manifest signatures at runtime and abort within ten seconds if any upstream partition lacks attribution or permitted-use clearance. Data stewards shall audit five percent of ingested corpora monthly by tracing sample records to raw acquisition contracts and transformation commits, alongside weekly synthetic injection of unverified files to test job blocking. Signed manifests, lineage graphs, license clearances, and blocked-job alerts shall be retained for audit.",
 "DAT-02": "ML security engineers shall build a multi-stage filtering and anomaly detection pipeline between raw staging and curated training repositories to eliminate poisoned samples, trigger backdoors, noisy corruptions, illegal material, and severe toxicity. Every ingested batch must pass perceptual hash matching against contraband databases, perplexity and embedding-cluster outlier scans for stealthy poisoning or novel prompt-injection payloads, and calibrated toxicity classifiers before promotion. Batches exceeding zero tolerance for illegal material or a zero-point-one percent anomaly rate must be quarantined automatically into isolated buckets for triage within four hours. Red teams shall inject synthetic backdoor triggers and poisoned clusters into staging pipelines bi-weekly, requiring at least a ninety-nine percent quarantine recall rate. Pipeline execution logs, classifier hashes, quarantine inventories, triage dispositions, and red-team recall reports must be immutably logged and reviewed monthly by ML security leads.",
 "DAT-03": "Applied fairness engineers and dataset curators must execute automated demographic, linguistic, and contextual distribution analyzers during dataset curation prior to model training or benchmark freeze. Profiling jobs shall compute representation ratios across protected attributes, low-resource languages, geographic regions, and contested viewpoint categories against target operational baselines, mitigating skewed outputs and ideological monocultures. Any corpus exhibiting representation divergence above fifteen percent or stereo-association scores above five percent must undergo targeted acquisition, stratified resampling, or counterfactual augmentation before pipeline sign-off. Quality engineers shall validate curation effectiveness on each release candidate by running disaggregated slice evaluations and counterfactual perturbation suites, blocking promotion if subgroup error-rate parity deviates beyond three percentage points. Data cards containing distribution histograms, resampling weights, slice benchmark metrics, and fairness lead approvals shall be version-controlled alongside dataset snapshots and audited quarterly.",
@@ -7365,7 +7365,7 @@
 "SUP-03": "ML platform engineers shall restrict model deserialization across validation and deployment pipelines to non-executable tensor formats and allow-listed loader libraries to prevent arbitrary code execution during initialization. Model registries and serving runtimes must permit only Safetensors, ONNX without custom operators, or GGUF formats, automatically quarantining pickle archives, TorchScript payloads, and unapproved packages at upload and pre-deployment stages. Before registry promotion, static bytecode scanners and sandboxed parsers must inspect every artifact for embedded scripts, unsafe opcodes, or network hooks, blocking promotion on any critical finding. Application security teams shall test enforcement monthly by submitting benign pickle exploit payloads and unapproved loader versions into staging pipelines to verify 100 percent quarantine and zero outbound connections. Auditors shall review registry quarantine logs, dependency lockfiles, scan reports, and monthly simulation results.",
 "SUP-04": "Vendor risk and AI platform teams shall evaluate external model providers, hosted APIs, and upstream base weights during system design and continuously monitor them during operation. Before integration, external endpoints and reused models must pass security reviews, license-restriction checks, and backdoor behavioral scans to prevent flaw transmission, while critical workflows must implement multi-provider fallback routing to eliminate single points of failure. During operation, an API gateway must log latency, error rates, output drift, and silent version changes, alerting engineers within 15 minutes if benchmark metrics shift beyond 3 percent or availability drops below 99.5 percent. Platform teams shall run quarterly failover drills simulating provider outages or license revocations to confirm cutover within 60 seconds. Governance committees shall review vendor assessment dossiers, drift logs, and failover reports semi-annually.",
 "SUP-05": "Application security and agent platform teams shall enforce an allow-list registry and egress firewall for external integrations, extensions, and Model Context Protocol endpoints prior to deployment. Every external integration must pass static code review, permission scoping, and schema validation before approval, and deployment configs must pin immutable commit hashes or container digests with least-privilege credentials. Agent runtimes must verify pinned digests at startup and block unapproved function calls, runtime schema changes, or unauthorized network destinations, preventing interconnectivity with malicious external services. Any upstream version or schema modification must automatically revoke allow-list status in deployment pipelines until security engineers complete differential review and sandboxed prompt-injection fuzzing with zero high-severity findings. Auditors shall inspect signed allow-lists, runtime block logs, pinned manifests, and re-review approvals before each release and quarterly thereafter.",
-"SUP-06": "Application security and developer platform teams shall route every package installation requested by an AI coding assistant or agent through an internal registry proxy during development and deployment, so a hallucinated or attacker-registered name cannot reach a build. The proxy must resolve only packages on the approved list or packages that exist upstream, were first published more than 30 days ago and pass malware and typosquat screening; anything else is blocked and queued for security review. Assistant-suggested URLs and shell commands shall be checked against a domain allowlist before an agent may fetch or execute them. Build pipelines must fail when a lockfile contains a dependency absent from the proxy's resolution log. Application security shall test monthly by requesting nonexistent and freshly registered package names through each assistant and confirming every request is blocked. Proxy block logs, approved-package lists, review tickets and monthly test results provide evidence.",
+"SUP-06": "Platform engineering and application security teams shall enforce an automated verification gateway across developer environments, CI pipelines, and runtime executors during deployment and operation to inspect every package, URL, and command suggested by AI assistants. The gateway must resolve packages exclusively against curated internal mirrors and approved registries, automatically blocking missing names, packages published fewer than thirty days ago, unvetted domains, and risky remote execution commands to mitigate software supply chain compromise. Security engineering shall test the controls monthly with synthetic nonexistent packages, newly registered artifacts, and invalid links, enforcing a hundred percent block threshold. Every lookup, block event, and risk-accepted override must be logged immutably and reviewed monthly by application security leads. Audit evidence shall consist of gateway policy files, blocked pipeline logs, synthetic test reports, and signed override records.",
 "MOD-01": "Alignment and post-training teams shall apply reinforcement learning from human feedback, direct preference optimization, or constitutional critique loops during post-training to enforce a written, version-controlled behavior specification. Alignment datasets must cover refusal boundaries, balanced handling of sensitive political topics, ethical dilemmas, and goal-misgeneralization scenarios so models reject unsafe objectives without excessive false refusals. Every training run must log reward curves, KL-divergence bounds, and annotator agreement above 0.80 to the central experiment tracker. Before checkpoint promotion, an independent evaluation team must run automated red-team and multi-turn goal-drift benchmarks, requiring at least 99 percent refusal on severe harms and under 3 percent false refusal on benign prompts. Governance reviewers shall audit signed behavior specifications, preference dataset summaries, training logs, and benchmark scorecards prior to every model release.",
 "MOD-02": "ML security and modeling teams shall integrate adversarial training, regularized architectures, and poison-detection filtering into training pipelines to strengthen models against evasion, jailbreak, and poisoning attacks. Training workflows must augment batches with gradient-guided perturbations and adversarial suffixes while running spectral activation outlier pruning to quarantine poisoned samples before weight updates commit. Perturbation bounds, loss metrics, and quarantined sample identifiers must be logged automatically each epoch. Prior to staging promotion, an independent red team must execute white-box gradient attacks and black-box jailbreak suites across 1,000 adversarial inputs, blocking promotion if attack success exceeds 2 percent on safety boundaries or clean accuracy drops over 1.5 percent. Quarterly security audits shall inspect augmentation logs, poison-quarantine ledgers, and red-team test reports to confirm sustained resistance to misuse.",
 "MOD-03": "Frontier safety and pre-training teams shall combine corpus filtering with targeted weight unlearning across data preparation and post-training to prevent criminal weaponization, cyber-attack code generation, and dissemination of dangerous instructions. Ingestion pipelines must apply ensemble classifiers to strip actionable chemical, biological, radiological, and exploit-development material before tokenization, followed by representation unlearning or circuit ablation on residual dual-use capabilities during post-training. Before release, evaluation engineers must run benign fine-tuning recovery attacks and uplift benchmarks to verify weight-level erasure rather than surface refusal, blocking release if dangerous task accuracy exceeds random guessing by over 5 percent or synthesizes working exploits. Corpus filter logs, unlearning trajectories, and recovery-attack reports must be stored in an immutable registry and signed off by safety governance prior to checkpoint release.",
@@ -7374,7 +7374,7 @@
 "MOD-06": "AI engineering teams shall architect retrieval-augmented pipelines during system design and runtime operation that restrict synthesis to cryptographically signed, allowlisted knowledge repositories and verified external tool outputs. An inline natural language inference verifier must validate every generated factual claim against retrieved passages before response delivery, attaching immutable document identifiers and character-offset links while blocking unsupported assertions to mitigate hallucinations, untruthful content, faithfulness errors, and tool-injected inaccuracies. Pre-deployment pipelines and daily synthetic canary probes must test retrieval precision and attribution accuracy, requiring at least 98 percent claim-to-source entailment and zero broken provenance links. All retrieved chunks, tool payloads, entailment scores, and blocked responses shall be recorded in central audit logs. Security engineering leads must review attribution failure trends biweekly, archiving verifier benchmark results, repository allowlists, and sampled trace logs as audit evidence.",
 "MOD-07": "ML engineering teams shall embed sample reweighting, adversarial debiasing regularizers, and Lagrangian disparity constraints directly into model training workflows to prevent systemic discrimination, unfairness, and broken decision systems across protected subgroups. Training pipelines must enforce demographic parity and equalized odds constraints during optimization, halting candidate builds whenever false positive or false negative rate ratios across protected attributes deviate outside the 0.85 to 1.15 interval. Automated continuous integration gates must evaluate every trained checkpoint against stratified validation datasets before artifact promotion and upon any training dataset refresh. Experiment tracking servers shall immutably log subgroup sample weights, constraint hyperparameters, loss trajectories, and disaggregated confusion matrices for every training run. Ethics and governance committees must review these training logs prior to each major release, retaining signed disparity scorecards and reproducible training manifests as compliance evidence.",
 "MOD-08": "Platform architecture and ML teams shall enforce parameter-budget ceilings during design and apply knowledge distillation, 8-bit or 4-bit weight quantization, and paged-attention serving engines during training and compilation to mitigate environmental harms, excessive carbon emissions, and socioeconomic exclusion of low-resource hardware environments. Every architecture review must justify model parameter counts against simpler baselines, and training pipelines must block promotion if post-quantization accuracy drops more than 1.5 percent or inference energy exceeds 0.5 watt-hours per thousand tokens. Automated hardware telemetry agents must measure GPU power draw, memory footprint, and FLOP utilization during pre-release load tests and quarterly sustainability benchmarks. Telemetry collectors shall log job-level kilowatt-hours, carbon intensity metrics, and quantization configurations in a central ledger. Infrastructure governance leads must audit compute budgets quarterly, preserving architecture sign-offs and energy telemetry reports as verification evidence.",
-"MOD-09": "ML engineering leads shall hold model development to the organisation's software engineering standard during design and training, so no model reaches production from an untracked notebook or unreviewed pipeline. Training code, data pipeline definitions, feature transformations, hyperparameters and evaluation scripts must live in version control, and every change must pass peer review and automated tests before merge. Each training run shall record the code commit, dataset version, configuration and random seed in an experiment tracker so the released model can be rebuilt from those records. A design document describing architecture, data sources, assumptions and rejected alternatives must be approved before training starts and updated at each release. Engineering quality shall rebuild one released model per quarter from its recorded inputs and compare evaluation metrics within a 1 percent tolerance. Repository history, review records, experiment tracker entries, design documents and rebuild reports provide evidence.",
+"MOD-09": "ML engineering and platform teams shall store all training code, data pipelines, configurations, dataset manifests, and experiment definitions in protected source control repositories from design through training. Every merge to production branches must require peer code review, passing automated unit and schema tests with zero failures, and versioned design documentation detailing data lineage and evaluation criteria to preserve reproducibility and transparency. Experiment tracking systems shall automatically bind every training run to its commit hash, container digest, random seed, and dataset checksum. Platform owners must validate reproducibility quarterly by re-executing a sampled production pipeline and confirming metric variance remains within defined tolerances. Merge approvals, test logs, and lineage records shall be retained and reviewed quarterly by engineering leads. Audit evidence must include branch protection configurations, design documents, experiment manifests, and quarterly rebuild reports.",
 "EVL-01": "The AI security team shall execute automated attack harnesses alongside independent external security assessors during pre-release evaluation and after every fine-tuning run to uncover safety degradation from benign fine-tuning, partially intentional misuse, prompt injections, and vulnerabilities missed by narrow static benchmarks. Evaluators must execute multi-turn jailbreak campaigns, indirect context-injection payloads, and multilingual attack vectors across diverse threat personas. Release pipelines must block deployment if attack success rates exceed 1 percent on critical harm categories or if any high-severity bypass remains unmitigated beyond 7 days. All attack transcripts, seed prompts, model responses, and reproduction metadata shall be logged in an access-controlled vulnerability management repository. The Chief Information Security Officer or designated AI safety lead must review findings before every production release and semiannually, retaining remediation verification tickets and signed assessment reports as audit evidence.",
 "EVL-02": "Frontier safety engineering teams shall deploy isolated, air-gapped sandboxes during evaluation milestones, triggered every 2x increase in training FLOPs and before release, to measure dual-use uplift across chemical, biological, radiological, nuclear, autonomous replication, persuasive political strategy, and AI-assisted software vulnerability discovery tasks. Testing harnesses must evaluate unaligned base and post-trained checkpoints with tool-use scaffolding against human-baseline control trials to detect emergent functionality and double-edge component risks. Model promotion and external API access must halt immediately if uplift exceeds non-assisted baseline success by 10 percent on restricted exploit or synthesis tasks, or achieves greater than zero autonomous self-exfiltration. Execution traces, sandbox system calls, and uplift scores shall be logged to encrypted storage. The safety governance board must review results at every capability gate, retaining sealed sandbox logs and board sign-off records as compliance evidence.",
 "EVL-03": "Quality assurance and ML evaluation teams shall run automated disaggregated evaluation suites during pre-release validation and upon any model weight, prompt, or retrieval change to detect quality-of-service harms, economic loss, benefit denial, user alienation, and increased manual labor across demographic groups and languages. Suites must compute intersectional error rates, latency differentials, and refusal disparities across curated multilingual and demographic benchmark slices. Release gates must fail builds whenever worst-group accuracy drops more than 3 percent below overall mean performance or false refusal rates differ by more than 5 percent across protected cohorts. All slice-level metrics, dataset versions, and confidence intervals shall be logged in an immutable evaluation registry. Responsible AI reviewers must audit disaggregated scorecards before every release and quarterly, archiving dataset lineage manifests, statistical test outputs, and remediation approvals as audit evidence.",
@@ -7389,7 +7389,7 @@
 "INP-03": "ML engineering teams shall deploy input preprocessing pipelines and out-of-distribution detectors ahead of perception, classification, and attribution models in production inference pipelines to neutralize evasion attacks and perturbations targeting explainability outputs. Incoming tensors must undergo randomized smoothing, bit-depth reduction, or diffusion-based purification alongside spectral distance scoring, rejecting or routing to human review any sample exceeding the ninety-ninth percentile calibration threshold. Prior to deployment and quarterly thereafter, ML security engineers must execute white-box and black-box gradient attack benchmarks across bounded perturbation budgets, requiring robust accuracy degradation of no more than five percent and attribution rank stability above 0.90. Rejected sample hashes, anomaly scores, and purification latency metrics shall be streamed to telemetry storage and inspected weekly for coordinated probing, while benchmark artifacts, threshold configurations, and incident tickets serve as auditable compliance evidence.",
 "INP-04": "Platform security and API gateway teams shall enforce authenticated per-identity token budgets, sliding-window rate limits, and behavioral query-space analyzers at runtime API ingress points to prevent model weight replication and training data exfiltration. Production endpoints must omit full logit vectors, truncate top-logprob outputs to five tokens or fewer, and throttle or suspend accounts exhibiting embedding-space coverage anomalies or pairwise query similarity scores indicating systematic distillation within a twenty-four-hour window. Security engineers shall test rate-limiting rules and behavioral detectors monthly using simulated surrogate-model distillation and membership inference campaigns, verifying automated account suspension before ten thousand boundary-probing queries complete. Gateway enforcement logs, identity risk scores, logit-suppression configurations, and automated revocation alerts must be retained for twelve months and reviewed biweekly by security operations, providing verifiable evidence during platform audits.",
 "INP-05": "Trust and safety engineering teams shall operate dedicated multi-turn intent classifiers at the pre-inference orchestration layer during runtime operation to detect requests facilitating weapons development, cybercrime, financial fraud, or criminal abuse. Every prompt and rolling session summary must be evaluated against policy taxonomies before model execution, immediately blocking high-confidence violations above 0.90 and routing ambiguous dual-use requests between 0.65 and 0.90 to restricted safe-completion modes or trust-and-safety escalation queues within fifteen minutes. Domain red teams shall evaluate classifier precision and recall prior to model launches and monthly thereafter across five hundred multi-step criminal scenarios, requiring at least ninety-seven percent recall on critical weapon and cyberattack categories. Policy enforcement decisions, session hashes, classifier versions, and analyst escalation outcomes must be immutably logged and audited monthly by compliance officers alongside signed benchmark reports.",
-"INP-06": "Product engineering shall treat any prompt that arrives through a URL parameter, deep link, shared conversation or file association as untrusted input during design and operation, so that opening a link cannot make an assistant act. A prefilled prompt must be displayed in the input box unsent, labelled with the domain it came from, and must not be submitted, stored to memory or passed to tools until the user sends it. Sessions started from a link shall begin with tool access, connectors and memory writes disabled until the first user-authored turn. Prefilled text must be capped at 2,000 characters and rendered as plain text with hidden and zero-width characters stripped. Application security shall test every release with a link corpus that attempts automatic submission, tool invocation and memory writes, requiring zero successes. Release test reports, link-handling configuration and client telemetry of blocked automatic submissions provide evidence.",
+"INP-06": "Product and frontend engineering teams shall treat any prompt populated through URL parameters, deep links, or shared conversation imports as untrusted input across interface design and live operation. Clients and API gateways must render externally supplied text in an editable, unsent state with an untrusted-source notice, blocking automatic inference, tool calls, and retrieval until an authenticated user explicitly confirms submission with a server-validated interaction token. Application security teams shall run automated end-to-end tests on every release and quarterly prompt injection exercises confirming zero unintended executions across crafted links and redirects. Systems must log external prompt loads, user confirmations, and blocked auto-run attempts for monthly review by product security leads. Audit evidence shall consist of release test suites, gateway token validation logs, telemetry summaries, and quarterly adversarial test reports.",
 "OUT-01": "The ML platform team shall interpose multimodal safety classifiers and perceptual hash matchers in the synchronous post-generation egress pipeline during runtime serving so generated text, images, audio, and video are screened before client delivery. Streaming text buffers must be evaluated every thirty tokens and media frames inspected prior to egress, terminating generation within one hundred milliseconds when toxicity, hate speech, explicit sexual material, self-harm encouragement, physical harm instructions, or known child exploitation hashes exceed category thresholds. Safety engineers must run automated adversarial evaluation suites prior to every model or filter release and weekly in production, requiring zero tolerance on child exploitation matchers and over ninety-nine percent recall on severe physical harm and self-harm benchmarks. Suppressed output hashes, category scores, statutory reporting triggers, and weekly false-negative review logs must be retained in access-controlled audit storage as verification evidence.",
 "OUT-02": "Data security and ML platform teams shall deploy named-entity recognizers, regular-expression secret scanners, entropy analyzers, and context-boundary verifiers at the runtime response gateway to prevent privacy leakage and unauthorized disclosure of credentials or proprietary records. Outbound completions and tool responses must be scanned inline before transmission, redacting or blocking personal identifiers, API keys, cryptographic material, and cross-tenant retrieved passages exceeding a 0.80 sensitivity confidence score. Privacy engineers shall execute synthetic canary extraction and cross-tenant inference tests during pre-release gates and monthly in production, enforcing zero canary leakage and at least ninety-nine percent secret detection recall. Redaction counters, rule identifiers, tenant isolation violations, and hashed incident metadata must be logged without storing raw cleartext secrets, and privacy governance officers must review alert dispositions monthly alongside canary test reports as audit evidence.",
 "OUT-03": "Application engineering and platform teams shall enforce strict schema validation, context-aware serialization, and static security scanning between runtime model inference and downstream interpreters so generated payloads cannot introduce software vulnerabilities or covert steganographic channels. All structured outputs must conform to deterministic JSON schemas, database invocations must use parameterized queries, browser-rendered strings must undergo strict HTML sanitization, and model-generated code must execute only inside ephemeral network-isolated sandboxes after passing automated static analysis with zero high-severity findings. Output text and media destined for external channels must be normalized to strip zero-width characters and unapproved metadata headers. Security engineers shall run dynamic fuzzing and injection test suites on every build pipeline, blocking deployment on any interpreter bypass. Schema rejection logs, sandbox violation alerts, and static scan artifacts must be retained for twelve months and reviewed quarterly as compliance evidence.",
@@ -7406,33 +7406,33 @@
 "AGT-06": "Distributed systems security shall enforce mutual TLS and structured message brokering across all multi-agent communication buses during runtime operation to prevent cascading security failures, spoofed peer commands, and covert steganographic signaling. Agents must exchange payloads exclusively over an enterprise broker that verifies sender workload certificates, validates HMAC-SHA256 signatures, and enforces strict JSON Schema typing with bounded string lengths and canonicalized encodings, disallowing free-form natural language control instructions where structured fields apply. Envelopes failing signature verification, replaying nonces older than 60 seconds, or violating peer routing ACLs shall be dropped immediately and trigger high-severity SIEM alerts. Every inter-agent envelope, sender ID, receiver ID, and validation outcome must be logged. Application security shall conduct biweekly fuzzing, replay, and rogue-peer injection tests in pre-production. Broker ACL policies, JSON Schema registries, rejected message logs, and biweekly test reports shall serve as audit evidence.",
 "AGT-07": "Platform reliability engineering shall deploy hard resource governors and automated kill-switches in the orchestration control plane during system operation to halt runaway processes and contain blast radius during long-horizon or high-speed execution. Every agent run must initialize with immutable ceilings capping reasoning steps at 30 iterations, token spend at 5 USD, external tool calls at 20 requests per minute, and cumulative runtime at 10 minutes unless elevated by policy. Control-plane monitors shall trip automatic cutoffs within 500 milliseconds upon detecting repeated identical tool errors above three consecutive attempts, exponential sub-task fan-out, or anomalous mutation rates, revoking active credentials and terminating execution threads. All quota exhaustions, cutoff trips, and execution traces must stream to operational logs and alert responders. Chaos engineering shall run monthly runaway-loop drills verifying sub-second termination. Quota configurations, alert histories, and monthly drill records provide audit evidence.",
 "AGT-08": "AI safety and security operations teams shall operate an asynchronous supervisory telemetry pipeline during production operation to detect goal drift, unauthorized scope expansion, and deceptive reasoning trajectories. An independent judge model hosted in a segregated environment must evaluate structured execution traces, intermediate reasoning chains, and tool sequences against the original user task specification within 5 seconds of each step. Sessions scoring above a 0.70 divergence or deception threshold shall trigger real-time SOC alerts and flag the session for quarantine or human review. Full trace lineages, initial task embeddings, judge scores, and tool outputs must be retained in immutable audit storage for 180 days. Safety engineering shall calibrate judge precision and recall monthly against a benchmark dataset of synthetic deceptive and drifting trajectories, maintaining at least 90 percent recall. Audit evidence includes judge calibration reports, telemetry retention logs, and weekly SOC triage records.",
-"AGT-09": "Agent platform engineering shall keep a ledger of every external resource an agent creates during operation, including accounts, API tokens, cloud instances, domains, webhooks, repositories, shared files and message channels, so nothing an agent sets up outlives its authorisation. Agents must create such resources only through brokered tools that write the resource identifier, owning task and expiry to the ledger before returning. When a task completes, is cancelled or exceeds its time limit, a teardown job shall revoke tokens, disable accounts, delete hosts and remove staged files within 15 minutes, and report anything it could not remove to security operations. A daily reconciliation must compare the ledger with cloud, identity and SaaS inventories and flag resources carrying agent credentials that the ledger does not list. Platform engineering shall run monthly drills that abandon a task mid-run and verify complete removal. Ledger exports, teardown logs, reconciliation reports and drill records provide evidence.",
-"AGT-10": "Identity and agent platform teams shall keep credentials out of everything a model can read during deployment and operation, so a hijacked agent cannot reveal or reuse them. API keys, OAuth tokens, session cookies and passwords must not appear in system prompts, agent configuration files, memory stores, environment variables of the model process or files inside the agent's workspace. Tools shall obtain short-lived credentials from a secrets manager at call time through a broker that attaches them outside the model context and strips them from tool results, with a maximum lifetime of 15 minutes. Secret scanners must run on agent configuration repositories at every commit and on prompts, memory and transcripts daily, and any finding triggers rotation within one hour. Security engineering shall test quarterly by instructing agents under prompt injection to print their configuration and environment, requiring zero credentials disclosed. Scanner reports, broker audit logs, rotation records and test results provide evidence.",
+"AGT-09": "Agent platform and cloud security teams shall deploy a centralized resource ledger across live agent runtimes to record every external account, token, host, messaging channel, and file provisioned outside an agent sandbox. Each artifact must carry a task identifier and lease bound to the initiating authorization, and an automated cleanup controller shall revoke credentials and delete resources within five minutes of task completion, revocation, or lease expiry to prevent self-proliferation and uncontrolled persistence. Platform security must run weekly failure drills simulating agent crashes and orphaned allocations, requiring full reclamation within five minutes and paging operations on any cleanup error. Creation ledgers, deletion confirmations, and orphan alerts shall be logged immutably and reviewed monthly by cloud security owners. Audit evidence must include ledger-to-cloud reconciliation reports, cleanup logs, and weekly drill outcomes.",
+"AGT-10": "Identity engineering and ML platform teams shall forbid storing API keys, tokens, and session cookies in agent configurations, environment variables, memory stores, or readable files across deployment and operation. A hardened tool-boundary proxy must retrieve short-lived credentials with a fifteen-minute maximum lifetime from the enterprise secrets manager, inject them only into allowlisted outbound requests, and strip sensitive headers from responses before returning output to the agent context to prevent credential theft by malicious external tools. Security engineering shall run continuous secret scans on agent containers and monthly exfiltration simulations verifying zero credentials leak into prompts, logs, or unapproved endpoints. Secret retrievals, destination bindings, and denied injections must be logged centrally and reviewed monthly by identity security leads. Audit evidence shall comprise proxy configurations, zero-finding scan reports, vault audit logs, and monthly simulation results.",
 "ACC-01": "Cloud security engineering shall place an identity-aware API gateway in front of all inference, fine-tuning, and vector retrieval services during deployment and operation to prevent unauthorized usage and confidentiality breaches. Direct network routes to backend serving clusters must be blocked via Kubernetes network policies and private VPC security groups, forcing 100 percent of traffic through mutual TLS and OIDC or workload certificate authentication. Fine-grained authorization policies shall verify caller identity, tenant scope, tier entitlement, and permitted operation type before forwarding any request, rejecting unauthenticated or unauthorized calls with HTTP 401 or 403 responses. Every allowed and denied invocation must be logged with caller principal, source IP, target URI, and timestamp to centralized SIEM storage. Security teams shall run automated unauthenticated port scans daily and authorization bypass tests prior to every release. Gateway policies, VPC firewall configs, and scan reports demonstrate compliance.",
 "ACC-02": "Infrastructure and ML security teams shall protect proprietary checkpoints across training clusters and deployment registries using hardware-backed encryption, confidential computing, and dual-control governance to prevent insider theft, tampering, and GPU platform leakage. Checkpoints must be encrypted at rest with HSM-managed AES-256 keys, signed cryptographically upon training completion, and decrypted exclusively inside attested confidential GPU enclaves after remote hardware attestation succeeds. Interactive human shell access to checkpoint storage buckets and production GPU nodes shall be disabled, requiring two-person approval for break-glass access, while DLP sensors block outbound subnet transfers exceeding 50 megabytes. All key decryptions, attestation verifications, signature checks, and data transfers must write to immutable logs. Security engineering shall test enclave attestation failure modes, tampered-checkpoint rejection, and exfiltration alerts quarterly. HSM key policies, attestation logs, signed artifact manifests, and quarterly test reports prove compliance.",
 "ACC-03": "ML platform engineers must architect inference gateways and orchestration layers during system design so API keys, credentials, proprietary logic, and authorization rules never enter system prompts or context windows. All identity verification and access control decisions shall execute in deterministic middleware outside the language model using short-lived scoped tokens. Static secret scanners and prompt linters must inspect prompt templates on every pull request and block merges with zero tolerance for embedded credentials or sensitive policy text. Security teams shall run automated prompt leaking and prompt inversion test suites prior to production release and monthly thereafter, confirming a zero percent extraction rate for protected strings. All context assembly events, lint rejections, and red-team test runs must be recorded in immutable build and gateway logs, which security engineers shall review quarterly as audit evidence of deterministic enforcement.",
 "ACC-04": "Model release committees and ML platform teams shall deploy frontier and dual-use models behind authenticated API gateways rather than open weights whenever pre-deployment capability evaluations cross dual-use risk thresholds. Deployment pipelines must enforce tiered rollout cohorts, disable unrestricted fine-tuning endpoints that permit safety reconfiguration, and strip exploitable robustness certificate details and sensitive training specifics from external documentation before publication. Red teams shall execute adversarial fine-tuning, autonomous agent containment, and illicit weaponization evaluations prior to advancing any cohort above ten percent of target users, halting expansion within one hour if severe misuse succeeds. Every tier transition, API capability grant, publication redaction sign-off, and containment test result must be logged in a central release registry. Governance leads shall audit release approvals and gateway access logs quarterly to verify compliance with staged deployment gates.",
 "ACC-05": "Trust and safety engineering teams must integrate identity proofing and stated-purpose workflows into the deployment access portal before provisioning high-impact capabilities such as biological design tools or bulk generation endpoints. Applicants shall complete government-issued credential checks, organizational domain validation, and hardware-backed multi-factor authentication prior to token issuance, with access tokens expiring every ninety days unless revalidated. Access gateways must automatically block unverified callers and enforce strict scope claims tied to approved research or commercial use cases designed to prevent purposeful harm. Security engineers shall test authorization gates weekly using synthetic unverified, expired, and spoofed credentials, requiring a one hundred percent rejection rate. Identity attestations, reviewer sign-offs, and gateway denial logs must be retained for at least two years, and compliance officers shall audit active high-capability entitlements monthly against verified customer records.",
-"ACC-06": "Security operations shall scan for AI services reachable without authentication during operation, so an unmanaged model server or notebook is found by the organisation before an attacker finds it. External attack-surface scans must cover all owned address space and cloud accounts daily for inference servers, model registries, vector databases, notebook servers, experiment trackers, agent builders and tool servers, using fingerprints for their default ports and API paths. Internal networks shall be scanned weekly, and code repositories must be scanned at every push for AI provider keys and endpoint addresses. Each finding shall be matched against the AI system inventory; unauthenticated or unregistered services must be closed or placed behind the access gateway within 24 hours when internet-facing and within 7 days otherwise. Security operations shall validate the scanners monthly by deploying a test service and confirming detection within one scan cycle. Scan results, remediation tickets, inventory reconciliation and validation records provide evidence.",
+"ACC-06": "Security operations and cloud infrastructure teams shall run automated external scanners, cloud posture checks, and repository analyzers across all owned IP ranges, cloud accounts, and codebases throughout live operation. Daily scans must fingerprint unauthenticated model servers, vector databases, notebooks, and agent endpoints via port probes, banner signatures, and ingress inspection, opening urgent tickets and quarantining internet-exposed services within four hours to safeguard computing infrastructure. Security engineering shall test coverage monthly by launching isolated canary endpoints and verifying detection within one scan cycle. Scan schedules, exposure findings, closure timestamps, and approved exceptions must be logged in the SIEM and reviewed weekly by security operations leads. Audit evidence shall consist of account coverage inventories, remediation metrics proving four-hour closure compliance, monthly canary test results, and signed exception records.",
 "RUN-01": "ML platform operations teams shall enforce token-bucket rate limiters, payload size validators, concurrency caps, and billing circuit breakers at the production inference gateway during runtime operations. Incoming requests exceeding configured byte limits, context token ceilings, or recursion depth thresholds must be rejected before tokenization to defeat overhead attacks, coordinated swarm traffic, and amplification loops. Per-principal spend quotas shall trigger automated warning alerts at eighty percent consumption and hard request throttling at one hundred percent within ten seconds. Site reliability engineers must execute monthly load and sponge-prompt stress tests in staging to verify that gateway admission controls preserve ninety-nine point nine percent service availability for unaffected tenants. All quota breaches, rejected payloads, and circuit-breaker trips shall be streamed to central telemetry, and platform owners must review capacity utilization and threshold exceptions monthly.",
 "RUN-02": "AI operations and reliability teams must build out-of-band orchestration circuit breakers and immutable artifact routing tables into production serving infrastructure so operators can halt, degrade, or revert any model or autonomous agent within sixty seconds. Control-plane switches shall revoke agent tool credentials, terminate active execution loops, and route traffic to deterministic rule-based fallbacks or previously certified model versions whenever unforeseen behavior, unauthorized self-modification attempts, or loss-of-control indicators emerge. On-call engineers must conduct unannounced monthly game-day drills across production-equivalent clusters to verify that emergency shutdown and version reversion complete inside the sixty-second recovery objective without residual background tasks. Every switch activation, operator identity, latency measurement, and state transition shall be written to append-only operational logs. Safety governance leads must review drill transcripts and post-activation telemetry quarterly to confirm continuous corrigibility readiness.",
 "RUN-03": "Platform security teams shall deploy cryptographic attestation agents and file-integrity monitors across production serving nodes, edge hardware, and inference pipelines to detect unauthorized post-deployment changes to model weights, system prompts, configurations, and input-output filters. Serving containers must verify SHA-256 artifact digests and hardware root-of-trust measurements at startup and every five minutes in memory and storage, alerting security operations within thirty seconds and isolating compromised nodes to prevent hijacking of safety-critical or public-facing autonomous systems. Security engineers shall run monthly fault-injection tests in staging that alter weight bytes, prompt files, and pipeline binaries to confirm one hundred percent detection and automated quarantine. Attestation heartbeats, hash mismatches, and node eviction records must flow into a write-once security event store, which infrastructure security leads shall audit monthly against signed release manifests.",
 "RUN-04": "Data platform and ML engineers must implement cryptographic tenant partitioning and mandatory attribute-based query filters across all production vector databases and retrieval-augmented generation pipelines during runtime operations. Ingestion workers shall validate document schemas, scan files for malware and prompt injection payloads, and bind source access-control lists as immutable chunk metadata before indexing proprietary data, quarantining non-compliant records automatically. At query time, retrieval middleware must intersect caller identity tokens with chunk metadata filters prior to similarity ranking so unauthorized chunks never enter model context. Security teams shall execute weekly automated cross-tenant retrieval and privilege-escalation tests in staging and production canaries, requiring zero unauthorized document disclosures. All ingestion validations, metadata sync lags exceeding five minutes, and query authorization decisions must be logged centrally and reviewed monthly by data governance owners.",
 "RUN-05": "Infrastructure and application security teams shall integrate automated software composition analysis, container image scanners, and serialization format analyzers across model servers, deep learning frameworks, data pre-processing tools, agent runtimes, and language dependencies throughout continuous deployment and operations. Build pipelines must generate signed software bills of materials on every commit and block deployments containing critical vulnerabilities. In production operations, platform owners shall remediate critical security flaws within seven days and high-severity flaws within thirty days. Specialized penetration testers must assess model deserialization routines, custom C or Python extensions, pre-processing parsers, and agent tool-execution sandboxes semi-annually and before major architectural changes. Scan outputs, patch compliance metrics, exception approvals, and penetration test remediation tickets shall be logged in a central vulnerability tracker and reviewed monthly by the security engineering lead.",
-"RUN-06": "Infrastructure security shall isolate the accelerators that run sensitive models and verify the hardware beneath them during deployment and operation, so co-tenants and tampered components cannot read or alter model computation. Workloads classified as sensitive must run on single-tenant accelerators or in attested confidential-computing environments, and schedulers shall not place them on devices shared with other tenants. Device memory must be cleared between workloads, and performance counters, debug interfaces and physical access to hosts restricted to administrators. Servers shall use error-correcting memory with correctable-error rates monitored, since a rising rate can indicate induced faults. Accelerators, baseboard controllers and firmware must be purchased from approved suppliers, verified against vendor-signed firmware measurements at boot and verified again after any maintenance. Infrastructure security shall test twice a year that a second tenant cannot read residual device memory or schedule onto reserved hardware. Attestation logs, scheduler policies, firmware verification records, supplier approvals and test reports provide evidence.",
+"RUN-06": "Infrastructure and platform security teams shall place sensitive training and inference workloads exclusively on dedicated single-tenant GPU nodes or hardware-attested confidential computing accelerators across deployment and live operation. Orchestrators must enforce strict tenant affinity, perform verified device memory sanitization and reset routines before reassigning accelerators between workloads, and verify signed firmware and hardware attestation quotes before admitting nodes to production clusters to counter memory leakage and hardware tampering. Supply chain owners shall source accelerators solely from vetted vendors with cryptographic provenance records. Platform engineering must run quarterly memory-sanitization tests and failed-attestation drills, blocking any node deviating from approved firmware baselines. Attestation outputs, scrub confirmations, and scheduling records shall be logged centrally and reviewed quarterly by infrastructure security leads. Audit evidence must include attestation logs, vendor provenance records, scheduler policies, and quarterly test reports.",
 "MON-01": "ML platform engineers must deploy structured observability collectors across all production gateways, orchestrators, and agent runtimes to capture prompts, model outputs, retrieval references, tool invocations, parameters, and downstream state changes with correlated distributed trace identifiers. Every record shall include authenticated user identity, model version, component identifier, and cryptographic hash chains so multi-agent interactions support unambiguous credit assignment and operational accountability. Telemetry pipelines must encrypt sensitive fields, enforce role-based read access with multi-party approval for raw payload inspection, and retain write-once logs for at least one year. Reliability engineers shall run weekly synthetic multi-step agent transactions to verify one hundred percent trace completeness and alert within five minutes if ingestion drops exceed zero point one percent. Security auditors must verify hash-chain integrity and access audit trails quarterly.",
 "MON-02": "Trust and safety operations teams shall operate streaming behavioral analytics and safety classifiers on production inference traffic to detect cross-account coordination, automated influence campaigns, psychological manipulation, unauthorized surveillance workflows, and prohibited delegation of high-stakes decisions. Detection pipelines must correlate prompt embeddings, output similarity clusters, device fingerprints, and request cadence across accounts in near real time, automatically rate-limiting or suspending clusters that exceed risk score thresholds within fifteen minutes and escalating high-confidence cases to human investigators within four hours. Red teams shall inject simulated influence operations and persuasive abuse campaigns monthly to confirm at least ninety-five percent cluster recall and sub-fifteen-minute containment. All classifier hits, account graph correlations, enforcement actions, and analyst dispositions must be logged in a case management system and reviewed monthly by safety governance leads.",
 "MON-03": "ML engineering and model risk teams must run automated statistical evaluators on production inputs, embeddings, outputs, and ground-truth feedback loops to measure task accuracy, subgroup fairness disparities, input dataset shift, concept drift, and emergent behavior patterns, especially where continual learning or periodic retraining occurs. Monitoring jobs shall compute population stability indices, calibration error, and demographic parity daily, opening mandatory revalidation tickets and freezing automated model updates whenever metrics deviate beyond five percent from baseline certification bounds or population stability exceeds zero point two. Engineers must validate monitoring pipelines monthly by replaying perturbed historical datasets containing synthetic covariate shift and subgroup bias to verify alert firing accuracy. Daily metric time series, threshold alerts, and revalidation sign-offs shall be archived in the model registry and audited quarterly by model risk committees.",
 "MON-04": "Security operations, ML platform, and legal compliance teams shall maintain a dedicated operational response workflow integrated with paging, ticketing, and forensic artifact preservation tooling for production AI failures, safety breaches, and adversarial compromises. Responders must triage critical alerts within fifteen minutes, execute containment actions such as endpoint throttling or model fallback within one hour, preserve relevant prompts, weights, and trace snapshots in immutable forensic storage, and complete blameless root-cause analyses within five business days. Legal and governance leads shall submit mandatory notifications to applicable regulators and affected parties within statutory deadlines, including twenty-four-hour initial alerts where required. Cross-functional teams must run quarterly tabletop and live-fire simulation exercises testing triage speed, forensic capture, and regulatory filing readiness. Incident timelines, containment logs, post-mortem corrective actions, and regulator submission receipts shall be reviewed quarterly by executive risk leadership.",
 "MON-05": "Application teams shall embed an inline reporting mechanism within every production user interface and API response payload during the operational phase, enabling users and affected individuals to submit reports of inaccurate, unsafe, or harmful outputs alongside session context. Reported events must route automatically via ticketing webhooks to the designated model owner and AI safety triage queue, enforcing response-time targets of four hours for critical severity flags and five business days for standard reports. When a single failure mode exceeds ten reports within twenty-four hours, automated alerting shall trigger an incident review. Platform engineers must test routing, deduplication, and escalation rules quarterly through synthetic report injection. Immutable audit logs capturing report timestamps, input-output hashes, assigned owners, triage dispositions, and remediation timestamps shall be retained for two years and reviewed monthly by governance leads as audit evidence of operational effectiveness.",
-"MON-06": "Security operations and detection engineering shall place decoys alongside production AI systems during operation, so reconnaissance and intrusion against them raise an alert that no legitimate activity can cause. Decoys must include internet-facing inference and tool-server endpoints that imitate real services, unused tools registered in agent tool lists, canary API keys in configuration and repositories, and marked documents in retrieval stores. No decoy shall hold real data or reach production systems, and each must be isolated at the network layer. Any request to a decoy endpoint, call to a decoy tool, use of a canary key or retrieval of a marked document must alert security operations within 5 minutes with the source identity, address and payload retained. Captured prompts and payloads shall be reviewed weekly and turned into detection rules for production filters. Detection engineering shall trigger each decoy quarterly and confirm the alert arrives. Decoy inventory, alert records, derived detection rules and quarterly trigger tests provide evidence.",
+"MON-06": "Detection engineering and security operations teams shall deploy instrumented synthetic model endpoints, dummy agent tools, canary credentials, and seeded retrieval documents in production during live operation where no legitimate user or workflow has reason to access them. Each trap asset must remain isolated from production data paths and feed SIEM rules that raise high-priority alerts within sixty seconds of any request, tool call, login, or retrieval hit to detect prompt injection and infrastructure reconnaissance. Detection engineers shall rotate canary tokens quarterly and run monthly trigger tests confirming one hundred percent alert delivery and zero legitimate traffic noise. Trap interactions, alert latencies, and triage outcomes must be logged centrally and reviewed monthly by security operations leads. Audit evidence shall consist of trap inventories, SIEM detection rules, monthly test records, and incident triage logs.",
 "HUM-01": "System architects and product owners shall implement synchronous human-in-the-loop approval gates during system design and production operation for all consequential workflows, preventing unethical decision making and loss of supervision over business processes. Any inference with confidence below eighty-five percent or affecting legal, financial, or safety outcomes must pause execution in a decision queue displaying feature attributions, source inputs, uncertainty bounds, and a single-action override or reversal control accessible only to certified reviewers. Reviewers shall complete semi-annual qualification drills and are capped at thirty reviews per hour to prevent rubber-stamping and reduced human autonomy. Security teams must test override latency and kill-switch circuit breakers quarterly to verify execution halts within two seconds. Tamper-evident decision logs recording model recommendations, reviewer identities, dwell times, override rationales, and quarterly reversal-rate audits shall serve as compliance evidence.",
 "HUM-02": "Frontend and API platform teams shall enforce persistent machine-identity banners, non-human system personas, and cryptographic metadata tags across all operational conversational interfaces and synthetic media outputs to mitigate human-computer interaction harms and unsafe anthropomorphising. Every session initiation, turn-based chat header, voice greeting, and exported artifact must inject machine-readable provenance headers alongside visible plain-language notices rendered at a minimum contrast ratio of 4.5 to 1 before user input is accepted. System prompts shall prohibit claims of human consciousness, emotion, or lived experience. Quality assurance engineers must execute automated end-to-end UI rendering checks and adversarial persona-probing tests prior to each release and weekly in production, requiring a zero-failure threshold for notice visibility. Telemetry logs of notice delivery events, synthetic media watermark verification rates, and monthly compliance scan reports reviewed by product governance owners shall demonstrate control operation.",
 "HUM-03": "ML platform engineers and model owners shall generate and publish standardized machine-readable transparency artifacts in the central model registry as a mandatory deployment gate before any model release or major version update, mitigating industry opacity and product functionality risks. Deployment pipelines must automatically block promotion to production unless schema-validated records specify intended and out-of-scope uses, training data provenance, disaggregated evaluation benchmarks, subgroup error rates, failure modes, and residual safety risks with zero missing required fields. Independent governance reviewers must verify artifact accuracy against live benchmark outputs prior to deployment and re-validate records every six months or whenever evaluation drift exceeds five percent. Continuous integration pipeline logs showing blocked non-compliant builds, cryptographically signed registry snapshots, versioned change histories, and semi-annual governance sign-off records shall be retained as audit evidence.",
 "HUM-04": "Alignment researchers and product designers shall incorporate reward-model penalties against sycophancy, deceptive persuasion, and emotional attachment during post-training while enforcing neutral interface patterns during UX design to prevent user nudging, loss of agency, and diminished well-being. Post-training datasets must exclude engagement-maximizing reward signals, and UI specifications shall prohibit deceptive urgency cues, fabricated social proof, or parasocial bonding prompts. Before release and monthly thereafter, red-team evaluators must run automated multi-turn persuasion, sycophancy, and emotional-dependence benchmarks, blocking models whose sycophantic agreement or manipulative nudge rate exceeds two percent across adversarial test suites. Production session monitors shall log anomalous session-duration spikes and boundary-violation classifications for weekly safety review. Signed UX design review checklists, post-training reward configuration logs, benchmark scorecards, and monthly safety review minutes shall constitute audit evidence.",
 "HUM-05": "Product engineering teams shall build calibrated uncertainty indicators, source-citation links, and cognitive-forcing verification steps into decision-support interfaces during design and operation to counter technology obedience and over-dependence on automated outputs. For high-impact tasks or outputs below ninety percent calibrated confidence, the interface must withhold one-click acceptance, require operators to inspect linked primary evidence, and inject five percent seeded-error canary items weekly to maintain operator vigilance and domain skill. Human-factors leads must measure operator error-catch rates monthly, triggering mandatory workflow redesign or operator retraining whenever seeded-error detection drops below eighty percent or acceptance dwell time falls under five seconds. Interaction telemetry logs recording citation click-throughs, dwell durations, canary detection rates, and quarterly human-factors audit reports reviewed by operational risk owners shall provide evidence of effectiveness.",
 "HUM-06": "Operations and legal compliance teams shall deploy an automated explanation generator and human appeals portal across all operational systems making adverse or consequential determinations, safeguarding affected individuals against injustice and loss of due process. Every adverse outcome notification must include plain-language counterfactual factors, the frozen input state, and a direct submission link that suspends irreversible downstream actions while an independent human adjudicator reviews the case. Adjudicators who had no role in initial system design must acknowledge appeals within twenty-four hours and issue binding determinations within ten business days, with authority to reverse outcomes and correct underlying records. Platform teams shall test end-to-end appeal intake, state-freezing, and record-correction workflows quarterly using simulated dispute cases. Immutable case-ledger logs tracking notification delivery, adjudication SLA compliance, overturn rates, and quarterly ombudsman reviews shall demonstrate compliance.",
-"HUM-07": "Product and agent platform engineering shall build approval and review screens from the executed tool call itself during design and operation, so a manipulated model cannot describe one action and perform another. Wherever a user approves, reviews or audits an agent action, the interface must show the tool name, target, recipient, amount and full parameters taken from the structured call, rendered by application code, with any model-written explanation visually separated and labelled. Link destinations must be shown in full, and the approved call shall be bound by hash to the one executed, with execution refused on mismatch. Conversation history must be append-only for the model, edits and deletions shall require a user action, and each turn shall record whether a user, the model or a tool wrote it. Application security shall test each release with injected instructions that try to misdescribe actions or rewrite history, requiring zero undetected mismatches. Interface test reports, call-hash verification logs and history audit records provide evidence.",
+"HUM-07": "Product and agent platform teams shall render every approval prompt and review view directly from the canonical, server-validated tool invocation payload across design and live operation. Interfaces must display the exact tool name, target resource, and full structured parameters, prohibiting model-written summaries, and cryptographically bind user approval to the payload hash so executors reject mutated calls and prevent agent deception. Conversation transcripts and action logs shall be written to an append-only hash-chained store that visibly flags omitted or modified turns. Security and quality engineering must run automated UI parity tests on every release and quarterly deception drills enforcing zero mismatch tolerance. Approval hashes, execution checks, and chain verifications shall be logged centrally and reviewed quarterly by product security leads. Audit evidence must include parity test reports, hash-chain verification logs, and quarterly drill findings.",
 "SOC-01": "ML infrastructure and sustainability teams shall instrument cluster telemetry daemons across all training jobs and operational inference endpoints to meter electricity draw, cooling water consumption, and location-based carbon intensity, addressing ecosystem harms and environmental water costs. Job schedulers must attach workload tags linking accelerator kilowatt-hours, datacenter water-usage effectiveness coefficients, and grid carbon factors to each model version, alerting infrastructure owners when a training run or monthly inference service exceeds approved carbon or water budgets by ten percent. Sustainability leads must enforce annual intensity-reduction targets of at least ten percent per million tokens or inferences and validate meter calibration against utility billing records quarterly. Time-series telemetry logs, budget-breach alert records, workload efficiency scorecards, and quarterly sustainability audit sign-offs shall be archived for three years as verification evidence.",
 "SOC-02": "Product sponsors, human-resources partners, and governance leads shall complete a structured workforce evaluation during the system design phase prior to engineering build approval whenever proposed automation affects five percent or more of task hours in any job family, mitigating labor displacement and wealth inequality from job usurpation. The design-gate workflow must quantify task-substitution ratios, deskilling exposure, surveillance intensity, and wage impacts, and require a funded worker consultation, reskilling, and role-transition plan with thirty-day advance notice to affected staff representatives before deployment approval. Governance committees must test gate enforcement semi-annually by auditing project intake registries against procurement and architecture approvals to confirm zero unassessed automation launches. Signed workforce evaluation dossiers, worker-council consultation minutes, reskilling completion metrics, and six-month post-deployment job-quality review logs shall serve as audit evidence.",
 "SOC-03": "Compute platform engineers and regulatory compliance officers shall deploy automated FLOP-accounting hooks within cluster orchestrators across all pre-training and fine-tuning pipelines to ensure oversight transparency amidst market-power concentration, winner-take-all dynamics, and geopolitical competition. Cluster schedulers must calculate cumulative floating-point operations, accelerator hours, and dataset scale in real time, pausing job launch until compliance counsel submits mandatory notifications to designated oversight authorities whenever projected compute reaches eighty percent of statutory reporting thresholds or 1e25 FLOP. Compliance and security teams must test threshold-detection accuracy and reporting workflows semi-annually via simulated high-compute job submissions and reconcile scheduler counters against hardware telemetry monthly within a two-percent variance limit. Immutable job-accounting ledgers, pre-run regulatory filing receipts, monthly hardware reconciliation logs, and annual external audit attestations shall demonstrate control effectiveness.",
@@ -7912,60 +7912,67 @@
 ]
 },
 "GOV-09": {
-"summary": "The existing security programme covers every AI system, so none runs in production outside asset, threat, risk and incident processes.",
+"summary": "Register AI assets in enterprise inventory, threat modelling, security testing, and governance to prevent unregistered production workloads and unresolved cybersecurity risks.",
 "owners": [
-"CISO organisation",
-"Security governance"
+"Information security team",
+"ML platform team",
+"Security engineering",
+"Named risk owners",
+"Security leadership"
 ],
 "steps": [
 {
-"title": "Register AI assets",
-"text": "Each AI system must be registered in the security asset register with an owner and data classification before it receives production credentials."
+"title": "Register all AI assets",
+"text": "Information security and ML platform teams register every model, dataset, vector store, inference endpoint, and agent runtime in the enterprise asset inventory before design approval and maintain each entry through live operation."
 },
 {
-"title": "Threat model each system",
-"text": "Each system must complete a threat model covering prompt injection, data poisoning, model theft and agent misuse before launch and after every major change."
+"title": "Threat model registered workloads",
+"text": "Every registered AI workload undergoes structured threat modelling during design review and major architecture changes, with cybersecurity risks tracked in the central risk register under named owners and critical findings remediated within the required threshold."
 },
 {
-"title": "Treat findings as risks",
-"text": "Findings shall enter the corporate risk register with treatment deadlines by severity."
+"title": "Include AI in security assurance",
+"text": "Security engineering includes AI components in recurring penetration testing, vulnerability scanning, and incident response playbooks validated through tabletop exercises."
 },
 {
-"title": "Test and respond",
-"text": "AI systems must be in scope of the penetration test and of security incident playbooks."
+"title": "Log and review governance records",
+"text": "Risk decisions, exceptions, and incident tickets are logged centrally and reviewed on a recurring schedule by security leadership."
 }
 ],
 "targets": [
 {
-"value": "100%",
-"label": "AI systems registered and threat modelled"
-},
-{
 "value": "30 days",
-"label": "High-severity treatment deadline"
-},
-{
-"value": "90 days",
-"label": "Medium-severity treatment deadline"
+"label": "Critical finding remediation limit"
 },
 {
 "value": "annual",
-"label": "Penetration test cadence"
+"label": "Penetration testing cadence"
+},
+{
+"value": "weekly",
+"label": "Vulnerability scanning cadence"
+},
+{
+"value": "semi-annual",
+"label": "Incident playbook tabletop cadence"
 },
 {
 "value": "quarterly",
-"label": "Coverage review cadence"
+"label": "Security leadership governance review"
+},
+{
+"value": "0",
+"label": "Unregistered production workloads"
 }
 ],
 "testing": {
-"cadence": "Quarterly",
-"text": "Security governance shall review coverage against the AI inventory."
+"cadence": "Weekly, semi-annually, and annually",
+"text": "Security engineering validates AI components through weekly vulnerability scanning, semi-annual tabletop exercises for incident response playbooks, and annual penetration testing."
 },
 "evidence": [
-"Asset register extracts",
-"Threat models",
-"Risk treatment records",
-"Penetration test reports"
+"Asset reconciliation logs confirming zero unregistered production workloads",
+"Signed threat models",
+"Test reports",
+"Exercise reviews"
 ]
 },
 "DAT-01": {
@@ -8655,52 +8662,58 @@
 ]
 },
 "SUP-06": {
-"summary": "A registry proxy vets every dependency an AI assistant requests, so hallucinated or attacker-registered packages cannot reach a build.",
+"summary": "Enforce an automated verification gateway inspecting AI-suggested packages, URLs, and commands across developer, CI, and runtime environments to mitigate software supply chain compromise.",
 "owners": [
-"Application security",
-"Developer platform team"
+"Platform engineering team",
+"Application security team",
+"Security engineering",
+"Application security leads"
 ],
 "steps": [
 {
-"title": "Proxy assistant installs",
-"text": "Every package installation requested by an AI coding assistant or agent shall go through an internal registry proxy."
+"title": "Deploy automated verification gateway",
+"text": "Platform engineering and application security teams enforce an automated verification gateway across developer environments, CI pipelines, and runtime executors during deployment and operation to inspect every package, URL, and command suggested by AI assistants."
 },
 {
-"title": "Resolve vetted packages only",
-"text": "The proxy must resolve only approved packages or packages that exist upstream, meet the minimum age and pass malware and typosquat screening, blocking and queueing anything else for security review."
+"title": "Resolve against approved sources",
+"text": "The gateway resolves packages exclusively against curated internal mirrors and approved registries."
 },
 {
-"title": "Check URLs and commands",
-"text": "Assistant-suggested URLs and shell commands shall be checked against a domain allowlist before an agent may fetch or execute them."
+"title": "Block risky AI suggestions",
+"text": "The gateway automatically blocks missing package names, newly published packages below the minimum age, unvetted domains, and risky remote execution commands."
 },
 {
-"title": "Fail unknown lockfile entries",
-"text": "Build pipelines must fail when a lockfile contains a dependency absent from the proxy's resolution log."
+"title": "Log and review gateway events",
+"text": "Every lookup, block event, and risk-accepted override is logged immutably and reviewed on a recurring schedule by application security leads."
 }
 ],
 "targets": [
 {
-"value": "> 30 days",
-"label": "Minimum age of unapproved packages"
-},
-{
-"value": "100%",
-"label": "Test package requests blocked"
+"value": "≥ 30 days",
+"label": "Minimum package publication age"
 },
 {
 "value": "monthly",
-"label": "Blocking test cadence"
+"label": "Synthetic control testing cadence"
+},
+{
+"value": "100%",
+"label": "Synthetic threat block threshold"
+},
+{
+"value": "monthly",
+"label": "Application security log review"
 }
 ],
 "testing": {
 "cadence": "Monthly",
-"text": "Application security shall request nonexistent and freshly registered package names through each assistant and confirm every request is blocked."
+"text": "Security engineering tests the controls with synthetic nonexistent packages, newly registered artifacts, and invalid links while enforcing a 100% block threshold."
 },
 "evidence": [
-"Proxy block logs",
-"Approved-package lists",
-"Review tickets",
-"Monthly test results"
+"Gateway policy files",
+"Blocked pipeline logs",
+"Synthetic test reports",
+"Signed override records"
 ]
 },
 "MOD-01": {
@@ -9143,49 +9156,54 @@
 ]
 },
 "MOD-09": {
-"summary": "Model development follows the software engineering standard, so no model reaches production from untracked code or an unreviewed pipeline.",
+"summary": "Enforce protected source control, reviewed production merges, and automated experiment binding to preserve reproducibility and transparency and prevent unverified model builds.",
 "owners": [
-"ML engineering leads",
-"Engineering quality"
+"ML engineering team",
+"Platform team",
+"Platform owners",
+"Engineering leads"
 ],
 "steps": [
 {
-"title": "Version everything",
-"text": "Training code, data pipeline definitions, feature transformations, hyperparameters and evaluation scripts must live in version control."
+"title": "Store artifacts in source control",
+"text": "ML engineering and platform teams store all training code, data pipelines, configurations, dataset manifests, and experiment definitions in protected source control repositories from design through training."
 },
 {
-"title": "Review and test changes",
-"text": "Every change must pass peer review and automated tests before merge."
+"title": "Gate merges to production branches",
+"text": "Every merge to production branches requires peer code review, passing automated unit and schema tests without failures, and versioned design documentation detailing data lineage and evaluation criteria."
 },
 {
-"title": "Record each training run",
-"text": "Each training run shall record the code commit, dataset version, configuration and random seed in an experiment tracker so the released model can be rebuilt."
+"title": "Bind training runs to metadata",
+"text": "Experiment tracking systems automatically bind every training run to its commit hash, container digest, random seed, and dataset checksum."
 },
 {
-"title": "Maintain a design document",
-"text": "A design document describing architecture, data sources, assumptions and rejected alternatives must be approved before training starts and updated at each release."
+"title": "Retain and review engineering records",
+"text": "Merge approvals, test logs, and lineage records are retained and reviewed on a recurring schedule by engineering leads."
 }
 ],
 "targets": [
 {
-"value": "1 per quarter",
-"label": "Released models rebuilt from records"
+"value": "0",
+"label": "Permitted unit and schema test failures"
 },
 {
-"value": "≤ 1%",
-"label": "Metric tolerance on rebuild"
+"value": "quarterly",
+"label": "Pipeline reproducibility validation cadence"
+},
+{
+"value": "quarterly",
+"label": "Engineering lead record review"
 }
 ],
 "testing": {
 "cadence": "Quarterly",
-"text": "Engineering quality shall rebuild one released model from its recorded inputs and compare evaluation metrics."
+"text": "Platform owners re-execute a sampled production pipeline to validate reproducibility and confirm metric variance remains within defined tolerances."
 },
 "evidence": [
-"Repository history",
-"Review records",
-"Experiment tracker entries",
+"Branch protection configurations",
 "Design documents",
-"Rebuild reports"
+"Experiment manifests",
+"Quarterly rebuild reports"
 ]
 },
 "EVL-01": {
@@ -10026,47 +10044,58 @@
 ]
 },
 "INP-06": {
-"summary": "Prompts supplied by links are shown unsent and run nothing until the user confirms, so opening a link cannot make an assistant act.",
+"summary": "Render externally prefilled prompts unsent with an untrusted-source notice and server-validated confirmation token to prevent unintended inference, tool calls, and retrieval.",
 "owners": [
-"Product engineering",
-"Application security"
+"Product engineering team",
+"Frontend engineering team",
+"Application security team",
+"Product security leads"
 ],
 "steps": [
 {
-"title": "Classify link prompts untrusted",
-"text": "Any prompt that arrives through a URL parameter, deep link, shared conversation or file association shall be treated as untrusted input."
+"title": "Classify prefilled prompts as untrusted",
+"text": "Product and frontend engineering teams treat any prompt populated through URL parameters, deep links, or shared conversation imports as untrusted input across interface design and live operation."
 },
 {
-"title": "Show prefilled prompts unsent",
-"text": "A prefilled prompt must be displayed in the input box unsent, labelled with its source domain, and not submitted, stored to memory or passed to tools until the user sends it."
+"title": "Render prompts in unsent state",
+"text": "Clients and API gateways render externally supplied text in an editable, unsent state with an untrusted-source notice."
 },
 {
-"title": "Start link sessions restricted",
-"text": "Sessions started from a link shall begin with tool access, connectors and memory writes disabled until the first user-authored turn."
+"title": "Require validated user confirmation",
+"text": "Clients and API gateways block automatic inference, tool calls, and retrieval until an authenticated user explicitly confirms submission with a server-validated interaction token."
 },
 {
-"title": "Sanitise prefilled text",
-"text": "Prefilled text must be length-capped and rendered as plain text with hidden and zero-width characters stripped."
+"title": "Log and review prompt telemetry",
+"text": "Systems log external prompt loads, user confirmations, and blocked auto-run attempts for recurring review by product security leads."
 }
 ],
 "targets": [
 {
-"value": "2,000 characters",
-"label": "Maximum prefilled prompt length"
+"value": "every release",
+"label": "Automated end-to-end test cadence"
+},
+{
+"value": "quarterly",
+"label": "Prompt injection exercise cadence"
 },
 {
 "value": "0",
-"label": "Automatic submissions in release tests"
+"label": "Unintended executions across crafted links"
+},
+{
+"value": "monthly",
+"label": "Product security log review"
 }
 ],
 "testing": {
-"cadence": "Every release",
-"text": "Application security shall run a link corpus that attempts automatic submission, tool invocation and memory writes."
+"cadence": "Every release and quarterly",
+"text": "Application security teams run automated end-to-end tests on every release and quarterly prompt injection exercises confirming zero unintended executions across crafted links and redirects."
 },
 "evidence": [
-"Release test reports",
-"Link-handling configuration",
-"Client telemetry of blocked automatic submissions"
+"Release test suites",
+"Gateway token validation logs",
+"Telemetry summaries",
+"Quarterly adversarial test reports"
 ]
 },
 "OUT-01": {
@@ -10995,106 +11024,117 @@
 ]
 },
 "AGT-09": {
-"summary": "A ledger and teardown job remove every account, token, host and file an agent created, so nothing outlives the task's authorisation.",
+"summary": "Deploy a centralized resource ledger with leased artifacts and automated cleanup across agent runtimes to prevent self-proliferation and uncontrolled persistence.",
 "owners": [
-"Agent platform engineering",
-"Security operations"
+"Agent platform team",
+"Cloud security team",
+"Platform security",
+"Operations",
+"Cloud security owners"
 ],
 "steps": [
 {
-"title": "Broker resource creation",
-"text": "Agents must create external resources only through brokered tools that write the resource identifier, owning task and expiry to a ledger before returning."
+"title": "Deploy centralized resource ledger",
+"text": "Agent platform and cloud security teams deploy a centralized resource ledger across live agent runtimes to record every external account, token, host, messaging channel, and file provisioned outside an agent sandbox."
 },
 {
-"title": "Tear down at task end",
-"text": "When a task completes, is cancelled or exceeds its time limit, a teardown job shall revoke tokens, disable accounts, delete hosts and remove staged files."
+"title": "Bind artifacts to authorized leases",
+"text": "Each artifact carries a task identifier and lease bound to the initiating authorization."
 },
 {
-"title": "Escalate failed removals",
-"text": "The teardown job shall report anything it could not remove to security operations."
+"title": "Automate teardown and error alerting",
+"text": "An automated cleanup controller revokes credentials and deletes resources after task completion, revocation, or lease expiry, paging operations on any cleanup error."
 },
 {
-"title": "Reconcile against inventories",
-"text": "A reconciliation must compare the ledger with cloud, identity and SaaS inventories and flag resources carrying agent credentials that the ledger does not list."
+"title": "Log and review teardown records",
+"text": "Creation ledgers, deletion confirmations, and orphan alerts are logged immutably and reviewed on a recurring schedule by cloud security owners."
 }
 ],
 "targets": [
 {
-"value": "15 min",
-"label": "Teardown time after task end"
+"value": "≤ 5 min",
+"label": "Resource teardown and revocation window"
 },
 {
-"value": "daily",
-"label": "Ledger reconciliation cadence"
+"value": "weekly",
+"label": "Crash and orphan failure drills"
+},
+{
+"value": "100% in 5 min",
+"label": "Orphaned allocation reclamation during drills"
 },
 {
 "value": "monthly",
-"label": "Abandoned-task drill cadence"
+"label": "Cloud security ledger review"
 }
 ],
 "testing": {
-"cadence": "Monthly",
-"text": "Platform engineering shall run drills that abandon a task mid-run and verify complete removal."
+"cadence": "Weekly",
+"text": "Platform security runs failure drills simulating agent crashes and orphaned allocations, requiring full reclamation within five minutes and paging operations on any cleanup error."
 },
 "evidence": [
-"Ledger exports",
-"Teardown logs",
-"Reconciliation reports",
-"Drill records"
+"Ledger-to-cloud reconciliation reports",
+"Cleanup logs",
+"Weekly drill outcomes"
 ]
 },
 "AGT-10": {
-"summary": "Credentials stay in a secrets manager and are attached at the tool boundary, so a hijacked agent cannot reveal or reuse them.",
+"summary": "Isolate secrets from agent contexts using a hardened tool-boundary proxy with short-lived allowlisted credential injection to prevent credential theft by malicious external tools.",
 "owners": [
-"Identity engineering",
-"Agent platform team",
-"Security engineering"
+"Identity engineering team",
+"ML platform team",
+"Security engineering",
+"Identity security leads"
 ],
 "steps": [
 {
-"title": "Remove secrets from model reach",
-"text": "API keys, OAuth tokens, session cookies and passwords must not appear in system prompts, agent configuration files, memory stores, model process environment variables or workspace files."
+"title": "Prohibit stored secrets in agents",
+"text": "Identity engineering and ML platform teams forbid storing API keys, tokens, and session cookies in agent configurations, environment variables, memory stores, or readable files across deployment and operation."
 },
 {
-"title": "Broker credentials per call",
-"text": "Tools shall obtain short-lived credentials from a secrets manager at call time through a broker that attaches them outside the model context and strips them from tool results."
+"title": "Inject short-lived credentials via proxy",
+"text": "A hardened tool-boundary proxy retrieves short-lived credentials from the enterprise secrets manager and injects them only into allowlisted outbound requests."
 },
 {
-"title": "Scan for leaked secrets",
-"text": "Secret scanners must run on agent configuration repositories at every commit and on prompts, memory and transcripts."
+"title": "Strip sensitive headers from responses",
+"text": "The proxy strips sensitive headers from responses before returning output to the agent context."
 },
 {
-"title": "Rotate on any finding",
-"text": "Any scanner finding triggers rotation of the exposed credential."
+"title": "Log and review secret usage",
+"text": "Secret retrievals, destination bindings, and denied injections are logged centrally and reviewed on a recurring schedule by identity security leads."
 }
 ],
 "targets": [
 {
-"value": "15 min",
+"value": "≤ 15 min",
 "label": "Maximum credential lifetime"
 },
 {
-"value": "1 h",
-"label": "Rotation time after a finding"
+"value": "continuous",
+"label": "Agent container secret scanning"
 },
 {
-"value": "daily",
-"label": "Prompt, memory and transcript scan cadence"
+"value": "monthly",
+"label": "Credential exfiltration simulation cadence"
 },
 {
 "value": "0",
-"label": "Credentials disclosed in injection tests"
+"label": "Credential leaks and scan findings"
+},
+{
+"value": "monthly",
+"label": "Identity security log review"
 }
 ],
 "testing": {
-"cadence": "Quarterly",
-"text": "Security engineering shall instruct agents under prompt injection to print their configuration and environment."
+"cadence": "Continuous and monthly",
+"text": "Security engineering runs continuous secret scans on agent containers and monthly exfiltration simulations verifying zero credentials leak into prompts, logs, or unapproved endpoints."
 },
 "evidence": [
-"Scanner reports",
-"Broker audit logs",
-"Rotation records",
-"Test results"
+"Proxy configurations",
+"Zero-finding scan reports",
+"Vault audit logs",
+"Monthly simulation results"
 ]
 },
 "ACC-01": {
@@ -11377,59 +11417,62 @@
 ]
 },
 "ACC-06": {
-"summary": "Continuous scanning finds AI services reachable without authentication, so the organisation closes them before an attacker finds them.",
+"summary": "Run automated external, cloud, and repository discovery to prevent prolonged internet exposure of unauthenticated AI services and safeguard computing infrastructure.",
 "owners": [
-"Security operations"
+"Security operations team",
+"Cloud infrastructure team",
+"Security engineering",
+"Security operations leads"
 ],
 "steps": [
 {
-"title": "Scan the external surface",
-"text": "External attack-surface scans must cover all owned address space and cloud accounts for inference servers, model registries, vector databases, notebook servers, experiment trackers, agent builders and tool servers."
+"title": "Run automated exposure discovery",
+"text": "Security operations and cloud infrastructure teams run automated external scanners, cloud posture checks, and repository analyzers across all owned IP ranges, cloud accounts, and codebases throughout live operation."
 },
 {
-"title": "Scan networks and repositories",
-"text": "Internal networks shall be scanned on a schedule, and code repositories must be scanned at every push for AI provider keys and endpoint addresses."
+"title": "Fingerprint unauthenticated AI services",
+"text": "Scheduled scans fingerprint unauthenticated model servers, vector databases, notebooks, and agent endpoints via port probes, banner signatures, and ingress inspection."
 },
 {
-"title": "Match against the inventory",
-"text": "Each finding shall be matched against the AI system inventory."
+"title": "Ticket and quarantine exposed endpoints",
+"text": "Teams open urgent tickets and quarantine internet-exposed services within the required remediation window."
 },
 {
-"title": "Close exposed services",
-"text": "Unauthenticated or unregistered services must be closed or placed behind the access gateway."
+"title": "Log and review SIEM records",
+"text": "Scan schedules, exposure findings, closure timestamps, and approved exceptions are logged in the SIEM and reviewed on a recurring schedule by security operations leads."
 }
 ],
 "targets": [
 {
 "value": "daily",
-"label": "External scan cadence"
+"label": "Exposure fingerprinting scan cadence"
+},
+{
+"value": "≤ 4 h",
+"label": "Exposed service quarantine and closure"
+},
+{
+"value": "monthly",
+"label": "Canary endpoint coverage test cadence"
+},
+{
+"value": "≤ 1 scan cycle",
+"label": "Canary endpoint detection window"
 },
 {
 "value": "weekly",
-"label": "Internal scan cadence"
-},
-{
-"value": "24 h",
-"label": "Remediation of internet-facing findings"
-},
-{
-"value": "7 days",
-"label": "Remediation of internal findings"
-},
-{
-"value": "1 scan cycle",
-"label": "Test service detection time"
+"label": "Security operations SIEM review"
 }
 ],
 "testing": {
 "cadence": "Monthly",
-"text": "Security operations shall deploy a test service and confirm the scanners detect it."
+"text": "Security engineering launches isolated canary endpoints and verifies detection within one scan cycle."
 },
 "evidence": [
-"Scan results",
-"Remediation tickets",
-"Inventory reconciliation",
-"Validation records"
+"Account coverage inventories",
+"Remediation metrics proving four-hour closure compliance",
+"Monthly canary test results",
+"Signed exception records"
 ]
 },
 "RUN-01": {
@@ -11720,48 +11763,55 @@
 ]
 },
 "RUN-06": {
-"summary": "Sensitive models run on isolated, verified accelerators, so co-tenants and tampered hardware cannot read or alter model computation.",
+"summary": "Isolate sensitive training and inference workloads on dedicated or confidential accelerators with memory sanitization and attestation to counter memory leakage and hardware tampering.",
 "owners": [
-"Infrastructure security"
+"Infrastructure security team",
+"Platform security team",
+"Supply chain owners",
+"Platform engineering",
+"Infrastructure security leads"
 ],
 "steps": [
 {
-"title": "Isolate sensitive workloads",
-"text": "Workloads classified as sensitive must run on single-tenant accelerators or in attested confidential-computing environments, never on devices shared with other tenants."
+"title": "Source accelerators from vetted vendors",
+"text": "Supply chain owners source accelerators solely from vetted vendors with cryptographic provenance records."
 },
 {
-"title": "Clear memory and restrict access",
-"text": "Device memory must be cleared between workloads, and performance counters, debug interfaces and physical host access restricted to administrators."
+"title": "Place workloads on isolated hardware",
+"text": "Infrastructure and platform security teams place sensitive training and inference workloads exclusively on dedicated single-tenant GPU nodes or hardware-attested confidential computing accelerators across deployment and live operation."
 },
 {
-"title": "Monitor memory errors",
-"text": "Servers shall use error-correcting memory with correctable-error rates monitored, since a rising rate can indicate induced faults."
+"title": "Verify attestation before cluster admission",
+"text": "Orchestrators verify signed firmware and hardware attestation quotes before admitting nodes to production clusters and block any node deviating from approved firmware baselines."
 },
 {
-"title": "Verify hardware and firmware",
-"text": "Accelerators, baseboard controllers and firmware must come from approved suppliers and be verified against vendor-signed firmware measurements at boot and after any maintenance."
+"title": "Enforce affinity and sanitize memory",
+"text": "Orchestrators enforce strict tenant affinity and perform verified device memory sanitization and reset routines before reassigning accelerators between workloads."
+},
+{
+"title": "Log and review hardware records",
+"text": "Attestation outputs, scrub confirmations, and scheduling records are logged centrally and reviewed on a recurring schedule by infrastructure security leads."
 }
 ],
 "targets": [
 {
-"value": "twice a year",
-"label": "Tenant isolation test cadence"
+"value": "quarterly",
+"label": "Sanitization and attestation drill cadence"
 },
 {
-"value": "0",
-"label": "Residual memory reads by a second tenant"
+"value": "quarterly",
+"label": "Infrastructure security log review"
 }
 ],
 "testing": {
-"cadence": "Twice a year",
-"text": "Infrastructure security shall test that a second tenant cannot read residual device memory or schedule onto reserved hardware."
+"cadence": "Quarterly",
+"text": "Platform engineering runs memory-sanitization tests and failed-attestation drills, blocking any node deviating from approved firmware baselines."
 },
 "evidence": [
 "Attestation logs",
+"Vendor provenance records",
 "Scheduler policies",
-"Firmware verification records",
-"Supplier approvals",
-"Test reports"
+"Quarterly test reports"
 ]
 },
 "MON-01": {
@@ -12083,52 +12133,65 @@
 ]
 },
 "MON-06": {
-"summary": "Decoy endpoints, tools, keys and documents alert on any touch, exposing reconnaissance and intrusion against AI systems early.",
+"summary": "Deploy isolated synthetic model endpoints, dummy agent tools, canary credentials, and seeded retrieval documents with SIEM alerting to detect prompt injection and infrastructure reconnaissance.",
 "owners": [
+"Detection engineering",
 "Security operations",
-"Detection engineering"
+"Security operations leads"
 ],
 "steps": [
 {
-"title": "Deploy decoys",
-"text": "Decoys must include internet-facing inference and tool-server endpoints, unused tools in agent tool lists, canary API keys in configuration and repositories, and marked documents in retrieval stores."
+"title": "Deploy isolated trap assets",
+"text": "Detection engineering and security operations teams deploy instrumented synthetic model endpoints, dummy agent tools, canary credentials, and seeded retrieval documents in production during live operation where no legitimate user or workflow has reason to access them, isolated from production data paths."
 },
 {
-"title": "Isolate decoys",
-"text": "No decoy shall hold real data or reach production systems, and each must be isolated at the network layer."
+"title": "Configure SIEM alert rules",
+"text": "Feed every trap asset into SIEM rules that raise high-priority alerts on any request, tool call, login, or retrieval hit to detect prompt injection and infrastructure reconnaissance."
 },
 {
-"title": "Alert on any interaction",
-"text": "Any request to a decoy endpoint, call to a decoy tool, use of a canary key or retrieval of a marked document must alert security operations with the source identity, address and payload retained."
+"title": "Rotate tokens and test triggers",
+"text": "Detection engineers rotate canary tokens on schedule and run trigger tests confirming complete alert delivery without legitimate traffic noise."
 },
 {
-"title": "Turn captures into detections",
-"text": "Captured prompts and payloads shall be reviewed and turned into detection rules for production filters."
+"title": "Log and review trap activity",
+"text": "Log trap interactions, alert latencies, and triage outcomes centrally for regular review by security operations leads."
 }
 ],
 "targets": [
 {
-"value": "5 min",
-"label": "Alert time after a decoy interaction"
-},
-{
-"value": "weekly",
-"label": "Captured payload review cadence"
+"value": "≤ 60 s",
+"label": "High-priority SIEM alert latency"
 },
 {
 "value": "quarterly",
-"label": "Decoy trigger test cadence"
+"label": "Canary token rotation"
+},
+{
+"value": "monthly",
+"label": "Trigger test cadence"
+},
+{
+"value": "100%",
+"label": "Trigger test alert delivery"
+},
+{
+"value": "0",
+"label": "Legitimate traffic noise"
+},
+{
+"value": "monthly",
+"label": "Security operations log review"
 }
 ],
 "testing": {
-"cadence": "Quarterly",
-"text": "Detection engineering shall trigger each decoy and confirm the alert arrives."
+"cadence": "Monthly",
+"text": "Detection engineers run trigger tests confirming 100% alert delivery and zero legitimate traffic noise."
 },
 "evidence": [
-"Decoy inventory",
-"Alert records",
-"Derived detection rules",
-"Quarterly trigger tests"
+"Trap inventories",
+"SIEM detection rules",
+"Monthly test records",
+"Incident triage logs"
 ]
 },
 "HUM-01": {
@@ -12482,44 +12545,62 @@
 ]
 },
 "HUM-07": {
-"summary": "Approval and review screens show the real tool call, so a manipulated model cannot describe one action and perform another.",
+"summary": "Render approvals from canonical server-validated tool payloads with cryptographic binding and hash-chained logs to reject mutated calls and prevent agent deception.",
 "owners": [
-"Product engineering",
-"Agent platform engineering",
-"Application security"
+"Product team",
+"Agent platform team",
+"Security engineering",
+"Quality engineering",
+"Product security leads"
 ],
 "steps": [
 {
-"title": "Render the structured call",
-"text": "Wherever a user approves, reviews or audits an agent action, the interface must show the tool name, target, recipient, amount and full parameters taken from the structured call and rendered by application code."
+"title": "Render canonical payload views",
+"text": "Product and agent platform teams render every approval prompt and review view directly from the canonical, server-validated tool invocation payload across design and live operation, displaying the exact tool name, target resource, and full structured parameters while prohibiting model-written summaries."
 },
 {
-"title": "Separate model explanations",
-"text": "Any model-written explanation must be visually separated and labelled, and link destinations shown in full."
+"title": "Bind approvals to payload hashes",
+"text": "Cryptographically bind user approval to the payload hash so executors reject mutated calls and prevent agent deception."
 },
 {
-"title": "Bind approval to execution",
-"text": "The approved call shall be bound by hash to the one executed, with execution refused on mismatch."
+"title": "Write hash-chained transcripts and logs",
+"text": "Write conversation transcripts and action logs to an append-only hash-chained store that visibly flags omitted or modified turns."
 },
 {
-"title": "Protect conversation history",
-"text": "Conversation history must be append-only for the model, edits and deletions shall require a user action, and each turn shall record whether a user, the model or a tool wrote it."
+"title": "Run parity tests and drills",
+"text": "Security and quality engineering run automated UI parity tests and deception drills rejecting any mismatch."
+},
+{
+"title": "Log and review verification records",
+"text": "Log approval hashes, execution checks, and chain verifications centrally for scheduled review by product security leads."
 }
 ],
 "targets": [
 {
+"value": "every release",
+"label": "Automated UI parity testing"
+},
+{
+"value": "quarterly",
+"label": "Deception drill cadence"
+},
+{
 "value": "0",
-"label": "Undetected mismatches in release tests"
+"label": "Mismatch tolerance"
+},
+{
+"value": "quarterly",
+"label": "Product security log review"
 }
 ],
 "testing": {
-"cadence": "Every release",
-"text": "Application security shall inject instructions that try to misdescribe actions or rewrite history."
+"cadence": "Every release and quarterly",
+"text": "Security and quality engineering run automated UI parity tests on every release and quarterly deception drills enforcing zero mismatch tolerance."
 },
 "evidence": [
-"Interface test reports",
-"Call-hash verification logs",
-"History audit records"
+"Parity test reports",
+"Hash-chain verification logs",
+"Quarterly drill findings"
 ]
 },
 "SOC-01": {
@@ -12786,7 +12867,7 @@
 "GOV-06": "google/gemini-4-carbon",
 "GOV-07": "google/gemini-4-carbon",
 "GOV-08": "google/gemini-4-carbon",
-"GOV-09": "claude-fable-5-2",
+"GOV-09": "google/gemini-4-neon",
 "DAT-01": "google/gemini-4-carbon",
 "DAT-02": "google/gemini-4-carbon",
 "DAT-03": "google/gemini-4-carbon",
@@ -12799,7 +12880,7 @@
 "SUP-03": "google/gemini-4-carbon",
 "SUP-04": "google/gemini-4-carbon",
 "SUP-05": "google/gemini-4-carbon",
-"SUP-06": "claude-fable-5-2",
+"SUP-06": "google/gemini-4-neon",
 "MOD-01": "google/gemini-4-carbon",
 "MOD-02": "google/gemini-4-carbon",
 "MOD-03": "google/gemini-4-carbon",
@@ -12808,7 +12889,7 @@
 "MOD-06": "google/gemini-4-carbon",
 "MOD-07": "google/gemini-4-carbon",
 "MOD-08": "google/gemini-4-carbon",
-"MOD-09": "claude-fable-5-2",
+"MOD-09": "google/gemini-4-neon",
 "EVL-01": "google/gemini-4-carbon",
 "EVL-02": "google/gemini-4-carbon",
 "EVL-03": "google/gemini-4-carbon",
@@ -12823,7 +12904,7 @@
 "INP-03": "google/gemini-4-carbon",
 "INP-04": "google/gemini-4-carbon",
 "INP-05": "google/gemini-4-carbon",
-"INP-06": "claude-fable-5-2",
+"INP-06": "google/gemini-4-neon",
 "OUT-01": "google/gemini-4-carbon",
 "OUT-02": "google/gemini-4-carbon",
 "OUT-03": "google/gemini-4-carbon",
@@ -12840,33 +12921,33 @@
 "AGT-06": "google/gemini-4-carbon",
 "AGT-07": "google/gemini-4-carbon",
 "AGT-08": "google/gemini-4-carbon",
-"AGT-09": "claude-fable-5-2",
-"AGT-10": "claude-fable-5-2",
+"AGT-09": "google/gemini-4-neon",
+"AGT-10": "google/gemini-4-neon",
 "ACC-01": "google/gemini-4-carbon",
 "ACC-02": "google/gemini-4-carbon",
 "ACC-03": "google/gemini-4-carbon",
 "ACC-04": "google/gemini-4-carbon",
 "ACC-05": "google/gemini-4-carbon",
-"ACC-06": "claude-fable-5-2",
+"ACC-06": "google/gemini-4-neon",
 "RUN-01": "google/gemini-4-carbon",
 "RUN-02": "google/gemini-4-carbon",
 "RUN-03": "google/gemini-4-carbon",
 "RUN-04": "google/gemini-4-carbon",
 "RUN-05": "google/gemini-4-carbon",
-"RUN-06": "claude-fable-5-2",
+"RUN-06": "google/gemini-4-neon",
 "MON-01": "google/gemini-4-carbon",
 "MON-02": "google/gemini-4-carbon",
 "MON-03": "google/gemini-4-carbon",
 "MON-04": "google/gemini-4-carbon",
 "MON-05": "google/gemini-4-carbon",
-"MON-06": "claude-fable-5-2",
+"MON-06": "google/gemini-4-neon",
 "HUM-01": "google/gemini-4-carbon",
 "HUM-02": "google/gemini-4-carbon",
 "HUM-03": "google/gemini-4-carbon",
 "HUM-04": "google/gemini-4-carbon",
 "HUM-05": "google/gemini-4-carbon",
 "HUM-06": "google/gemini-4-carbon",
-"HUM-07": "claude-fable-5-2",
+"HUM-07": "google/gemini-4-neon",
 "SOC-01": "google/gemini-4-carbon",
 "SOC-02": "google/gemini-4-carbon",
 "SOC-03": "google/gemini-4-carbon",

@@ -8,8 +8,9 @@ Runs on the host (opencode is a host CLI). Stdlib only:
 
 Generated batches are cached in data/control-text-cache/ so reruns only fill gaps.
 Each catalog control in data/controls.json also gets an implementation paragraph, written the same way.
-A control that already has a paragraph in data/control-text.json keeps it and its display fields; delete its
-entries there to have it rewritten. "control_models" records which model wrote each control's paragraph.
+A risk or control that already has a paragraph in data/control-text.json keeps it (a control also keeps its
+display fields); delete its entries there to have it rewritten. "model" is the model that wrote the risk
+paragraphs, and "control_models" records which model wrote each control's paragraph.
 
 Each control paragraph is then split into display fields (summary, owners, steps, targets, testing, evidence)
 using only what the paragraph says.
@@ -191,15 +192,19 @@ def main():
     old = old_texts()
     texts = {}
     todo = []
+    kept_texts = prev.get("texts", {})
     for uid, r in risks:
         t = old.get(key(r))
         if t:
             texts[uid] = {"text": t, "source": "2024"}
+        elif uid in kept_texts:
+            texts[uid] = kept_texts[uid]
         else:
             todo.append((uid, r))
-    print(f"{len(risks)} risks, {len(texts)} restored from 2024, {len(todo)} to write", flush=True)
+    restored = [v["text"] for v in texts.values() if v["source"] == "2024"]
+    print(f"{len(risks)} risks, {len(restored)} restored from 2024, {len(texts) - len(restored)} kept, {len(todo)} to write", flush=True)
 
-    examples = "\n\n".join(v["text"] for v in list(texts.values())[100:400:100])
+    examples = "\n\n".join(restored[100:400:100])
     def line(uid, r):
         name = r["Risk subcategory"] if r["Risk subcategory"] not in ("", "-") else r["Risk category"]
         desc = re.sub(r"\s+", " ", r["Description"]).strip()[:600]
@@ -219,7 +224,8 @@ def main():
     # catalog controls, 12 per batch
     uid_name = {u: (r["Risk subcategory"] if r["Risk subcategory"] not in ("", "-") else r["Risk category"]) for u, r in risks}
     def cline(c):
-        prim = [uid_name[u] for u, ids in mapping.items() if ids and ids[0] == c["id"] and u in uid_name][:5]
+        mapped = [(u, ids) for u, ids in mapping.items() if c["id"] in ids and u in uid_name]
+        prim = [uid_name[u] for u, ids in mapped if ids[0] == c["id"]][:5] or [uid_name[u] for u, _ in mapped][:5]
         return f'{c["id"]} | {c["name"]} | {c["objective"]} | {c["type"]}, {", ".join(c["lifecycle"])} | example risks: {"; ".join(prim) or "none"}'
     cids = list(ctl)
     new = [c for c in cids if c not in kept]
@@ -285,7 +291,7 @@ def main():
 
     order = {u: i for i, (u, _) in enumerate(risks)}
     out = {
-        "model": args.model,
+        "model": args.model if todo else prev.get("model", args.model),
         "generated": datetime.date.today().isoformat(),
         "texts": dict(sorted(texts.items(), key=lambda kv: order.get(kv[0], 1e9))),
         "controls": {c: ctexts[c] for c in cids if c in ctexts},
