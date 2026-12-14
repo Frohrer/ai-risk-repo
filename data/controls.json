@@ -1,5 +1,5 @@
 {
- "version": "2026-12-01",
+ "version": "2026-12-14",
  "families": {
   "GOV": "Governance and accountability",
   "DAT": "Data governance and privacy",
@@ -252,20 +252,20 @@
    "items": {
     "AML.M0000": "Limit Public Release of Information",
     "AML.M0001": "Limit Model Artifact Release",
-    "AML.M0002": "Passive AI Output Obfuscation",
-    "AML.M0003": "Model Hardening",
-    "AML.M0004": "Restrict Number of AI Model Queries",
+    "AML.M0002": "Predictive AI Output Obfuscation",
+    "AML.M0003": "Predictive AI Model Hardening",
+    "AML.M0004": "Limit AI Service Query Volume and Rate",
     "AML.M0005": "Control Access to AI Models and Data at Rest",
-    "AML.M0006": "Use Ensemble Methods",
+    "AML.M0006": "Predictive AI Ensembles",
     "AML.M0007": "Sanitize Training Data",
     "AML.M0008": "Validate AI Model",
-    "AML.M0009": "Use Multi-Modal Sensors",
-    "AML.M0010": "Input Restoration",
+    "AML.M0009": "Predictive AI Multi-Sensor Fusion",
+    "AML.M0010": "Predictive AI Input Restoration",
     "AML.M0011": "Restrict Library Loading",
     "AML.M0012": "Encrypt Sensitive Information",
     "AML.M0013": "Code Signing",
     "AML.M0014": "Verify AI Artifacts",
-    "AML.M0015": "Adversarial Input Detection",
+    "AML.M0015": "Predictive AI Adversarial Input Detection",
     "AML.M0016": "Vulnerability Scanning",
     "AML.M0017": "AI Model Distribution Methods",
     "AML.M0018": "User Training",
@@ -273,18 +273,27 @@
     "AML.M0020": "Generative AI Guardrails",
     "AML.M0021": "Generative AI Guidelines",
     "AML.M0022": "Generative AI Model Alignment",
-    "AML.M0023": "AI Bill of Materials",
-    "AML.M0024": "AI Telemetry Logging",
+    "AML.M0023": "Maintain an AI Bill of Materials",
+    "AML.M0024": "AI Telemetry Logging and Monitoring",
     "AML.M0025": "Maintain AI Dataset Provenance",
-    "AML.M0026": "Privileged AI Agent Permissions Configuration",
-    "AML.M0027": "Single-User AI Agent Permissions Configuration",
-    "AML.M0028": "AI Agent Tools Permissions Configuration",
+    "AML.M0026": "Manage AI Agent Service Access",
+    "AML.M0027": "Manage User-Delegated AI Agent Access",
+    "AML.M0028": "Enforce Access Controls for AI Agent Tools",
     "AML.M0029": "Human In-the-Loop for AI Agent Actions",
     "AML.M0030": "Restrict AI Agent Tool Invocation on Untrusted Data",
     "AML.M0031": "Memory Hardening",
     "AML.M0032": "Segmentation of AI Agent Components",
     "AML.M0033": "Input and Output Validation for AI Agent Components",
-    "AML.M0034": "Deepfake Detection"
+    "AML.M0034": "Deepfake Detection",
+    "AML.M0035": "AI Red Team",
+    "AML.M0036": "Limit AI Workload Resource Consumption",
+    "AML.M0037": "AI Agent Authority Expansion Controls",
+    "AML.M0038": "AI Agent Scope Drift Detection",
+    "AML.M0039": "AI Honeypots",
+    "AML.M0040": "Adaptive AI Response Degradation",
+    "AML.M0041": "Privacy-Preserving AI Training and Inference",
+    "AML.M0042": "Threat Intelligence Program",
+    "AML.M0043": "AI Agent External Resource Lifecycle Management"
    },
    "links": {
     "AML.M0000": "https://atlas.mitre.org/mitigations/AML.M0000",
@@ -321,7 +330,16 @@
     "AML.M0031": "https://atlas.mitre.org/mitigations/AML.M0031",
     "AML.M0032": "https://atlas.mitre.org/mitigations/AML.M0032",
     "AML.M0033": "https://atlas.mitre.org/mitigations/AML.M0033",
-    "AML.M0034": "https://atlas.mitre.org/mitigations/AML.M0034"
+    "AML.M0034": "https://atlas.mitre.org/mitigations/AML.M0034",
+    "AML.M0035": "https://atlas.mitre.org/mitigations/AML.M0035",
+    "AML.M0036": "https://atlas.mitre.org/mitigations/AML.M0036",
+    "AML.M0037": "https://atlas.mitre.org/mitigations/AML.M0037",
+    "AML.M0038": "https://atlas.mitre.org/mitigations/AML.M0038",
+    "AML.M0039": "https://atlas.mitre.org/mitigations/AML.M0039",
+    "AML.M0040": "https://atlas.mitre.org/mitigations/AML.M0040",
+    "AML.M0041": "https://atlas.mitre.org/mitigations/AML.M0041",
+    "AML.M0042": "https://atlas.mitre.org/mitigations/AML.M0042",
+    "AML.M0043": "https://atlas.mitre.org/mitigations/AML.M0043"
    }
   },
   "nist_ai_rmf": {
@@ -880,6 +898,9 @@
     "train"
    ],
    "refs": {
+    "mitre_atlas": [
+     "AML.M0041"
+    ],
     "owasp_llm_2026": [
      "LLM02:2026"
     ],
@@ -1472,7 +1493,8 @@
      "ASI01"
     ],
     "mitre_atlas": [
-     "AML.M0008"
+     "AML.M0008",
+     "AML.M0035"
     ],
     "owasp_aix": [
      "CONTINUOUS VALIDATION"
@@ -1745,7 +1767,6 @@
      "ML01:2023"
     ],
     "mitre_atlas": [
-     "AML.M0015",
      "AML.M0020"
     ],
     "owasp_aix": [
@@ -2104,7 +2125,8 @@
      "ML05:2023"
     ],
     "mitre_atlas": [
-     "AML.M0002"
+     "AML.M0002",
+     "AML.M0040"
     ],
     "owasp_aix": [
      "OBSCURE CONFIDENCE"
@@ -2138,7 +2160,8 @@
     "mitre_atlas": [
      "AML.M0026",
      "AML.M0027",
-     "AML.M0028"
+     "AML.M0028",
+     "AML.M0037"
     ],
     "owasp_aix": [
      "LEAST MODEL PRIVILEGE"
@@ -2337,7 +2360,8 @@
      "ASI10"
     ],
     "mitre_atlas": [
-     "AML.M0032"
+     "AML.M0032",
+     "AML.M0036"
     ],
     "owasp_aix": [
      "LIMIT RESOURCES"
@@ -2362,7 +2386,8 @@
      "ASI10"
     ],
     "mitre_atlas": [
-     "AML.M0024"
+     "AML.M0024",
+     "AML.M0038"
     ],
     "owasp_aix": [
      "MONITOR USE"
@@ -2541,7 +2566,8 @@
      "LLM10:2025"
     ],
     "mitre_atlas": [
-     "AML.M0004"
+     "AML.M0004",
+     "AML.M0036"
     ],
     "owasp_aix": [
      "LIMIT RESOURCES",
@@ -3076,6 +3102,9 @@
     "operate"
    ],
    "refs": {
+    "mitre_atlas": [
+     "AML.M0042"
+    ],
     "nist_ai_rmf": [
      "GOVERN 4.3"
     ],

@@ -1,6 +1,8 @@
 # ai-risk-repo
 
-Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html`) for browsing the [MIT AI Risk Repository](https://airisk.mit.edu/) (CC BY 4.0) by domain, control and framework, a searchable table (`table.html`), and a catalog of technical controls mapped to every risk.
+Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html`) for browsing the [MIT AI Risk Repository](https://airisk.mit.edu/) (CC BY 4.0) by domain, risk, control, [MITRE ATLAS](https://atlas.mitre.org/) attack technique and framework item, a searchable table (`table.html`), and a catalog of technical controls mapped to every risk.
+
+The Assessment page (`#assessment`) records a status and a note per control in the visitor's browser (`localStorage`, nothing is sent anywhere), shows how many framework items and ATLAS techniques are covered, and exports to CSV or JSON.
 
 ## Data
 
@@ -11,6 +13,8 @@ Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html
 | `data/risks.json` | The canonical risks: MIT entries grouped by sub-domain, with the OWASP and NIST AI 600-1 items that name each one |
 | `data/risk-controls.json` | Each MIT entry (by `Ev_ID`) mapped to 2-5 controls, most relevant first |
 | `data/control-text.json` | The technical control requirements for each risk and each control |
+| `data/atlas.json` | MITRE ATLAS 2026.11 (Apache 2.0), from `data/raw/atlas.yaml`: tactics, techniques, case study titles, and per mitigation the techniques it addresses with ATLAS's note on how. A control covers a technique through the ATLAS mitigations it cites |
+| `data/tools.json` | Open-source tools that help implement or test a control, edited by hand. Each repository was checked on the `checked` date to exist and not be archived |
 
 ## Updating
 
@@ -24,6 +28,9 @@ curl -L -o data/raw/mit-ai-risk.xlsx "https://docs.google.com/spreadsheets/d/15L
 docker compose run --rm tools python scripts/convert.py data/raw/mit-ai-risk.xlsx
 
 # 3. rebuild the control catalog after editing scripts/controls_catalog.py
+#    (for a new ATLAS release, first save it from https://github.com/mitre-atlas/atlas-data/tree/main/dist/v6
+#    as data/raw/atlas.yaml and run scripts/atlas.py; the catalog takes its ATLAS mitigation names from the result)
+docker compose run --rm tools python scripts/atlas.py
 docker compose run --rm tools python scripts/controls_catalog.py
 
 # 4. map risks to controls (cached per batch in data/mapping-cache/)
@@ -47,4 +54,4 @@ Every push to `main` uploads the site to Bunny over FTP and then purges pull zon
 
 ## License
 
-The code is under the [MIT License](LICENSE). The controls, risks and mappings in `data/` are under [CC BY 4.0](data/LICENSE). `csv.csv` is the MIT AI Risk Repository's database and stays under its own CC BY 4.0 license.
+The code is under the [MIT License](LICENSE). The controls, risks and mappings in `data/` are under [CC BY 4.0](data/LICENSE). `csv.csv` is the MIT AI Risk Repository's database and stays under its own CC BY 4.0 license, and `data/atlas.json` is MITRE ATLAS data under Apache 2.0.

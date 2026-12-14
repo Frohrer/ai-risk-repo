@@ -1,17 +1,21 @@
 """Technical control catalog for the AI Risk Repository, with framework crosswalks.
 
-Writes data/controls.json. Framework identifiers were checked against primary sources on 2026-12-01:
+Writes data/controls.json. Framework identifiers were checked against primary sources on 2026-12-01;
+MITRE ATLAS mitigations are read from data/atlas.json (run scripts/atlas.py first):
   OWASP Top 10 for LLM Applications 2026 + 2025   https://genai.owasp.org/top-10-for-llm-applications-2026/
   OWASP Top 10 for Agentic Applications 2026      https://genai.owasp.org/top-10-for-agentic-applications-2026/
   OWASP Machine Learning Security Top 10 (2023)   https://mltop10.info/
   OWASP AI Exchange controls                      https://owaspai.org/docs/ai_security_overview/
-  MITRE ATLAS mitigations                         https://github.com/mitre-atlas/atlas-data (dist/ATLAS.yaml)
+  MITRE ATLAS mitigations                         https://github.com/mitre-atlas/atlas-data (dist/v6/)
   NIST AI RMF 1.0 (AI 100-1), NIST AI 600-1 GenAI Profile, ISO/IEC 42001:2023 Annex A, EU AI Act (Reg. 2024/1689)
 
 Usage: docker compose run --rm tools python scripts/controls_catalog.py
 """
 
 import json
+
+with open("data/atlas.json", encoding="utf-8") as _f:
+    ATLAS = json.load(_f)
 
 FRAMEWORKS = {
     "owasp_llm_2026": {
@@ -100,43 +104,7 @@ FRAMEWORKS = {
     "mitre_atlas": {
         "name": "MITRE ATLAS mitigations",
         "url": "https://atlas.mitre.org/",
-        "items": {
-            "AML.M0000": "Limit Public Release of Information",
-            "AML.M0001": "Limit Model Artifact Release",
-            "AML.M0002": "Passive AI Output Obfuscation",
-            "AML.M0003": "Model Hardening",
-            "AML.M0004": "Restrict Number of AI Model Queries",
-            "AML.M0005": "Control Access to AI Models and Data at Rest",
-            "AML.M0006": "Use Ensemble Methods",
-            "AML.M0007": "Sanitize Training Data",
-            "AML.M0008": "Validate AI Model",
-            "AML.M0009": "Use Multi-Modal Sensors",
-            "AML.M0010": "Input Restoration",
-            "AML.M0011": "Restrict Library Loading",
-            "AML.M0012": "Encrypt Sensitive Information",
-            "AML.M0013": "Code Signing",
-            "AML.M0014": "Verify AI Artifacts",
-            "AML.M0015": "Adversarial Input Detection",
-            "AML.M0016": "Vulnerability Scanning",
-            "AML.M0017": "AI Model Distribution Methods",
-            "AML.M0018": "User Training",
-            "AML.M0019": "Control Access to AI Models and Data in Production",
-            "AML.M0020": "Generative AI Guardrails",
-            "AML.M0021": "Generative AI Guidelines",
-            "AML.M0022": "Generative AI Model Alignment",
-            "AML.M0023": "AI Bill of Materials",
-            "AML.M0024": "AI Telemetry Logging",
-            "AML.M0025": "Maintain AI Dataset Provenance",
-            "AML.M0026": "Privileged AI Agent Permissions Configuration",
-            "AML.M0027": "Single-User AI Agent Permissions Configuration",
-            "AML.M0028": "AI Agent Tools Permissions Configuration",
-            "AML.M0029": "Human In-the-Loop for AI Agent Actions",
-            "AML.M0030": "Restrict AI Agent Tool Invocation on Untrusted Data",
-            "AML.M0031": "Memory Hardening",
-            "AML.M0032": "Segmentation of AI Agent Components",
-            "AML.M0033": "Input and Output Validation for AI Agent Components",
-            "AML.M0034": "Deepfake Detection",
-        },
+        "items": {mid: m["name"] for mid, m in ATLAS["mitigations"].items()},
     },
     "nist_ai_rmf": {
         "name": "NIST AI RMF 1.0",
@@ -311,7 +279,7 @@ C = [
     ("DAT-05", "Privacy-preserving training",
      "Use differential privacy, federated learning or deduplication to limit memorisation of individual records.",
      "preventive", ["train"],
-     dict(llm=["LLM02"], ml=["ML03", "ML04"], aix=["FEDERATED LEARNING", "OBFUSCATE TRAINING DATA", "SMALL MODEL"], rmf=["MEASURE 2.10"], g600=["PRIV"])),
+     dict(atlas=["AML.M0041"], llm=["LLM02"], ml=["ML03", "ML04"], aix=["FEDERATED LEARNING", "OBFUSCATE TRAINING DATA", "SMALL MODEL"], rmf=["MEASURE 2.10"], g600=["PRIV"])),
     ("DAT-06", "Data rights and copyright compliance",
      "Verify consent, licence and opt-out status of data and honour rights reservations before collection or training.",
      "preventive", ["data"],
@@ -378,7 +346,7 @@ C = [
     ("EVL-01", "Adversarial red teaming",
      "Run structured internal and external red teaming for jailbreaks, prompt injection, misuse and harmful outputs before each release.",
      "detective", ["eval"],
-     dict(llm=["LLM01", "LLM07"], asi=["ASI01"], atlas=["AML.M0008"], aix=["CONTINUOUS VALIDATION"], rmf=["GOVERN 4.3", "MEASURE 2.6", "MEASURE 2.7"], g600=["SEC", "DVH", "CBRN"], iso=["A.6.2.4"], eu=["Art. 55"])),
+     dict(llm=["LLM01", "LLM07"], asi=["ASI01"], atlas=["AML.M0008", "AML.M0035"], aix=["CONTINUOUS VALIDATION"], rmf=["GOVERN 4.3", "MEASURE 2.6", "MEASURE 2.7"], g600=["SEC", "DVH", "CBRN"], iso=["A.6.2.4"], eu=["Art. 55"])),
     ("EVL-02", "Dangerous capability evaluations",
      "Measure uplift in CBRN, offensive cyber, autonomous replication, persuasion and deception against defined thresholds.",
      "detective", ["eval"],
@@ -415,7 +383,7 @@ C = [
     ("INP-01", "Prompt injection detection",
      "Detect and block direct and indirect prompt injection and jailbreak attempts in all model inputs.",
      "preventive", ["operate"],
-     dict(llm=["LLM01"], asi=["ASI01"], ml=["ML01"], atlas=["AML.M0015", "AML.M0020"], aix=["PROMPT INJECTION I/O HANDLING", "ANOMALOUS INPUT HANDLING"], rmf=["MEASURE 2.7"], g600=["SEC"], eu=["Art. 15"])),
+     dict(llm=["LLM01"], asi=["ASI01"], ml=["ML01"], atlas=["AML.M0020"], aix=["PROMPT INJECTION I/O HANDLING", "ANOMALOUS INPUT HANDLING"], rmf=["MEASURE 2.7"], g600=["SEC"], eu=["Art. 15"])),
     ("INP-02", "Untrusted content segregation",
      "Mark and isolate untrusted content such as web pages, documents and emails from instructions, and block tool calls derived from it.",
      "preventive", ["design", "operate"],
@@ -464,12 +432,12 @@ C = [
     ("OUT-08", "Output confidence obfuscation",
      "Return only the information needed, without raw scores, logits or embeddings that enable inversion or extraction.",
      "preventive", ["operate"],
-     dict(ml=["ML03", "ML04", "ML05"], atlas=["AML.M0002"], aix=["OBSCURE CONFIDENCE"], rmf=["MEASURE 2.7"])),
+     dict(ml=["ML03", "ML04", "ML05"], atlas=["AML.M0002", "AML.M0040"], aix=["OBSCURE CONFIDENCE"], rmf=["MEASURE 2.7"])),
     # ---------------- Agents
     ("AGT-01", "Least-privilege agent permissions",
      "Grant agents only the tools, data scopes and actions the task needs, scoped to the invoking user.",
      "preventive", ["design", "deploy"],
-     dict(llm=["LLM03"], asi=["ASI02", "ASI03"], atlas=["AML.M0026", "AML.M0027", "AML.M0028"], aix=["LEAST MODEL PRIVILEGE"], rmf=["MEASURE 2.7"], g600=["SEC"], eu=["Art. 15"])),
+     dict(llm=["LLM03"], asi=["ASI02", "ASI03"], atlas=["AML.M0026", "AML.M0027", "AML.M0028", "AML.M0037"], aix=["LEAST MODEL PRIVILEGE"], rmf=["MEASURE 2.7"], g600=["SEC"], eu=["Art. 15"])),
     ("AGT-02", "Human approval for high-impact actions",
      "Require explicit human confirmation before agents take irreversible, financial, external or privileged actions.",
      "preventive", ["operate"],
@@ -493,11 +461,11 @@ C = [
     ("AGT-07", "Agent circuit breakers and budgets",
      "Cap steps, spend, rate and blast radius per agent run and trip breakers on anomalies to stop cascades.",
      "corrective", ["operate"],
-     dict(llm=["LLM06"], asi=["ASI08", "ASI10"], atlas=["AML.M0032"], aix=["LIMIT RESOURCES"], rmf=["MANAGE 2.4"])),
+     dict(llm=["LLM06"], asi=["ASI08", "ASI10"], atlas=["AML.M0032", "AML.M0036"], aix=["LIMIT RESOURCES"], rmf=["MANAGE 2.4"])),
     ("AGT-08", "Agent behaviour monitoring",
      "Monitor agent plans, tool calls and goals for drift, deception or rogue behaviour against the assigned task.",
      "detective", ["operate"],
-     dict(asi=["ASI01", "ASI10"], atlas=["AML.M0024"], aix=["MONITOR USE"], rmf=["MEASURE 2.4", "MANAGE 4.1"], iso=["A.6.2.6"])),
+     dict(asi=["ASI01", "ASI10"], atlas=["AML.M0024", "AML.M0038"], aix=["MONITOR USE"], rmf=["MEASURE 2.4", "MANAGE 4.1"], iso=["A.6.2.6"])),
     # ---------------- Access
     ("ACC-01", "Model endpoint access control",
      "Authenticate and authorise every call to model, fine-tuning and retrieval endpoints.",
@@ -523,7 +491,7 @@ C = [
     ("RUN-01", "Resource quotas and DoS protection",
      "Enforce per-user token, cost and concurrency quotas and validate input size to prevent denial of service and runaway spend.",
      "preventive", ["operate"],
-     dict(llm=["LLM06"], atlas=["AML.M0004"], aix=["LIMIT RESOURCES", "DOS INPUT VALIDATION", "RATE LIMIT"], rmf=["MEASURE 2.7"], g600=["SEC"])),
+     dict(llm=["LLM06"], atlas=["AML.M0004", "AML.M0036"], aix=["LIMIT RESOURCES", "DOS INPUT VALIDATION", "RATE LIMIT"], rmf=["MEASURE 2.7"], g600=["SEC"])),
     ("RUN-02", "Kill switch and rollback",
      "Be able to disable, roll back or degrade a model or agent to a safe fallback within a defined time.",
      "corrective", ["operate"],
@@ -602,7 +570,7 @@ C = [
     ("SOC-04", "Cross-industry safety information sharing",
      "Share incidents, vulnerabilities and dangerous-capability findings with peers, CERTs and authorities through coordinated disclosure.",
      "detective", ["operate"],
-     dict(rmf=["GOVERN 4.3"], iso=["A.8.5"], eu=["Art. 73"])),
+     dict(atlas=["AML.M0042"], rmf=["GOVERN 4.3"], iso=["A.8.5"], eu=["Art. 73"])),
 ]
 
 KEYMAP = {
@@ -665,7 +633,7 @@ def build():
         ids = f["items"] or {v: v for c in controls for v in c["refs"].get(fw, [])}
         links = {iid: u for iid, name in ids.items() if (u := item_link(fw, iid, name))}
         frameworks[fw] = {**f, "links": dict(sorted(links.items()))} if links else f
-    return {"version": "2026-12-01", "families": FAMILIES, "frameworks": frameworks, "controls": controls}
+    return {"version": "2026-12-14", "families": FAMILIES, "frameworks": frameworks, "controls": controls}
 
 
 if __name__ == "__main__":

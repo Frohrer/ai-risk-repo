@@ -24,7 +24,7 @@ function causal(v) {
 // site root, from this script's own URL (it lives in /explore/)
 const ROOT = new URL("../", document.currentScript.src).href;
 
-const DATA_VERSION = "4.1-2";
+const DATA_VERSION = "4.1-3";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([
@@ -33,8 +33,11 @@ function loadData() {
 		d3.json(`${ROOT}data/risk-controls.json?v=${DATA_VERSION}`).catch(() => ({ mappings: {} })),
 		d3.json(`${ROOT}data/control-text.json?v=${DATA_VERSION}`).catch(() => ({ texts: {} })),
 		d3.json(`${ROOT}data/risks.json?v=${DATA_VERSION}`).catch(() => ({ risks: [] })),
-	]).then(([rows, catalog, mapping, ctext, agg]) => {
-		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], text: ctext.controls?.[c.id] || "", spec: ctext.control_specs?.[c.id] || null }]));
+		d3.json(`${ROOT}data/atlas.json?v=${DATA_VERSION}`).catch(() => ({ tactics: [], techniques: [], mitigations: {}, studies: {} })),
+		d3.json(`${ROOT}data/tools.json?v=${DATA_VERSION}`).catch(() => ({ tools: [] })),
+	]).then(([rows, catalog, mapping, ctext, agg, atlas, toolset]) => {
+		const controlMap = new Map(catalog.controls.map((c) => [c.id, { ...c, risks: [], techniques: [], tools: [], text: ctext.controls?.[c.id] || "", spec: ctext.control_specs?.[c.id] || null }]));
+		for (const t of toolset.tools) for (const id of t.controls) controlMap.get(id)?.tools.push(t);
 		const papers = new Map();
 		for (const r of rows) {
 			if (r["Category level"] !== "Paper") continue;
@@ -109,9 +112,29 @@ function loadData() {
 		});
 		for (const c of controlMap.values()) c.groups.sort((a, b) => b.w - a.w);
 		const groupMap = new Map(groups.map((g) => [g.id, g]));
+		// ATLAS techniques: a control reaches a technique through the ATLAS mitigations it cites
+		const techMap = new Map(atlas.techniques.map((t) => [t.id, { ...t, subs: [], mitigations: [], controls: [] }]));
+		for (const t of techMap.values()) if (t.parent) techMap.get(t.parent)?.subs.push(t);
+		for (const [mid, m] of Object.entries(atlas.mitigations)) for (const tid of Object.keys(m.techniques)) techMap.get(tid)?.mitigations.push(mid);
+		for (const c of controlMap.values()) {
+			const tids = new Set((c.refs.mitre_atlas || []).flatMap((mid) => Object.keys(atlas.mitigations[mid]?.techniques || {})));
+			c.techniques = [...tids].map((tid) => techMap.get(tid)).filter(Boolean).sort((a, b) => b.cases.length - a.cases.length || d3.ascending(a.id, b.id));
+			for (const t of c.techniques) t.controls.push(c);
+		}
+		// every framework item, with the controls that cite it and the risks it names
+		const fwItems = new Map();
+		for (const fw of FW_ORDER) {
+			const f = catalog.frameworks[fw];
+			for (const id of new Set([...Object.keys(f.items || {}), ...Object.keys(f.links || {})])) {
+				const name = f.items?.[id];
+				fwItems.set(`${fw}/${id}`, { fw, id, name: name && name !== id ? name : "", url: f.links?.[id] || f.url, controls: [], groups: [] });
+			}
+		}
+		for (const c of controlMap.values()) for (const [fw, ids] of Object.entries(c.refs)) for (const id of ids) fwItems.get(`${fw}/${id}`)?.controls.push(c);
+		for (const g of groups) for (const [fw, ids] of Object.entries(g.frameworks)) for (const id of ids) fwItems.get(`${fw}/${id}`)?.groups.push(g);
 		const subList = [...subs.values()].sort((a, b) => d3.ascending(a.domain === "X" ? 9 : +a.domain, b.domain === "X" ? 9 : +b.domain) || d3.ascending(+a.code.split(".")[1] || 0, +b.code.split(".")[1] || 0));
 		const paperList = [...papers.values()].filter((p) => p.risks.length).sort((a, b) => d3.ascending(a.year, b.year) || d3.ascending(a.ref, b.ref));
-		return { risks, entryMap, groups, groupMap, papers: paperList, subs: subList, subMap: subs, controls: [...controlMap.values()], controlMap, catalog, mapping };
+		return { risks, entryMap, groups, groupMap, papers: paperList, subs: subList, subMap: subs, controls: [...controlMap.values()], controlMap, catalog, mapping, atlas, techniques: [...techMap.values()], techMap, fwItems };
 	});
 	return _cache;
 }
@@ -197,7 +220,7 @@ const drawer = (() => {
 function shell() {
 	document.body.insertAdjacentHTML(
 		"afterbegin",
-		`<header class="top"><h1><a href="${ROOT}">AI Risk Repository</a></h1><nav></nav></header>
+		`<header class="top"><h1><a href="${ROOT}">AI Risk Repository</a></h1><nav><a href="${ROOT}#assessment">Assessment</a></nav></header>
 		<div id="chart"><div class="loading">Loading…</div></div>`
 	);
 	document.body.insertAdjacentHTML(
@@ -227,4 +250,59 @@ function fwItemLabel(catalog, fw, id) {
 	if (fw === "nist_ai_600_1") return name || id;
 	if (fw === "owasp_aix") return id;
 	return name && name !== id ? `${id} ${name}` : id;
+}
+
+// ---------- assessment ----------
+// the visitor's own status and note per control, kept in this browser only
+const STATUS = { implemented: "Implemented", partial: "Partial", missing: "Missing", na: "Not applicable" };
+const ASSESS = (() => {
+	const KEY = "airr-assessment";
+	let data = {};
+	try {
+		data = JSON.parse(localStorage.getItem(KEY)) || {};
+	} catch {}
+	const save = () => {
+		try {
+			localStorage.setItem(KEY, JSON.stringify(data));
+		} catch {}
+	};
+	return {
+		status: (id) => data[id]?.status || "",
+		note: (id) => data[id]?.note || "",
+		any: () => Object.values(data).some((x) => x.status),
+		set(id, patch) {
+			const x = { ...data[id], ...patch };
+			if (x.status || x.note) data[id] = x;
+			else delete data[id];
+			save();
+		},
+		// replaces everything; unknown controls and statuses are dropped
+		load(controls, known) {
+			data = {};
+			for (const [id, x] of Object.entries(controls || {})) {
+				if (!known.has(id) || !x || typeof x !== "object") continue;
+				const status = Object.hasOwn(STATUS, x.status) ? x.status : "";
+				const note = typeof x.note === "string" ? x.note.slice(0, 2000) : "";
+				if (status || note) data[id] = { status, note };
+			}
+			save();
+		},
+		all: () => data,
+	};
+})();
+
+// ---------- clipboard ----------
+async function copyText(text) {
+	try {
+		await navigator.clipboard.writeText(text);
+		return true;
+	} catch {
+		const ta = Object.assign(document.createElement("textarea"), { value: text });
+		ta.style.cssText = "position:fixed;opacity:0";
+		document.body.appendChild(ta);
+		ta.select();
+		const ok = document.execCommand("copy");
+		ta.remove();
+		return ok;
+	}
 }

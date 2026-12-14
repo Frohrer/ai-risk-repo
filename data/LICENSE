@@ -1,5 +1,5 @@
-The data in this directory (controls.json, risks.json, risk-controls.json and
-control-text.json) is Copyright (c) 2026 Frederic Rohrer and licensed under the
+The data in this directory (controls.json, risks.json, risk-controls.json,
+control-text.json and tools.json) is Copyright (c) 2026 Frederic Rohrer and licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):
 
 https://creativecommons.org/licenses/by/4.0/legalcode
@@ -17,3 +17,9 @@ arXiv:2408.12622
 
 Framework names and identifiers (OWASP, MITRE ATLAS, NIST, ISO/IEC, EU AI Act)
 belong to their publishers and are used here as references only.
+
+atlas.json is derived from MITRE ATLAS data (https://github.com/mitre-atlas/atlas-data),
+Copyright 2021-2026 MITRE, licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). It keeps the tactics, techniques,
+mitigations, their relationships and the case study titles; descriptions are cut
+to their first paragraph.

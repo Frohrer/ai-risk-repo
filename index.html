@@ -6,17 +6,17 @@
 		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
 		<link rel="alternate icon" href="favicon.ico" sizes="32x32" />
 		<title>AI Risk Repository</title>
-		<meta name="description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls and 10 frameworks." />
+		<meta name="description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls, 235 MITRE ATLAS techniques and 10 frameworks." />
 		<meta property="og:title" content="AI Risk Repository" />
-		<meta property="og:description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls and 10 frameworks." />
+		<meta property="og:description" content="1,835 AI risks from the MIT AI Risk Repository mapped to 83 technical controls, 235 MITRE ATLAS techniques and 10 frameworks." />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://airiskrepo.com/" />
 		<link rel="stylesheet" href="explore/shared.css?v=11" />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 		<script src="explore/ctext.js?v=1"></script>
-		<script src="explore/shared.js?v=16"></script>
-		<link rel="stylesheet" href="explore/navigator-home.css?v=10" />
-		<script src="explore/navigator-home.js?v=10"></script>
+		<script src="explore/shared.js?v=17"></script>
+		<link rel="stylesheet" href="explore/navigator-home.css?v=11" />
+		<script src="explore/navigator-home.js?v=11"></script>
 		<style>
 			/* search lives in the header on desktop and floats at the bottom on phones */
 			.top h1 {
@@ -226,6 +226,22 @@
 				color: var(--muted);
 				font-size: 12px;
 				margin: 6px 0 2px;
+			}
+			.fwgroup a.fwn {
+				display: block;
+				text-decoration: none;
+			}
+			.fwgroup a.fwn:hover {
+				color: var(--ink);
+				text-decoration: underline;
+			}
+			.fwgroup .how {
+				margin: 0 0 4px;
+				font-size: 12px;
+				color: var(--ink2);
+			}
+			.fwgroup + .fwgroup {
+				margin-top: 14px;
 			}
 			.sec h3 + .fwgroup .fwn {
 				margin-top: 11px;
@@ -443,6 +459,73 @@
 				margin: 0 0 12px;
 				max-width: 80ch;
 			}
+			/* header links */
+			.top nav a {
+				padding: 6px 10px;
+				border-radius: 8px;
+				color: var(--ink2);
+				text-decoration: none;
+			}
+			.top nav a:hover {
+				background: var(--hover);
+				color: var(--ink);
+			}
+			/* assessment: the visitor's own status and note per control */
+			.mine,
+			.acts {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 8px;
+			}
+			.mine {
+				margin-bottom: 4px;
+			}
+			.st,
+			.note {
+				height: 32px;
+				padding: 0 10px;
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				background: var(--surface);
+				min-width: 0;
+			}
+			.mine .note {
+				flex: 0 1 360px;
+			}
+			.asum {
+				margin-bottom: 28px;
+			}
+			.asum .sp-targets {
+				margin-bottom: 28px;
+			}
+			.asum .below > * {
+				margin-bottom: 0;
+			}
+			.afam {
+				margin-bottom: 28px;
+			}
+			.arow {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+				gap: 8px 12px;
+				align-items: center;
+				padding: 3px 0;
+			}
+			@media (max-width: 640px) {
+				.arow {
+					grid-template-columns: minmax(0, 1fr) 150px;
+					padding: 6px 0;
+				}
+				.arow .note {
+					grid-column: 1 / -1;
+				}
+				.st,
+				.note {
+					font-size: 16px;
+					height: 40px;
+				}
+			}
 			/* centered content column */
 			:root {
 				--wrap: 1320px;
@@ -620,9 +703,10 @@
 			const crumbsEl = Object.assign(document.createElement("nav"), { className: "crumbs" });
 			ui.chart.before(crumbsEl);
 			loadData().then((D) => {
-				const { risks: entries, entryMap, groups, groupMap, subs, subMap, papers, controls, controlMap, catalog } = D;
+				const { risks: entries, entryMap, groups, groupMap, subs, subMap, papers, controls, controlMap, catalog, atlas, techniques, techMap, fwItems } = D;
 				const paperMap = new Map(papers.map((p) => [p.id, p]));
 				const fams = Object.entries(catalog.families);
+				const tacticName = new Map(atlas.tactics.map((t) => [t.id, t.name]));
 
 				// risk lists name risks; the other frameworks list controls and obligations
 				const RISK_FW = ["owasp_llm_2026", "owasp_llm_2025", "owasp_agentic_2026", "owasp_ml_2023", "nist_ai_600_1"];
@@ -631,7 +715,6 @@
 					const n = catalog.frameworks[fw]?.items?.[id];
 					return n && n !== id ? n : "";
 				};
-				const fwItemUrl = (fw, id) => catalog.frameworks[fw]?.links?.[id] || catalog.frameworks[fw]?.url;
 
 				// ---------- routing ----------
 				const href = (type, ...parts) => "#" + [type, ...parts.map(encodeURIComponent)].join("/");
@@ -640,16 +723,20 @@
 					control: (c) => href("control", c.id),
 					sub: (s) => href("sub", s.code),
 					paper: (p) => href("paper", p.id),
+					technique: (t) => href("technique", t.id),
+					fw: (it) => href("fw", it.fw, it.id),
 				};
 				const LISTS = {
 					domain: ["Domains", `${subs.length} sub-domains`],
 					risk: ["Risks", `${groups.length} risks`],
 					control: ["Controls", `${controls.length} controls`],
+					technique: ["Attacks", `${techniques.length} techniques`],
+					framework: ["Frameworks", `${FW_ORDER.length} frameworks`],
 				};
-				const LIST_OF = { sub: "domain", paper: "domain", risk: "risk", control: "control" };
+				const LIST_OF = { sub: "domain", paper: "domain", risk: "risk", control: "control", technique: "technique", fw: "framework" };
 				function resolve(hash) {
 					const [type, ...rest] = hash.replace(/^#/, "").split("/").map(decodeURIComponent);
-					if (type === "credits") return { type: "credits" };
+					if (type === "credits" || type === "assessment") return { type };
 					if (type === "by" && LISTS[rest[0]]) return { type: "list", obj: rest[0] };
 					if (type === "risk" && groupMap.has(rest[0])) return { type, obj: groupMap.get(rest[0]) };
 					// old links to a single MIT entry open the risk it now belongs to
@@ -657,6 +744,8 @@
 					if (type === "control" && controlMap.has(rest[0])) return { type, obj: controlMap.get(rest[0]) };
 					if (type === "sub" && subMap.has(rest[0])) return { type, obj: subMap.get(rest[0]) };
 					if (type === "paper" && paperMap.has(rest[0])) return { type, obj: paperMap.get(rest[0]) };
+					if (type === "technique" && techMap.has(rest[0])) return { type, obj: techMap.get(rest[0]) };
+					if (type === "fw" && fwItems.has(`${rest[0]}/${rest[1]}`)) return { type, obj: fwItems.get(`${rest[0]}/${rest[1]}`) };
 					return null;
 				}
 				const titleOf = {
@@ -664,6 +753,8 @@
 					control: (c) => `${c.id} ${c.name}`,
 					sub: (s) => `${s.code === "X" ? "" : s.code + " "}${s.name}`,
 					paper: (p) => p.ref,
+					technique: (t) => `${t.id} ${t.name}`,
+					fw: (it) => `${idLabel(it.fw, it.id)}${it.name ? " " + it.name : ""}`,
 				};
 
 				// ---------- relations ----------
@@ -697,6 +788,14 @@
 				function subCounts(es) {
 					return [...d3.rollup(es, (v) => v.length, (r) => r.sub)].map(([k, v]) => [subMap.get(k), v]).sort((a, b) => b[1] - a[1]);
 				}
+				// a control's techniques, without the sub-techniques whose technique is already there
+				const mainTechniques = (c) => c.techniques.filter((t) => !c.techniques.some((o) => o.id === t.parent));
+				// canonical risks a set of controls addresses, strongest first
+				function topGroups(cs) {
+					const w = new Map();
+					for (const c of cs) for (const o of c.groups) w.set(o.g, (w.get(o.g) || 0) + o.w);
+					return [...w].sort((a, b) => b[1] - a[1]).map(([g]) => g);
+				}
 				// canonical risks reached by a set of entries, with how many entries each
 				function groupCounts(es) {
 					return [...d3.rollup(es.filter((e) => e.group), (v) => v.length, (e) => e.group)].sort((a, b) => b[1] - a[1]);
@@ -709,7 +808,18 @@
 				const row = (h, sw, name, extra = "") => `<a class="item" href="${h}">${sw}<span class="nm">${name}</span>${extra}</a>`;
 				const sec = (title, body) => `<section class="sec"><h3>${esc(title)}</h3>${body}</section>`;
 				const riskRow = (g, extra = "") => row(hrefOf.risk(g), swRisk(g), esc(g.name), extra);
-				const ctlRow = (c, extra = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, extra);
+				const swTech = `<span class="sw" style="border:1.5px solid var(--ink2);border-radius:50%"></span>`;
+				// an assessed control's square takes the color of its status
+				const ST_COLOR = { implemented: "var(--good)", partial: "var(--warn)", missing: "var(--crit)", na: "var(--axis)" };
+				const swOf = (c) => (ASSESS.status(c.id) ? `<span class="sw" title="${STATUS[ASSESS.status(c.id)]}" style="background:${ST_COLOR[ASSESS.status(c.id)]};border-radius:2px"></span>` : swCtl);
+				const ctlRow = (c, extra = "") => row(hrefOf.control(c), swOf(c), `<b>${c.id}</b>${esc(c.name)}`, extra);
+				// implemented of applicable controls, once anything has been assessed
+				const applicable = (cs) => cs.filter((c) => ASSESS.status(c.id) !== "na");
+				const implemented = (cs) => cs.filter((c) => ASSESS.status(c.id) === "implemented");
+				const coverV = (cs) => (!cs.length ? `<span class="v">No control</span>` : ASSESS.any() && applicable(cs).length ? `<span class="v">${implemented(cs).length}/${applicable(cs).length}</span>` : "");
+				const techRow = (t, extra = "") => row(hrefOf.technique(t), swTech, `<b>${t.id}</b>${esc(t.name)}`, coverV(t.controls) + extra);
+				const fwRow = (it) => row(hrefOf.fw(it), swNone, `<b>${esc(idLabel(it.fw, it.id))}</b>${esc(it.name)}`, coverV(it.controls));
+				const outRow = (url, name) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${swNone}<span class="nm">${name}</span></a>`;
 				const subRow = (s, extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), extra);
 				// a source entry opens in the drawer
 				const entryRow = (e) => `<a class="item" href="#" data-entry="${esc(e.id)}">${swNone}<span class="nm">${esc(e.name)}</span><span class="v">${esc(e.paper.ref)}</span></a>`;
@@ -725,7 +835,7 @@
 				function namedIn(refs, fws) {
 					const rows = fws
 						.filter((fw) => refs[fw]?.length)
-						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<a class="nmd" href="${esc(fwItemUrl(fw, id))}" target="_blank" rel="noopener"><b>${esc(idLabel(fw, id))}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</a>`).join("")}</dd>`)
+						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<a class="nmd" href="${hrefOf.fw({ fw, id })}"><b>${esc(idLabel(fw, id))}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</a>`).join("")}</dd>`)
 						.join("");
 					return rows ? `<dl class="named">${rows}</dl>` : "";
 				}
@@ -745,12 +855,13 @@
 								.map((s) => `<div class="fwgroup"><div class="fwn">${esc(titleOf.sub(s))}</div>${[...s.groups].sort((a, b) => b.entries.length - a.entries.length).map((g) => riskRow(g)).join("")}</div>`)
 								.join("")}</section>`;
 						}).join("");
+					} else if (kind === "control") {
+						body = fams.map(([f, name]) => sec(name, controls.filter((c) => c.family === f).map((c) => ctlRow(c)).join(""))).join("");
+					} else if (kind === "technique") {
+						// by tactic in matrix order; sub-techniques are listed on their technique
+						body = atlas.tactics.map((ta) => sec(ta.name, techniques.filter((t) => !t.parent && t.tactics.includes(ta.id)).map((t) => techRow(t)).join(""))).join("");
 					} else {
-						body = fams
-							.map(([f, name]) => {
-								return sec(name, controls.filter((c) => c.family === f).map((c) => ctlRow(c)).join(""));
-							})
-							.join("");
+						body = FW_ORDER.map((fw) => sec(FW_LABEL[fw], [...fwItems.values()].filter((it) => it.fw === fw).map(fwRow).join(""))).join("");
 					}
 					return `<div class="page"><div class="blocks">${body}</div></div>`;
 				}
@@ -771,11 +882,30 @@
 						const paired = pairedControls(c);
 						const bySub = subCounts(c.risks);
 						const named = namedIn(c.refs, OBLIGATION_FW);
+						const techs = mainTechniques(c).slice(0, 12);
 						return [
 							named ? sec("Framework representation", named) : "",
+							techs.length ? sec("Attacks", techs.map((t) => techRow(t)).join("")) : "",
+							c.tools.length ? sec("Open-source tools", c.tools.map((t) => outRow(t.url, `<b>${esc(t.name)}</b>${esc(t.what)}`)).join("")) : "",
 							sec("Often paired with", paired.map(([o]) => ctlRow(o)).join("")),
 							sec("Sub-domains", bySub.map(([s]) => subRow(s)).join("")),
 						];
+					},
+					technique(t) {
+						// controls sit under the ATLAS mitigation they implement, with ATLAS's note on how it addresses this technique
+						const byMitigation = t.mitigations.map((m) => {
+							const it = fwItems.get(`mitre_atlas/${m}`);
+							return `<div class="fwgroup"><a class="fwn" href="${hrefOf.fw(it)}">${esc(titleOf.fw(it))}</a><p class="how">${esc(atlas.mitigations[m].techniques[t.id])}</p>${it.controls.map((c) => ctlRow(c)).join("") || `<div class="item">${swNone}<span class="v">No control</span></div>`}</div>`;
+						});
+						return [
+							t.mitigations.length ? sec("Controls", byMitigation.join("")) : "",
+							t.subs.length ? sec("Sub-techniques", t.subs.map((t) => techRow(t)).join("")) : "",
+							t.cases.length ? sec("Case studies", t.cases.map((id) => outRow(`https://atlas.mitre.org/studies/${id}`, esc(atlas.studies[id]))).join("")) : "",
+						];
+					},
+					fw(it) {
+						const how = it.fw === "mitre_atlas" ? Object.entries(atlas.mitigations[it.id].techniques) : [];
+						return [it.controls.length ? sec("Controls", it.controls.map((c) => ctlRow(c)).join("")) : "", how.length ? sec("Attacks", how.map(([id, text]) => techRow(techMap.get(id), `<span class="why">${esc(text)}</span>`)).join("")) : ""];
 					},
 					paper(p) {
 						return [
@@ -794,6 +924,12 @@
 					paper: (p) => {
 						const gc = groupCounts(p.risks);
 						return sec("Risks", gc.map(([g]) => riskRow(g)).join(""));
+					},
+					technique: (t) => (t.controls.length ? sec("Risks", topGroups(t.controls).slice(0, 12).map((g) => riskRow(g)).join("")) : ""),
+					// the risks a framework item names, or else the ones its controls address
+					fw: (it) => {
+						const gs = it.groups.length ? it.groups : topGroups(it.controls).slice(0, 20);
+						return gs.length ? sec("Risks", gs.map((g) => riskRow(g)).join("")) : "";
 					},
 				};
 				// a control's technical control: steps, targets, testing and evidence
@@ -821,13 +957,117 @@
 						${g.description ? `<p>${esc(g.description)}</p>` : ""}`,
 					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
 						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.groups.length)} risks</span><span>${fmt(s.risks.length)} sources</span></div>`,
-					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
+					control: (c) => `<h2>${swOf(c)}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
+						<div class="meta">${[c.type, ...c.lifecycle].map((x) => `<span>${esc(cap(x))}</span>`).join("")}</div>
 						<p>${esc(c.objective)}</p>
+						<div class="mine">${mine(c)}<button class="btn" type="button" data-md>Copy Markdown</button></div>
 						${c.spec ? specBlock(c.spec) : c.text ? `<div class="ctext"><h3>Technical control</h3>${formatControlText(c.text)}</div>` : ""}`,
 					paper: (p) => `<h2><span>${esc(p.ref)}</span></h2>
 						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} entries</span></div>
 						<p>${esc(p.title)}</p>`,
+					technique: (t) => `<h2>${swTech}<span>${esc(titleOf.technique(t))}</span></h2>
+						<div class="meta">${t.parent ? `<a href="${hrefOf.technique(techMap.get(t.parent))}">${esc(techMap.get(t.parent).name)}</a>` : ""}${t.tactics.map((id) => `<span>${esc(tacticName.get(id))}</span>`).join("")}<span>${esc(t.maturity)}</span><a href="https://atlas.mitre.org/techniques/${esc(t.id)}" target="_blank" rel="noopener">MITRE ATLAS</a></div>
+						<p>${esc(t.description)}</p>`,
+					fw: (it) => `<h2><span>${esc(titleOf.fw(it))}</span></h2>
+						<div class="meta"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(catalog.frameworks[it.fw].name)}</a></div>`,
 				};
+
+				// ---------- assessment ----------
+				const cap = (x) => x.replace(/^./, (ch) => ch.toUpperCase());
+				// status and note fields for one control
+				const mine = (c) => `<select class="st" data-st="${c.id}" aria-label="Status of ${c.id}"><option value="">Status</option>${Object.entries(STATUS).map(([k, l]) => `<option value="${k}"${ASSESS.status(c.id) === k ? " selected" : ""}>${l}</option>`).join("")}</select><input class="note" data-note="${c.id}" value="${esc(ASSESS.note(c.id))}" placeholder="Note" aria-label="Note for ${c.id}" maxlength="2000" autocomplete="off">`;
+				function bindMine(root, changed) {
+					root.querySelectorAll("[data-st]").forEach((el) => (el.onchange = () => (ASSESS.set(el.dataset.st, { status: el.value }), changed(controlMap.get(el.dataset.st)))));
+					root.querySelectorAll("[data-note]").forEach((el) => (el.onchange = () => ASSESS.set(el.dataset.note, { note: el.value.trim() })));
+				}
+				function controlMarkdown(c) {
+					const sp = c.spec;
+					const st = ASSESS.status(c.id);
+					return [
+						`# ${c.id} ${c.name}`,
+						"",
+						c.objective,
+						"",
+						`- Type: ${c.type}`,
+						`- Lifecycle: ${c.lifecycle.join(", ")}`,
+						...(st ? [`- Status: ${STATUS[st]}`] : []),
+						...(ASSESS.note(c.id) ? [`- Note: ${ASSESS.note(c.id)}`] : []),
+						...(sp ? ["", "## Implementation", "", ...sp.steps.map((x, i) => `${i + 1}. **${x.title}.** ${x.text}`), "", "## Targets", "", ...sp.targets.map((t) => `- ${t.label}: ${t.value}`), "", "## Testing", "", `${sp.testing.cadence}. ${sp.testing.text}`, "", "## Evidence", "", ...sp.evidence.map((e) => `- ${e}`)] : []),
+						"",
+						"## Frameworks",
+						"",
+						...FW_ORDER.filter((fw) => c.refs[fw]?.length).map((fw) => `- ${FW_LABEL[fw]}: ${c.refs[fw].map((id) => [idLabel(fw, id), fwItemName(fw, id)].filter(Boolean).join(" ")).join("; ")}`),
+						...(c.techniques.length ? ["", "## ATLAS techniques", "", ...mainTechniques(c).map((t) => `- ${t.id} ${t.name}`)] : []),
+						"",
+						location.origin + location.pathname + hrefOf.control(c),
+					].join("\n");
+				}
+				// a leading =, +, - or @ would run as a formula in a spreadsheet
+				const cell = (v) => `"${String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+				function assessmentCsv() {
+					const rows = controls.map((c) => [c.id, catalog.families[c.family], c.name, c.objective, c.type, c.lifecycle.join("; "), STATUS[ASSESS.status(c.id)] || "", ASSESS.note(c.id), ...FW_ORDER.map((fw) => (c.refs[fw] || []).join("; ")), c.techniques.map((t) => t.id).join("; ")]);
+					return [["ID", "Family", "Name", "Objective", "Type", "Lifecycle", "Status", "Note", ...FW_ORDER.map((fw) => FW_LABEL[fw]), "ATLAS techniques"], ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
+				}
+				function download(name, type, text) {
+					const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+					a.click();
+					URL.revokeObjectURL(a.href);
+				}
+				// counts per status, then how many framework items and techniques have every applicable control implemented
+				function assessSummary() {
+					const n = (st) => controls.filter((c) => ASSESS.status(c.id) === st).length;
+					const tiles = [...Object.entries(STATUS).map(([k, l]) => [n(k), l]), [n(""), "Unassessed"]];
+					const done = (x) => applicable(x.controls).length > 0 && implemented(x.controls).length === applicable(x.controls).length;
+					const frac = (list) => {
+						const has = list.filter((x) => x.controls.length);
+						return `${has.filter(done).length}/${has.length}`;
+					};
+					const line = (h, name, list) => `<a class="item" href="${h}">${swNone}<span class="nm">${esc(name)}</span><span class="v">${frac(list)}</span></a>`;
+					const items = [...fwItems.values()];
+					return `<div class="sp-targets">${tiles.map(([v, l]) => `<div class="sp-t"><span class="sp-tv">${v}</span><span class="sp-tl">${l}</span></div>`).join("")}</div>
+						<div class="below">
+							${sec("Frameworks", FW_ORDER.map((fw) => line("#by/framework", FW_LABEL[fw], items.filter((it) => it.fw === fw))).join(""))}
+							${sec("Attacks", atlas.tactics.map((ta) => line("#by/technique", ta.name, techniques.filter((t) => t.tactics.includes(ta.id)))).join(""))}
+						</div>`;
+				}
+				function assessPage() {
+					return `<div class="page assess">
+						<section class="focus">
+							<h2><span>Assessment</span></h2>
+							<div class="acts"><button class="btn" type="button" data-act="csv">Export CSV</button><button class="btn" type="button" data-act="json">Export JSON</button><button class="btn" type="button" data-act="import">Import JSON</button><button class="btn" type="button" data-act="reset">Reset</button><input type="file" accept="application/json,.json" hidden></div>
+						</section>
+						<div class="asum">${assessSummary()}</div>
+						${fams.map(([f, name]) => `<section class="sec afam"><h3>${esc(name)}</h3>${controls.filter((c) => c.family === f).map((c) => `<div class="arow">${ctlRow(c)}${mine(c)}</div>`).join("")}</section>`).join("")}
+					</div>`;
+				}
+				function bindAssess(root) {
+					bindMine(root, (c) => {
+						root.querySelector(".asum").innerHTML = assessSummary();
+						root.querySelector(`.arow a[href="${hrefOf.control(c)}"] .sw`).outerHTML = swOf(c);
+					});
+					const file = root.querySelector("input[type=file]");
+					const acts = {
+						csv: () => download("ai-controls-assessment.csv", "text/csv", "\ufeff" + assessmentCsv()),
+						json: () => download("ai-controls-assessment.json", "application/json", JSON.stringify({ source: location.origin + location.pathname, catalog: catalog.version, exported: new Date().toISOString().slice(0, 10), controls: ASSESS.all() }, null, 1)),
+						import: () => file.click(),
+						reset: () => confirm("Reset the assessment?") && (ASSESS.load({}, controlMap), render()),
+					};
+					root.querySelectorAll("[data-act]").forEach((b) => (b.onclick = acts[b.dataset.act]));
+					file.onchange = async () => {
+						try {
+							ASSESS.load(JSON.parse(await file.files[0].text()).controls, controlMap);
+							render();
+						} catch {
+							flash(root.querySelector('[data-act="import"]'), "Import failed");
+						}
+					};
+				}
+				// a button shows a short message, then its own label again
+				function flash(btn, text) {
+					const was = btn.textContent;
+					btn.textContent = text;
+					setTimeout(() => (btn.textContent = was), 2000);
+				}
 
 				// ---------- search ----------
 				// framework ids and names find the risk or control they belong to
@@ -836,6 +1076,8 @@
 					...groups.map((g) => ({ h: hrefOf.risk(g), t: g.name, k: "Risk", s: `${g.name} ${g.id} ${fwText(g.frameworks, RISK_FW)} ${g.entries.map((e) => e.name).join(" ")}`.toLowerCase(), w: 1 })),
 					...controls.map((c) => ({ h: hrefOf.control(c), t: `${c.id} ${c.name}`, k: "Control", s: `${c.id} ${c.name} ${fwText(c.refs, OBLIGATION_FW)}`.toLowerCase(), w: 0 })),
 					...subs.map((s) => ({ h: hrefOf.sub(s), t: titleOf.sub(s), k: s.code.endsWith(".0") ? "Domain" : "Sub-domain", s: titleOf.sub(s).toLowerCase(), w: 0 })),
+					...techniques.map((t) => ({ h: hrefOf.technique(t), t: titleOf.technique(t), k: "Attack", s: titleOf.technique(t).toLowerCase(), w: 1 })),
+					...[...fwItems.values()].map((it) => ({ h: hrefOf.fw(it), t: titleOf.fw(it), k: FW_LABEL[it.fw], s: `${it.id} ${it.name}`.toLowerCase(), w: 1 })),
 					...papers.map((p) => ({ h: hrefOf.paper(p), t: p.ref, k: "Source", s: `${p.ref} ${p.title}`.toLowerCase(), w: 2 })),
 				];
 				const ICON = `<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>`;
@@ -844,7 +1086,7 @@
 				function makeFinder(host, cls = "") {
 					const finder = document.createElement("div");
 					finder.className = `finder ${cls}`;
-					finder.innerHTML = `<label class="glass">${ICON}<input type="search" placeholder="Search" aria-label="Search risks, controls, frameworks and sources" autocomplete="off" enterkeyhint="go"></label><div class="results"></div>`;
+					finder.innerHTML = `<label class="glass">${ICON}<input type="search" placeholder="Search" aria-label="Search risks, controls, attacks, frameworks and sources" autocomplete="off" enterkeyhint="go"></label><div class="results"></div>`;
 					host(finder);
 					const input = finder.querySelector("input");
 					const results = finder.querySelector(".results");
@@ -887,14 +1129,14 @@
 				makeFinder((el) => document.querySelector(".top nav").before(el));
 
 				// ---------- home ----------
-				const homeCtx = { risks: entries, groups, subs, subMap, papers, controls, controlMap, catalog, hrefOf, titleOf, LISTS, makeFinder, finders };
+				const homeCtx = { risks: entries, groups, subs, subMap, papers, controls, controlMap, catalog, techniques, fwItems, hrefOf, titleOf, LISTS, makeFinder, finders };
 
 				// ---------- render ----------
 				let lastList = null;
 				const trail = [];
 				function crumbs(f) {
 					const parts = [`<a href="#">Home</a>`];
-					if (f?.type === "credits") parts.push(`<span class="cur">Credits</span>`);
+					if (f?.type === "credits" || f?.type === "assessment") parts.push(`<span class="cur">${cap(f.type)}</span>`);
 					else if (f?.type === "list") parts.push(`<span class="cur">${LISTS[f.obj][0]}</span>`);
 					else if (f) {
 						const list = lastList || LIST_OF[f.type];
@@ -913,6 +1155,9 @@
 				}
 				function detail(f) {
 					ui.chart.innerHTML = `<div class="page"><section class="focus">${head[f.type](f.obj)}</section><div class="below">${listsModel[f.type](f.obj).join("")}${riskSection[f.type](f.obj)}</div></div>`;
+					bindMine(ui.chart, (c) => (ui.chart.querySelector(".focus h2 .sw").outerHTML = swOf(c)));
+					const md = ui.chart.querySelector("[data-md]");
+					if (md) md.onclick = async () => flash(md, (await copyText(controlMarkdown(f.obj))) ? "Copied" : "Copy failed");
 					ui.chart.querySelectorAll("[data-entry]").forEach(
 						(el) =>
 							(el.onclick = (e) => {
@@ -943,6 +1188,15 @@
 								${row("Version", "AI Risk Database v4, updated 2025-12-03")}
 								${row("License", link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"))}
 								${row("Changes", "Converted to CSV; X.0 Other, X.1 Excluded and uncoded risks shown as one Other domain")}
+							</dl>
+						</section>
+						<section>
+							<h2>Attack data</h2>
+							<dl>
+								${row("Source", link("https://github.com/mitre-atlas/atlas-data", "MITRE ATLAS"))}
+								${row("Version", `ATLAS ${esc(atlas.version)}`)}
+								${row("License", link("https://www.apache.org/licenses/LICENSE-2.0", "Apache 2.0"))}
+								${row("Changes", "Techniques, tactics, mitigations and case study titles; descriptions cut to their first paragraph")}
 							</dl>
 						</section>
 						<section>
@@ -978,6 +1232,12 @@
 						trail.length = 0;
 						ui.chart.innerHTML = creditsPage();
 						document.title = "Credits | AI Risk Repository";
+					} else if (f.type === "assessment") {
+						HOME.leave();
+						trail.length = 0;
+						ui.chart.innerHTML = assessPage();
+						bindAssess(ui.chart);
+						document.title = "Assessment | AI Risk Repository";
 					} else if (f.type === "list") {
 						HOME.leave();
 						trail.length = 0;

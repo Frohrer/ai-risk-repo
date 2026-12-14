@@ -123,7 +123,7 @@
 	width: max-content;
 	animation: scroll 90s linear infinite;
 }
-.nh .row:nth-child(2) .track {
+.nh .row:nth-child(even) .track {
 	animation-direction: reverse;
 }
 .nh .track span {

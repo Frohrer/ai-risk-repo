@@ -1,0 +1,383 @@
+{
+ "checked": "2026-12-14",
+ "tools": [
+  {
+   "name": "garak",
+   "url": "https://github.com/NVIDIA/garak",
+   "what": "LLM vulnerability scanner",
+   "controls": [
+    "EVL-01",
+    "INP-01"
+   ]
+  },
+  {
+   "name": "PyRIT",
+   "url": "https://github.com/microsoft/PyRIT",
+   "what": "AI red teaming toolkit",
+   "controls": [
+    "EVL-01"
+   ]
+  },
+  {
+   "name": "promptfoo",
+   "url": "https://github.com/promptfoo/promptfoo",
+   "what": "Prompt, agent and RAG testing and red teaming",
+   "controls": [
+    "EVL-01",
+    "EVL-05"
+   ]
+  },
+  {
+   "name": "AgentDojo",
+   "url": "https://github.com/ethz-spylab/agentdojo",
+   "what": "Prompt injection attacks and defences for agents",
+   "controls": [
+    "EVL-01",
+    "INP-02"
+   ]
+  },
+  {
+   "name": "Inspect",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+   "what": "LLM evaluation framework",
+   "controls": [
+    "EVL-02",
+    "EVL-07"
+   ]
+  },
+  {
+   "name": "Adversarial Robustness Toolbox",
+   "url": "https://github.com/Trusted-AI/adversarial-robustness-toolbox",
+   "what": "Evasion, poisoning, extraction and inference attacks and defences",
+   "controls": [
+    "MOD-02",
+    "INP-03",
+    "EVL-04",
+    "EVL-06"
+   ]
+  },
+  {
+   "name": "TextAttack",
+   "url": "https://github.com/QData/TextAttack",
+   "what": "Adversarial attacks on NLP models",
+   "controls": [
+    "EVL-04"
+   ]
+  },
+  {
+   "name": "Giskard",
+   "url": "https://github.com/Giskard-AI/giskard-oss",
+   "what": "LLM agent testing",
+   "controls": [
+    "EVL-04"
+   ]
+  },
+  {
+   "name": "Ragas",
+   "url": "https://github.com/vibrantlabsai/ragas",
+   "what": "RAG and LLM application evaluation",
+   "controls": [
+    "EVL-05"
+   ]
+  },
+  {
+   "name": "DeepEval",
+   "url": "https://github.com/confident-ai/deepeval",
+   "what": "LLM evaluation framework",
+   "controls": [
+    "EVL-05"
+   ]
+  },
+  {
+   "name": "Fairlearn",
+   "url": "https://github.com/fairlearn/fairlearn",
+   "what": "Fairness assessment and mitigation",
+   "controls": [
+    "EVL-03",
+    "MOD-07"
+   ]
+  },
+  {
+   "name": "AI Fairness 360",
+   "url": "https://github.com/Trusted-AI/AIF360",
+   "what": "Fairness metrics and bias mitigation",
+   "controls": [
+    "EVL-03",
+    "MOD-07",
+    "DAT-03"
+   ]
+  },
+  {
+   "name": "NeMo Guardrails",
+   "url": "https://github.com/NVIDIA-NeMo/Guardrails",
+   "what": "Programmable input and output rails",
+   "controls": [
+    "INP-01",
+    "INP-05",
+    "OUT-01"
+   ]
+  },
+  {
+   "name": "Guardrails",
+   "url": "https://github.com/guardrails-ai/guardrails",
+   "what": "Output validation",
+   "controls": [
+    "OUT-03",
+    "OUT-01"
+   ]
+  },
+  {
+   "name": "Presidio",
+   "url": "https://github.com/data-privacy-stack/presidio",
+   "what": "PII detection and anonymisation",
+   "controls": [
+    "OUT-02",
+    "DAT-04"
+   ]
+  },
+  {
+   "name": "c2pa-rs",
+   "url": "https://github.com/contentauth/c2pa-rs",
+   "what": "Content Credentials SDK",
+   "controls": [
+    "OUT-04"
+   ]
+  },
+  {
+   "name": "SynthID Text",
+   "url": "https://github.com/google-deepmind/synthid-text",
+   "what": "Text watermarking",
+   "controls": [
+    "OUT-04"
+   ]
+  },
+  {
+   "name": "Opacus",
+   "url": "https://github.com/meta-pytorch/opacus",
+   "what": "Differentially private training for PyTorch",
+   "controls": [
+    "DAT-05"
+   ]
+  },
+  {
+   "name": "TensorFlow Privacy",
+   "url": "https://github.com/tensorflow/privacy",
+   "what": "Differentially private training and privacy tests",
+   "controls": [
+    "DAT-05",
+    "EVL-06"
+   ]
+  },
+  {
+   "name": "Flower",
+   "url": "https://github.com/flwrlabs/flower",
+   "what": "Federated learning",
+   "controls": [
+    "DAT-05"
+   ]
+  },
+  {
+   "name": "cleanlab",
+   "url": "https://github.com/cleanlab/cleanlab",
+   "what": "Label error and data issue detection",
+   "controls": [
+    "DAT-02"
+   ]
+  },
+  {
+   "name": "Great Expectations",
+   "url": "https://github.com/fivetran/great_expectations",
+   "what": "Data validation",
+   "controls": [
+    "DAT-02"
+   ]
+  },
+  {
+   "name": "DVC",
+   "url": "https://github.com/treeverse/dvc",
+   "what": "Data and model versioning",
+   "controls": [
+    "DAT-01"
+   ]
+  },
+  {
+   "name": "OpenLineage",
+   "url": "https://github.com/OpenLineage/OpenLineage",
+   "what": "Lineage metadata standard",
+   "controls": [
+    "DAT-01"
+   ]
+  },
+  {
+   "name": "CycloneDX",
+   "url": "https://github.com/CycloneDX/specification",
+   "what": "Bill of materials standard with ML-BOM",
+   "controls": [
+    "SUP-01"
+   ]
+  },
+  {
+   "name": "model-transparency",
+   "url": "https://github.com/sigstore/model-transparency",
+   "what": "Model signing and verification",
+   "controls": [
+    "SUP-02"
+   ]
+  },
+  {
+   "name": "Cosign",
+   "url": "https://github.com/sigstore/cosign",
+   "what": "Artifact signing and verification",
+   "controls": [
+    "SUP-02"
+   ]
+  },
+  {
+   "name": "ModelScan",
+   "url": "https://github.com/protectai/modelscan",
+   "what": "Model file scanning for unsafe code",
+   "controls": [
+    "SUP-03"
+   ]
+  },
+  {
+   "name": "picklescan",
+   "url": "https://github.com/mmaitre314/picklescan",
+   "what": "Pickle file scanning",
+   "controls": [
+    "SUP-03"
+   ]
+  },
+  {
+   "name": "safetensors",
+   "url": "https://github.com/safetensors/safetensors",
+   "what": "Tensor format without code execution",
+   "controls": [
+    "SUP-03"
+   ]
+  },
+  {
+   "name": "agent-scan",
+   "url": "https://github.com/snyk/agent-scan",
+   "what": "MCP server and agent skill scanning",
+   "controls": [
+    "SUP-05"
+   ]
+  },
+  {
+   "name": "SHAP",
+   "url": "https://github.com/shap/shap",
+   "what": "Model output explanations",
+   "controls": [
+    "MOD-04"
+   ]
+  },
+  {
+   "name": "Captum",
+   "url": "https://github.com/meta-pytorch/captum",
+   "what": "Interpretability for PyTorch",
+   "controls": [
+    "MOD-04"
+   ]
+  },
+  {
+   "name": "TransformerLens",
+   "url": "https://github.com/TransformerLensOrg/TransformerLens",
+   "what": "Mechanistic interpretability",
+   "controls": [
+    "MOD-04"
+   ]
+  },
+  {
+   "name": "Open Policy Agent",
+   "url": "https://github.com/open-policy-agent/opa",
+   "what": "Policy engine for authorisation decisions",
+   "controls": [
+    "AGT-01"
+   ]
+  },
+  {
+   "name": "gVisor",
+   "url": "https://github.com/gvisor/gvisor",
+   "what": "Sandboxed container runtime",
+   "controls": [
+    "AGT-03"
+   ]
+  },
+  {
+   "name": "Firecracker",
+   "url": "https://github.com/firecracker-microvm/firecracker",
+   "what": "MicroVM isolation",
+   "controls": [
+    "AGT-03"
+   ]
+  },
+  {
+   "name": "SPIRE",
+   "url": "https://github.com/spiffe/spire",
+   "what": "Workload identity",
+   "controls": [
+    "AGT-04"
+   ]
+  },
+  {
+   "name": "LiteLLM",
+   "url": "https://github.com/BerriAI/litellm",
+   "what": "LLM gateway with rate limits, budgets and keys",
+   "controls": [
+    "RUN-01",
+    "INP-04",
+    "ACC-01"
+   ]
+  },
+  {
+   "name": "Trivy",
+   "url": "https://github.com/aquasecurity/trivy",
+   "what": "Vulnerability and SBOM scanning",
+   "controls": [
+    "RUN-05"
+   ]
+  },
+  {
+   "name": "OSV-Scanner",
+   "url": "https://github.com/google/osv-scanner",
+   "what": "Dependency vulnerability scanning",
+   "controls": [
+    "RUN-05"
+   ]
+  },
+  {
+   "name": "OpenTelemetry semantic conventions",
+   "url": "https://github.com/open-telemetry/semantic-conventions",
+   "what": "Telemetry attributes for generative AI",
+   "controls": [
+    "MON-01"
+   ]
+  },
+  {
+   "name": "Langfuse",
+   "url": "https://github.com/langfuse/langfuse",
+   "what": "LLM tracing and user feedback",
+   "controls": [
+    "MON-01",
+    "MON-05"
+   ]
+  },
+  {
+   "name": "Evidently",
+   "url": "https://github.com/evidentlyai/evidently",
+   "what": "Drift and quality monitoring",
+   "controls": [
+    "MON-03"
+   ]
+  },
+  {
+   "name": "CodeCarbon",
+   "url": "https://github.com/mlco2/codecarbon",
+   "what": "Compute emissions tracking",
+   "controls": [
+    "SOC-01"
+   ]
+  }
+ ]
+}
