@@ -1004,12 +1004,13 @@
 					const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 					const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
 					const mapped = entries.filter((r) => r.controls.length).length;
+					const tools = [...new Set(controls.flatMap((c) => c.tools))].sort((a, b) => d3.ascending(a.name.toLowerCase(), b.name.toLowerCase()));
 					return `<div class="credits">
 						<section>
 							<h2>Data aggregation</h2>
 							<dl>
 								${row("By", link("https://www.linkedin.com/in/frederic-rohrer/", "Frederic Rohrer"))}
-								${row("Work", `<ul class="work"><li>Controls mapped to ${FW_ORDER.length} frameworks</li><li>${fmt(mapped)} risks mapped to controls</li><li>Wrote the technical controls</li></ul>`)}
+								${row("Work", `<ul class="work"><li>${controls.length} controls mapped to ${FW_ORDER.length} frameworks</li><li>${fmt(mapped)} risks mapped to controls</li><li>${techniques.filter((t) => t.controls.length).length} ATLAS techniques mapped to controls</li><li>${tools.length} open-source tools matched to controls</li><li>Wrote the technical controls</li></ul>`)}
 								${row("License", link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"))}
 							</dl>
 						</section>
@@ -1028,6 +1029,7 @@
 							<dl>
 								${row("Source", link("https://github.com/mitre-atlas/atlas-data", "MITRE ATLAS"))}
 								${row("Version", `ATLAS ${esc(atlas.version)}`)}
+								${row("Contents", `${techniques.length} techniques, ${Object.keys(atlas.mitigations).length} mitigations, ${Object.keys(atlas.studies).length} case studies`)}
 								${row("License", link("https://www.apache.org/licenses/LICENSE-2.0", "Apache 2.0"))}
 								${row("Changes", "Techniques, tactics, mitigations and case study titles; descriptions cut to their first paragraph")}
 							</dl>
@@ -1035,6 +1037,10 @@
 						<section>
 							<h2>Frameworks</h2>
 							<dl>${FW_ORDER.map((fw) => row(FW_LABEL[fw], link(catalog.frameworks[fw].url, catalog.frameworks[fw].name))).join("")}</dl>
+						</section>
+						<section>
+							<h2>Open-source tools</h2>
+							<dl>${tools.map((t) => row(t.name, link(t.url, t.url.replace("https://github.com/", "")))).join("")}</dl>
 						</section>
 						<section>
 							<h2>Software</h2>
