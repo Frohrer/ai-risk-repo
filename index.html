@@ -182,12 +182,24 @@
 			.blocks details[open] summary::after {
 				content: "−";
 			}
-			.item {
+			/* one grid per section: the lead column is as wide as its widest id, so names line up */
+			.sec {
 				display: grid;
-				grid-template-columns: 12px minmax(0, 1fr) auto;
-				gap: 2px 8px;
+				grid-template-columns: max-content minmax(0, 1fr);
+				column-gap: 10px;
+			}
+			.sec > *,
+			.fwgroup > * {
+				grid-column: 1 / -1;
+			}
+			.item,
+			.fwgroup {
+				display: grid;
+				grid-template-columns: subgrid;
+			}
+			.item {
 				align-items: baseline;
-				padding: 5px 6px;
+				padding: 3px 6px;
 				margin: 0 -6px;
 				border-radius: 6px;
 				text-decoration: none;
@@ -198,37 +210,46 @@
 			.item .sw {
 				transform: translateY(1px);
 			}
+			.item .main {
+				display: flex;
+				gap: 8px;
+				align-items: baseline;
+				min-width: 0;
+			}
 			.item .nm {
+				flex: 1;
+				min-width: 0;
 				overflow: hidden;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
-			.item .nm b {
-				font-weight: 600;
-				font-variant-numeric: tabular-nums;
-				margin-right: 4px;
-			}
-			.item .v {
+			/* secondary: ids, notes and reasons */
+			.item .id,
+			.item .v,
+			.item .why {
 				color: var(--muted);
 				font-size: 12px;
+			}
+			.item .id,
+			.item .v {
 				font-variant-numeric: tabular-nums;
 				white-space: nowrap;
 			}
 			.item .why {
-				grid-column: 2 / -1;
-				color: var(--muted);
-				font-size: 12px;
+				grid-column: 2;
 			}
-			.fwgroup {
-				margin-bottom: 8px;
+			/* rows without a lead start at the section's left edge */
+			.item .main:first-child,
+			.item .main:first-child ~ .why {
+				grid-column: 1 / -1;
 			}
 			.fwgroup .fwn {
-				color: var(--muted);
+				color: var(--ink2);
 				font-size: 12px;
-				margin: 6px 0 2px;
+				font-weight: 600;
+				margin: 3px 0 2px;
 			}
 			.fwgroup a.fwn {
-				display: block;
 				text-decoration: none;
 			}
 			.fwgroup a.fwn:hover {
@@ -238,13 +259,10 @@
 			.fwgroup .how {
 				margin: 0 0 4px;
 				font-size: 12px;
-				color: var(--ink2);
+				color: var(--muted);
 			}
 			.fwgroup + .fwgroup {
 				margin-top: 14px;
-			}
-			.sec h3 + .fwgroup .fwn {
-				margin-top: 11px;
 			}
 
 			/* detail */
@@ -293,52 +311,6 @@
 				margin: 0;
 				color: var(--ink);
 			}
-			/* how each framework names a risk or control */
-			.named {
-				display: grid;
-				grid-template-columns: minmax(120px, max-content) minmax(0, 1fr);
-				gap: 8px 24px;
-				margin: 0;
-			}
-			.named dt {
-				color: var(--muted);
-			}
-			.named dd {
-				margin: 0;
-				display: grid;
-				gap: 4px;
-			}
-			.named .nmd {
-				text-decoration: none;
-			}
-			.named .nmd:hover {
-				text-decoration: underline;
-			}
-			.named .nmd b {
-				font-weight: 600;
-				font-variant-numeric: tabular-nums;
-			}
-			.sec .named {
-				grid-template-columns: minmax(0, 1fr);
-				gap: 2px;
-			}
-			.sec .named dt {
-				margin-top: 8px;
-				font-size: 12px;
-			}
-			.sec .named dt:first-child {
-				margin-top: 5px;
-			}
-			@media (max-width: 640px) {
-				.named {
-					grid-template-columns: minmax(0, 1fr);
-					gap: 2px;
-				}
-				.named dt {
-					margin-top: 8px;
-					font-size: 12px;
-				}
-			}
 			/* control page: steps, targets, testing and evidence */
 			body.at-control .below .item .nm {
 				white-space: normal;
@@ -347,11 +319,11 @@
 			.spec {
 				margin: 28px 0 0;
 			}
-			/* same heading as .sec; 11px stands in for the 6px margin plus the 5px row padding of list items */
+			/* same heading as .sec; 9px stands in for the 6px margin plus the 3px row padding of list items */
 			.spec h3 {
 				font-size: 14px;
 				font-weight: 600;
-				margin: 0 0 11px;
+				margin: 0 0 9px;
 			}
 			.sp-grid {
 				display: grid;
@@ -738,21 +710,22 @@
 				}
 
 				// ---------- list markup ----------
-				const swRisk = (g) => `<span class="sw" style="background:${dColor(g.domain)}"></span>`;
-				const swNone = `<span></span>`;
-				const swCtl = `<span class="sw" style="background:var(--ink2);border-radius:2px"></span>`;
-				const row = (h, sw, name, extra = "") => `<a class="item" href="${h}">${sw}<span class="nm">${name}</span>${extra}</a>`;
+				// a row is a lead (domain swatch or id), a name, a short note on the right and a reason underneath; only the name is primary
+				const swatch = (k) => `<span class="sw" style="background:${dColor(k)}"></span>`;
+				const idLead = (id) => `<span class="id">${esc(id)}</span>`;
+				const row = (h, lead, name, { v = "", why = "", attrs = "" } = {}) =>
+					`<a class="item" href="${h}"${attrs}>${lead}<span class="main"><span class="nm">${esc(name)}</span>${v && `<span class="v">${esc(v)}</span>`}</span>${why && `<span class="why">${esc(why)}</span>`}</a>`;
 				const sec = (title, body) => `<section class="sec"><h3>${esc(title)}</h3>${body}</section>`;
-				const riskRow = (g, extra = "") => row(hrefOf.risk(g), swRisk(g), esc(g.name), extra);
-				const swTech = `<span class="sw" style="border:1.5px solid var(--ink2);border-radius:50%"></span>`;
-				const ctlRow = (c, extra = "") => row(hrefOf.control(c), swCtl, `<b>${c.id}</b>${esc(c.name)}`, extra);
-				const coverV = (cs) => (cs.length ? "" : `<span class="v">No control</span>`);
-				const techRow = (t, extra = "") => row(hrefOf.technique(t), swTech, `<b>${t.id}</b>${esc(t.name)}`, (t.outside ? `<span class="v">Outside your environment</span>` : coverV(t.controls)) + extra);
-				const fwRow = (it) => row(hrefOf.fw(it), swNone, `<b>${esc(idLabel(it.fw, it.id))}</b>${esc(it.name)}`, coverV(it.controls));
-				const outRow = (url, name) => `<a class="item" href="${esc(url)}" target="_blank" rel="noopener">${swNone}<span class="nm">${name}</span></a>`;
-				const subRow = (s, extra = "") => row(hrefOf.sub(s), `<span class="sw" style="background:${dColor(s.domain)}"></span>`, esc(titleOf.sub(s)), extra);
+				const riskRow = (g, why) => row(hrefOf.risk(g), swatch(g.domain), g.name, { why });
+				const ctlRow = (c) => row(hrefOf.control(c), idLead(c.id), c.name);
+				const cover = (cs) => (cs.length ? "" : "No control");
+				const techRow = (t, why) => row(hrefOf.technique(t), idLead(t.id), t.name, { v: t.outside ? "Outside your environment" : cover(t.controls), why });
+				// OWASP AI Exchange and NIST AI RMF items have no name besides their id
+				const fwRow = (it, v = cover(it.controls)) => (it.name ? row(hrefOf.fw(it), idLead(idLabel(it.fw, it.id)), it.name, { v }) : row(hrefOf.fw(it), "", idLabel(it.fw, it.id), { v }));
+				const outRow = (url, name, why) => row(esc(url), "", name, { why, attrs: ` target="_blank" rel="noopener"` });
+				const subRow = (s) => row(hrefOf.sub(s), swatch(s.domain), titleOf.sub(s));
 				// a source entry opens in the drawer
-				const entryRow = (e) => `<a class="item" href="#" data-entry="${esc(e.id)}">${swNone}<span class="nm">${esc(e.name)}</span><span class="v">${esc(e.paper.ref)}</span></a>`;
+				const entryRow = (e) => row("#", "", e.name, { v: e.paper.ref, attrs: ` data-entry="${esc(e.id)}"` });
 				// how each framework names something: "LLM01:2026 Prompt Injection"
 				const idLabel = (fw, id) =>
 					fw !== "owasp_aix"
@@ -762,13 +735,11 @@
 								.replace(/^./, (c) => c.toUpperCase())
 								.replace(/\b(ai|io|i\/o)\b/gi, (w) => w.toUpperCase())
 								.replace(/\bdos\b/gi, "DoS");
-				function namedIn(refs, fws) {
-					const rows = fws
+				const namedIn = (refs, fws) =>
+					fws
 						.filter((fw) => refs[fw]?.length)
-						.map((fw) => `<dt>${esc(FW_LABEL[fw])}</dt><dd>${refs[fw].map((id) => `<a class="nmd" href="${hrefOf.fw({ fw, id })}"><b>${esc(idLabel(fw, id))}</b>${fwItemName(fw, id) ? ` ${esc(fwItemName(fw, id))}` : ""}</a>`).join("")}</dd>`)
+						.map((fw) => `<div class="fwgroup"><div class="fwn">${esc(FW_LABEL[fw])}</div>${refs[fw].map((id) => fwRow(fwItems.get(`${fw}/${id}`), "")).join("")}</div>`)
 						.join("");
-					return rows ? `<dl class="named">${rows}</dl>` : "";
-				}
 
 				// ---------- list pages ----------
 				function listPage(kind) {
@@ -776,12 +747,12 @@
 					if (kind === "domain") {
 						body = DOMAIN_KEYS.map((k) => {
 							const ss = subs.filter((s) => s.domain === k);
-							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}</h3>${ss.map((s) => subRow(s)).join("")}</section>`;
+							return `<section class="sec"><h3>${swatch(k)}${esc(DOMAINS[k])}</h3>${ss.map((s) => subRow(s)).join("")}</section>`;
 						}).join("");
 					} else if (kind === "risk") {
 						body = DOMAIN_KEYS.map((k) => {
 							const ss = subs.filter((s) => s.domain === k && s.groups.length);
-							return `<section class="sec"><h3><span class="sw" style="background:${dColor(k)}"></span>${esc(DOMAINS[k])}</h3>${ss
+							return `<section class="sec"><h3>${swatch(k)}${esc(DOMAINS[k])}</h3>${ss
 								.map((s) => `<div class="fwgroup"><div class="fwn">${esc(titleOf.sub(s))}</div>${[...s.groups].sort((a, b) => b.entries.length - a.entries.length).map((g) => riskRow(g)).join("")}</div>`)
 								.join("")}</section>`;
 						}).join("");
@@ -791,7 +762,7 @@
 						// by tactic in matrix order; sub-techniques are listed on their technique
 						body = atlas.tactics.map((ta) => sec(ta.name, techniques.filter((t) => !t.parent && t.tactics.includes(ta.id)).map((t) => techRow(t)).join(""))).join("");
 					} else {
-						body = FW_ORDER.map((fw) => sec(FW_LABEL[fw], [...fwItems.values()].filter((it) => it.fw === fw).map(fwRow).join(""))).join("");
+						body = FW_ORDER.map((fw) => sec(FW_LABEL[fw], [...fwItems.values()].filter((it) => it.fw === fw).map((it) => fwRow(it)).join(""))).join("");
 					}
 					return `<div class="page"><div class="blocks">${body}</div></div>`;
 				}
@@ -802,7 +773,7 @@
 						const rel = relatedRisks(g);
 						return [
 							sec("Controls", g.controls.slice(0, 10).map((c) => ctlRow(c)).join("")),
-							sec("Related risks", rel.map((e) => riskRow(e.g, `<span class="why">${esc(e.shared.slice(0, 4).map((c) => c.id).join(", "))}</span>`)).join("")),
+							sec("Related risks", rel.map((e) => riskRow(e.g, e.shared.slice(0, 4).map((c) => c.id).join(", "))).join("")),
 						];
 					},
 					sub(s) {
@@ -816,7 +787,7 @@
 						return [
 							named ? sec("Framework representation", named) : "",
 							techs.length ? sec("Attacks", techs.map((t) => techRow(t)).join("")) : "",
-							c.tools.length ? sec("Open-source tools", c.tools.map((t) => outRow(t.url, `<b>${esc(t.name)}</b>${esc(t.what)}`)).join("")) : "",
+							c.tools.length ? sec("Open-source tools", c.tools.map((t) => outRow(t.url, t.name, t.what)).join("")) : "",
 							sec("Often paired with", paired.map(([o]) => ctlRow(o)).join("")),
 							sec("Sub-domains", bySub.map(([s]) => subRow(s)).join("")),
 						];
@@ -825,19 +796,19 @@
 						// controls sit under the ATLAS mitigation they implement, with ATLAS's note on how it addresses this technique
 						const byMitigation = t.mitigations.map((m) => {
 							const it = fwItems.get(`mitre_atlas/${m}`);
-							return `<div class="fwgroup"><a class="fwn" href="${hrefOf.fw(it)}">${esc(titleOf.fw(it))}</a><p class="how">${esc(atlas.mitigations[m].techniques[t.id])}</p>${it.controls.map((c) => ctlRow(c)).join("") || `<div class="item">${swNone}<span class="v">No control</span></div>`}</div>`;
+							return `<div class="fwgroup"><a class="fwn" href="${hrefOf.fw(it)}">${esc(titleOf.fw(it))}</a><p class="how">${esc(atlas.mitigations[m].techniques[t.id])}</p>${it.controls.map((c) => ctlRow(c)).join("") || `<div class="item"><span class="main"><span class="v">No control</span></span></div>`}</div>`;
 						});
 						// the catalog's own links, where ATLAS lists no mitigation
 						const own = t.own.length ? `<div class="fwgroup"><div class="fwn">Catalog mapping</div>${t.own.map((c) => ctlRow(c)).join("")}</div>` : "";
 						return [
 							t.mitigations.length || own ? sec("Controls", byMitigation.join("") + own) : "",
 							t.subs.length ? sec("Sub-techniques", t.subs.map((t) => techRow(t)).join("")) : "",
-							t.cases.length ? sec("Case studies", t.cases.map((id) => outRow(`https://atlas.mitre.org/studies/${id}`, esc(atlas.studies[id]))).join("")) : "",
+							t.cases.length ? sec("Case studies", t.cases.map((id) => outRow(`https://atlas.mitre.org/studies/${id}`, atlas.studies[id])).join("")) : "",
 						];
 					},
 					fw(it) {
 						const how = it.fw === "mitre_atlas" ? Object.entries(atlas.mitigations[it.id].techniques) : [];
-						return [it.controls.length ? sec("Controls", it.controls.map((c) => ctlRow(c)).join("")) : "", how.length ? sec("Attacks", how.map(([id, text]) => techRow(techMap.get(id), `<span class="why">${esc(text)}</span>`)).join("")) : ""];
+						return [it.controls.length ? sec("Controls", it.controls.map((c) => ctlRow(c)).join("")) : "", how.length ? sec("Attacks", how.map(([id, text]) => techRow(techMap.get(id), text)).join("")) : ""];
 					},
 					paper(p) {
 						return [
@@ -884,12 +855,12 @@
 					</div>`;
 				}
 				const head = {
-					risk: (g) => `<h2>${swRisk(g)}<span>${esc(g.name)}</span></h2>
+					risk: (g) => `<h2>${swatch(g.domain)}<span>${esc(g.name)}</span></h2>
 						<div class="meta"><a href="${hrefOf.sub(subMap.get(g.sub))}">${esc(g.subLabel)}</a></div>
 						${g.description ? `<p>${esc(g.description)}</p>` : ""}`,
-					sub: (s) => `<h2><span class="sw" style="background:${dColor(s.domain)}"></span><span>${esc(titleOf.sub(s))}</span></h2>
+					sub: (s) => `<h2>${swatch(s.domain)}<span>${esc(titleOf.sub(s))}</span></h2>
 						<div class="meta"><span>${esc(DOMAINS[s.domain])}</span><span>${fmt(s.groups.length)} risks</span><span>${fmt(s.risks.length)} sources</span></div>`,
-					control: (c) => `<h2>${swCtl}<span>${esc(c.id)} ${esc(c.name)}</span></h2>
+					control: (c) => `<h2><span>${esc(c.id)} ${esc(c.name)}</span></h2>
 						<div class="meta">${[c.type, ...c.lifecycle].map((x) => `<span>${esc(cap(x))}</span>`).join("")}</div>
 						<p>${esc(c.objective)}</p>
 						<div class="acts"><button class="btn" type="button" data-md>Copy Markdown</button></div>
@@ -897,7 +868,7 @@
 					paper: (p) => `<h2><span>${esc(p.ref)}</span></h2>
 						<div class="meta"><span>${p.year || ""}</span><span>${fmt(p.risks.length)} entries</span></div>
 						<p>${esc(p.title)}</p>`,
-					technique: (t) => `<h2>${swTech}<span>${esc(titleOf.technique(t))}</span></h2>
+					technique: (t) => `<h2><span>${esc(titleOf.technique(t))}</span></h2>
 						<div class="meta">${t.parent ? `<a href="${hrefOf.technique(techMap.get(t.parent))}">${esc(techMap.get(t.parent).name)}</a>` : ""}${t.tactics.map((id) => `<span>${esc(tacticName.get(id))}</span>`).join("")}<span>${esc(t.maturity)}</span>${t.outside ? "<span>Outside your environment</span>" : ""}<a href="https://atlas.mitre.org/techniques/${esc(t.id)}" target="_blank" rel="noopener">MITRE ATLAS</a></div>
 						<p>${esc(t.description)}</p>`,
 					fw: (it) => `<h2><span>${esc(titleOf.fw(it))}</span></h2>
