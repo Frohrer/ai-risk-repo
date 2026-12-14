@@ -24,7 +24,7 @@ function causal(v) {
 // site root, from this script's own URL (it lives in /explore/)
 const ROOT = new URL("../", document.currentScript.src).href;
 
-const DATA_VERSION = "4.2-3";
+const DATA_VERSION = "4.2-4";
 let _cache;
 function loadData() {
 	_cache ??= Promise.all([

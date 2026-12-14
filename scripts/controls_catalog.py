@@ -485,7 +485,7 @@ C = [
     ("AGT-09", "Agent-created resource teardown",
      "Record every account, token, host, channel and file an agent creates outside its sandbox, and revoke or delete them when the task's authorisation ends.",
      "corrective", ["operate"],
-     dict(asi=["ASI03", "ASI10"], atlas=["AML.M0043"], rmf=["MANAGE 2.4"])),
+     dict(asi=["ASI03", "ASI10"], atlas=["AML.M0043"])),
     ("AGT-10", "Secrets isolation from agents",
      "Keep API keys, tokens and session cookies out of agent configuration, memory and readable files, and inject them at the tool boundary from a secrets manager.",
      "preventive", ["deploy", "operate"],
@@ -616,33 +616,40 @@ C = [
 # ATLAS links a technique to a control only through its mitigations, and lists none for about 40 techniques.
 # These are this catalog's own links for those; the site shows them apart from ATLAS's.
 TECHNIQUES = {
-    "GOV-02": ["AML.T0048", "AML.T0048.000", "AML.T0048.001", "AML.T0048.002", "AML.T0048.003"],
+    "GOV-02": ["AML.T0048", "AML.T0048.002", "AML.T0048.003"],
+    "GOV-06": ["AML.T0011.003"],
+    "MON-02": ["AML.T0065"],
     "MON-04": ["AML.T0048", "AML.T0048.000", "AML.T0048.001", "AML.T0048.002", "AML.T0048.003"],
-    "SUP-03": ["AML.T0076"],
+    "SUP-03": ["AML.T0076", "AML.T0123"],
     "SUP-04": ["AML.T0111"],
     "SUP-05": ["AML.T0110", "AML.T0110.001", "AML.T0011.002"],
     "SUP-06": ["AML.T0060"],
-    "INP-01": ["AML.T0123"],
-    "INP-02": ["AML.T0134"],
-    "INP-06": ["AML.T0131", "AML.T0011.003"],
+    "MOD-02": ["AML.T0065"],
+    "INP-01": ["AML.T0065"],
+    "INP-02": ["AML.T0134", "AML.T0067.003"],
+    "INP-06": ["AML.T0131"],
     "OUT-03": ["AML.T0067.001"],
     "AGT-01": ["AML.T0036", "AML.T0037", "AML.T0075", "AML.T0089"],
-    "AGT-03": ["AML.T0105", "AML.T0097", "AML.T0112"],
-    "AGT-10": ["AML.T0055", "AML.T0083", "AML.T0113", "AML.T0091.001"],
-    "ACC-03": ["AML.T0084.000"],
-    "ACC-06": ["AML.T0132", "AML.T0006.002", "AML.T0000.003"],
+    "AGT-02": ["AML.T0048.000"],
+    "AGT-03": ["AML.T0105", "AML.T0112"],
+    "AGT-08": ["AML.T0097"],
+    "AGT-10": ["AML.T0055", "AML.T0083", "AML.T0113", "AML.T0002.002"],
+    "ACC-01": ["AML.T0091.001"],
+    "ACC-03": ["AML.T0084.000", "AML.T0002.002"],
+    "ACC-04": ["AML.T0000.000", "AML.T0000.001", "AML.T0000.002"],
+    "ACC-06": ["AML.T0132", "AML.T0006.002", "AML.T0000.003", "AML.T0002.002"],
     "RUN-03": ["AML.T0149"],
     "RUN-06": ["AML.T0150", "AML.T0151", "AML.T0152", "AML.T0153"],
-    "HUM-07": ["AML.T0067.002", "AML.T0067.003", "AML.T0092"],
+    "HUM-05": ["AML.T0067.003"],
+    "HUM-07": ["AML.T0067.002", "AML.T0092"],
 }
 
 # Techniques carried out on the attacker's own systems before any contact: nothing in a defender's environment applies.
 OUTSIDE = [
-    "AML.T0000.000", "AML.T0000.001", "AML.T0000.002", "AML.T0002.002",
     "AML.T0008.000", "AML.T0008.001", "AML.T0008.002", "AML.T0008.003", "AML.T0008.004", "AML.T0008.005",
     "AML.T0016.000", "AML.T0016.001", "AML.T0016.003", "AML.T0016.004",
     "AML.T0017", "AML.T0017.000", "AML.T0017.002", "AML.T0017.004",
-    "AML.T0065", "AML.T0066", "AML.T0087", "AML.T0146",
+    "AML.T0066", "AML.T0087", "AML.T0146",
 ]
 
 KEYMAP = {
