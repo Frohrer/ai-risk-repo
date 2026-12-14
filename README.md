@@ -46,7 +46,7 @@ python3 -I scripts/control_text.py
 docker compose up -d web
 ```
 
-Bump `DATA_VERSION` in `explore/shared.js` and the `?v=` query strings in `script.js` after changing data, so the CDN serves the new files.
+Bump `DATA_VERSION` in `explore/shared.js` and the `?v=` query strings in `script.js` after changing data, and the `?v=` of a script or stylesheet in `index.html` and `table.html` after changing it. Browsers keep each versioned file for 30 days, so a number must never be reused: always go above the highest one in the git history, including commits that were later reverted.
 
 ## Deploying
 
