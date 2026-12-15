@@ -1,6 +1,6 @@
 # ai-risk-repo
 
-Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html`) for browsing the [MIT AI Risk Repository](https://airisk.mit.edu/) (CC BY 4.0) by domain, risk, control, [MITRE ATLAS](https://atlas.mitre.org/) attack technique and framework item, a searchable table (`table.html`), and a catalog of technical controls mapped to every risk.
+Source for [airiskrepo.com](https://airiskrepo.com/): the Navigator (`index.html`) for browsing the [MIT AI Risk Repository](https://airisk.mit.edu/) (CC BY 4.0) by domain, risk, control, [MITRE ATLAS](https://atlas.mitre.org/) attack technique and framework item, and a catalog of technical controls mapped to every risk.
 
 ## Data
 
@@ -46,7 +46,7 @@ python3 -I scripts/control_text.py
 docker compose up -d web
 ```
 
-Bump `DATA_VERSION` in `explore/shared.js` and the `?v=` query strings in `script.js` after changing data, and the `?v=` of a script or stylesheet in `index.html` and `table.html` after changing it. Browsers keep each versioned file for 30 days, so a number must never be reused: always go above the highest one in the git history, including commits that were later reverted.
+Bump `DATA_VERSION` in `explore/shared.js` after changing data, and the `?v=` of a script or stylesheet in `index.html` after changing it. Browsers keep each versioned file for 30 days, so a number must never be reused: always go above the highest one in the git history, including commits that were later reverted.
 
 ## Deploying
 

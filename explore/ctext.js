@@ -1,6 +1,6 @@
 // Turns a technical-control paragraph into a scannable list: one requirement per sentence,
 // inline "1. … 2. …" enumerations as a sub-list, the responsible party and the measurable values highlighted.
-// Used by the explore views and the table page (no dependencies).
+// No dependencies.
 
 const formatControlText = (() => {
 	const escape = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

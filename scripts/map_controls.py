@@ -48,7 +48,7 @@ def load_risks():
     for r in rows:
         if r["Category level"] not in ("Risk Category", "Risk Sub-Category"):
             continue
-        # The source reuses a few Ev_IDs; later occurrences get "#2", "#3" (mirrored in explore/shared.js and script.js).
+        # The source reuses a few Ev_IDs; later occurrences get "#2", "#3" (mirrored in explore/shared.js).
         n = seen[r["Ev_ID"]] = seen.get(r["Ev_ID"], 0) + 1
         uid = r["Ev_ID"] if n == 1 else f'{r["Ev_ID"]}#{n}'
         name = r["Risk subcategory"] if r["Risk subcategory"] not in ("", "-") else r["Risk category"]
